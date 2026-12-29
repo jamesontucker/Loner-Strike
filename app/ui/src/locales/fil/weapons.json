@@ -24,7 +24,7 @@
   "saveFirst": "I-save muna.",
   "makeOneFirst": "Gumawa muna ng weapon.",
   "countOfMax": "{{count}} sa {{max}} weapon",
-  "countInfo": "Hanggang 32 custom weapon ang kaya ng game, sa iyo at sa komunidad nang magkasama.",
+  "countInfo": "Hanggang {{max}} custom weapon ang kaya ng game, sa iyo at sa komunidad nang magkasama.",
   "community": "Komunidad",
   "communityInfo": "Mga weapon na kasama ng mga map, mode o item na in-install mo. Pang-basa lang dito.",
   "fromCommunity": "Mula sa komunidad (<strong>{{from}}</strong>): pang-basa lang.",

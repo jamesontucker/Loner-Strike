@@ -24,7 +24,7 @@
   "saveFirst": "Salvesta enne.",
   "makeOneFirst": "Tee enne relv.",
   "countOfMax": "Relvi: {{count}} / {{max}}",
-  "countInfo": "Mäng mahutab kuni 32 omatehtud relva, sinu omad ja kogukonna omad kokku.",
+  "countInfo": "Mäng mahutab kuni {{max}} omatehtud relva, sinu omad ja kogukonna omad kokku.",
   "community": "Kogukond",
   "communityInfo": "Relvad, mis tulid kaasa installitud kaartide, režiimide või esemetega. Siin ainult loetavad.",
   "fromCommunity": "Kogukonnast (<strong>{{from}}</strong>): ainult loetav.",

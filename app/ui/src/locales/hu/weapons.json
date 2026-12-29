@@ -24,7 +24,7 @@
   "saveFirst": "Előbb mentsd.",
   "makeOneFirst": "Előbb készíts egy fegyvert.",
   "countOfMax": "{{count}} / {{max}} fegyver",
-  "countInfo": "A játék legfeljebb 32 egyéni fegyvert bír, a sajátjaidat és a közösségieket együtt.",
+  "countInfo": "A játék legfeljebb {{max}} egyéni fegyvert bír, a sajátjaidat és a közösségieket együtt.",
   "community": "Közösség",
   "communityInfo": "Fegyverek, amelyek a telepített pályákkal, módokkal vagy tárgyakkal jöttek. Itt csak olvashatók.",
   "fromCommunity": "A közösségtől (<strong>{{from}}</strong>): csak olvasható.",

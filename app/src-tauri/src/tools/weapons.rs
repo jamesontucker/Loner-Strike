@@ -26,8 +26,8 @@ const TOOL: &str = "Weapon Studio";
 pub const FILE_REL: &str = "addons/amxmodx/configs/gamemodes/weapons.ini";
 pub const MODES_DIR: &str = "addons/amxmodx/configs/gamemodes";
 const MAX_FILE: u64 = 1 << 20;
-/// gm_customweapons' MAX_W
-pub const MAX_WEAPONS: usize = 32;
+/// gm_customweapons' MAX_W: custom weapons on a server, all modes together
+pub const MAX_WEAPONS: usize = 128;
 /// the HUD's command weapon_lsw_<name> must fit the client's 32
 pub const MAX_NAME: usize = 24;
 pub const MAX_DISPLAY: usize = 47;
@@ -590,7 +590,7 @@ pub fn valid_name(n: &str) -> bool {
     !n.is_empty() && n.len() <= MAX_NAME && n.bytes().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == b'_')
 }
 
-/// The weapons the plugin would have from this text, in order (32 at most; a repeated section
+/// The weapons the plugin would have from this text, in order (MAX_WEAPONS at most; a repeated section
 /// adds to the first).
 pub fn parse(text: &str) -> Vec<Weapon> {
     let mut out: Vec<Weapon> = Vec::new();
@@ -2007,6 +2007,34 @@ mod tests {
             assert!(src.contains(&format!("equali(key, \"{k}\")")), "the plugin reads {k}");
             let _ = (lo, hi);
         }
+    }
+
+    /// The weapon cap is the same number everywhere the plugins hold weapons by their index.
+    #[test]
+    fn the_weapon_cap_agrees_with_the_plugins() {
+        let define = |src: &str, name: &str| -> usize {
+            let l = src.lines().find(|l| l.trim_start().starts_with(&format!("#define {name} "))).unwrap_or_else(|| panic!("#define {name}"));
+            l.split_whitespace().nth(2).unwrap().parse().unwrap()
+        };
+        assert_eq!(define(include_str!("../../../../plugins/scripting/gm_customweapons.sma"), "MAX_W"), MAX_WEAPONS);
+        assert_eq!(define(include_str!("../../../../plugins/scripting/include/ls_weapons.inc"), "LSW_MAX"), MAX_WEAPONS);
+        assert_eq!(define(include_str!("../../../../plugins/scripting/gm_lswzp.sma"), "MAX_W"), MAX_WEAPONS);
+        assert!(include_str!("../../../../plugins/scripting/gm_classes.sma").contains(&format!("imp < LSW_IMPULSE + {MAX_WEAPONS} ")));
+        // (bot chat's "buy me a <custom>" numbers can't run into its "buy <custom>" ones)
+        let chat = include_str!("../../../../plugins/scripting/gm_botchat.sma");
+        assert!(define(chat, "CUSTOM_W") + MAX_WEAPONS <= define(chat, "CUSTOM_SELF"));
+    }
+
+    #[test]
+    fn parse_takes_max_weapons_and_check_says_past_it() {
+        let text: String = (0..MAX_WEAPONS + 3).map(|i| format!("[w{i:03}]\nname = W {i}\ndamage = 30\n")).collect();
+        let list = parse(&text);
+        assert_eq!(list.len(), MAX_WEAPONS);
+        assert_eq!(list.last().unwrap().name, format!("w{:03}", MAX_WEAPONS - 1));
+        assert!(!check_own(&list).iter().any(|p| p.error && p.at.is_empty()), "{MAX_WEAPONS} fit");
+        let mut over = list.clone();
+        over.push(defaults("one_more"));
+        assert!(check_own(&over).iter().any(|p| p.error && p.at.is_empty()), "one past is refused");
     }
 
     #[test]

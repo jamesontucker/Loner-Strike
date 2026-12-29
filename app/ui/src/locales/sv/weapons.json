@@ -24,7 +24,7 @@
   "saveFirst": "Spara först.",
   "makeOneFirst": "Skapa ett vapen först.",
   "countOfMax": "{{count}} av {{max}} vapen",
-  "countInfo": "Spelet klarar upp till 32 egna vapen, dina egna och communityns tillsammans.",
+  "countInfo": "Spelet klarar upp till {{max}} egna vapen, dina egna och communityns tillsammans.",
   "community": "Community",
   "communityInfo": "Vapen som följde med banor, lägen eller föremål som du har installerat. Kan bara läsas här.",
   "fromCommunity": "Från communityn (<strong>{{from}}</strong>): kan bara läsas.",

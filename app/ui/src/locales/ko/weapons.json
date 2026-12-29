@@ -24,7 +24,7 @@
   "saveFirst": "먼저 저장하세요.",
   "makeOneFirst": "먼저 무기를 만드세요.",
   "countOfMax": "무기 {{max}}개 중 {{count}}개",
-  "countInfo": "게임은 커스텀 무기를 내 것과 커뮤니티 것 합쳐서 32개까지 받아요.",
+  "countInfo": "게임은 커스텀 무기를 내 것과 커뮤니티 것 합쳐서 {{max}}개까지 받아요.",
   "community": "커뮤니티",
   "communityInfo": "설치한 맵, 모드, 아이템에 딸려 온 무기예요. 여기서는 읽기 전용이에요.",
   "fromCommunity": "커뮤니티에서 받음(<strong>{{from}}</strong>): 읽기 전용.",

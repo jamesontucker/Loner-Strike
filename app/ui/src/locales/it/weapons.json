@@ -24,7 +24,7 @@
   "saveFirst": "Prima salva.",
   "makeOneFirst": "Prima crea un'arma.",
   "countOfMax": "Armi: {{count}} su {{max}}",
-  "countInfo": "Il gioco accetta fino a 32 armi personalizzate, le tue e quelle della community messe insieme.",
+  "countInfo": "Il gioco accetta fino a {{max}} armi personalizzate, le tue e quelle della community messe insieme.",
   "community": "Community",
   "communityInfo": "Armi arrivate con mappe, modalità o oggetti che hai installato. Qui sono in sola lettura.",
   "fromCommunity": "Dalla community (<strong>{{from}}</strong>): sola lettura.",

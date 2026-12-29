@@ -80,9 +80,14 @@ hud         = sprites/gb12/plasma_hud.spr   ; HUD sheet (the studio writes sprit
 ```
 
 Numbers are clamped like the plugin clamps them (the studio shows the ranges). Names are
-`[a-z0-9_]`, 24 letters at most (the HUD entry `weapon_lsw_<name>` must fit 32). 32 weapons per
-game. The studio checks: the files exist (and are sent with the server), the base fits the slot
-and class, the fire mode fits (pump and bolt need a reload-per-shell or bolt cycle), the price.
+`[a-z0-9_]`, 24 letters at most (the HUD entry `weapon_lsw_<name>` must fit 32). Up to 128
+custom weapons on a server: one weapons.ini for every mode, your own and the Community's
+together (each mode then offers the ones its `<mode>.weapons.ini` lists). The real ceiling is
+the engine's 512 models and 512 sounds: the plugin loads the files of the weapons the mode
+offers first, and a weapon whose files don't fit plays with its base's (logged, and the studio
+warns near it). The studio checks: the files exist (and are sent with the server), the base
+fits the slot and class, the fire mode fits (pump and bolt need a reload-per-shell or bolt
+cycle), the price.
 
 ### 2.1 Per mode: <mode>.weapons.ini
 
@@ -590,8 +595,8 @@ a made-up animation.
 - The visualizer's projectile path (TS and Rust) is a side view with a floor and one wall; homing,
   return and orbit are named, not drawn.
 - `precache_note` estimates the game's own precache (230 models, 330 sounds); it can't know the map.
-- The plugin's per-weapon arrays are sized for 32 weapons x 17 triggers x 4 behaviors; memory is
-  fine (about 530 KB data) but parsing a long list past 400 characters is cut.
+- The plugin's per-weapon arrays are sized for 128 weapons x 17 triggers x 4 behaviors; memory is
+  fine (about 2.4 MB data, 2.8 MB in all) but parsing a long list past 400 characters is cut.
 
 ## 8. Graduation (2.0.0)
 

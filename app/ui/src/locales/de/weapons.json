@@ -24,7 +24,7 @@
   "saveFirst": "Erst speichern.",
   "makeOneFirst": "Erstell zuerst eine Waffe.",
   "countOfMax": "{{count}} von {{max}} Waffen",
-  "countInfo": "Das Spiel nimmt bis zu 32 eigene Waffen, deine und die der Community zusammen.",
+  "countInfo": "Das Spiel nimmt bis zu {{max}} eigene Waffen, deine und die der Community zusammen.",
   "community": "Community",
   "communityInfo": "Waffen, die mit installierten Maps, Modi oder Items kamen. Hier nur lesbar.",
   "fromCommunity": "Aus der Community (<strong>{{from}}</strong>): nur lesbar.",

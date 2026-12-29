@@ -24,7 +24,7 @@
   "saveFirst": "Əvvəlcə yadda saxlayın.",
   "makeOneFirst": "Əvvəlcə silah yaradın.",
   "countOfMax": "{{count}}/{{max}} silah",
-  "countInfo": "Oyun ən çoxu 32 xüsusi silah götürür, sizinkilər və icmanınkılar birlikdə.",
+  "countInfo": "Oyun ən çoxu {{max}} xüsusi silah götürür, sizinkilər və icmanınkılar birlikdə.",
   "community": "İcma",
   "communityInfo": "Quraşdırdığınız xəritələr, rejimlər və ya əşyalarla gələn silahlar. Burada yalnız baxmaq olar.",
   "fromCommunity": "İcmadan (<strong>{{from}}</strong>): yalnız baxmaq üçün.",

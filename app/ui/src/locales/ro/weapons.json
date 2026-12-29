@@ -24,7 +24,7 @@
   "saveFirst": "Salvează întâi.",
   "makeOneFirst": "Fă întâi o armă.",
   "countOfMax": "Arme: {{count}} din {{max}}",
-  "countInfo": "Jocul acceptă cel mult 32 de arme custom, ale tale și cele din comunitate la un loc.",
+  "countInfo": "Jocul acceptă cel mult {{max}} de arme custom, ale tale și cele din comunitate la un loc.",
   "community": "Comunitate",
   "communityInfo": "Arme care au venit cu hărți, moduri sau obiecte pe care le-ai instalat. Aici doar se pot citi.",
   "fromCommunity": "Din comunitate (<strong>{{from}}</strong>): doar citire.",

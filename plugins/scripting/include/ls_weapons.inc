@@ -24,7 +24,8 @@
 
 /* the mark on a custom weapon's entity: pev_impulse = LSW_IMPULSE + its number */
 #define LSW_IMPULSE 47400
-#define LSW_MAX     32
+/* custom weapons a server holds at most (all modes together): numbers 0 .. LSW_MAX - 1 */
+#define LSW_MAX     128
 
 /* lsw_stat() */
 enum

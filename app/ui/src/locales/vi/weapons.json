@@ -24,7 +24,7 @@
   "saveFirst": "Lưu trước.",
   "makeOneFirst": "Tạo một vũ khí trước.",
   "countOfMax": "{{count}}/{{max}} vũ khí",
-  "countInfo": "Game nhận tối đa 32 vũ khí tùy chỉnh, tính cả của bạn và của cộng đồng.",
+  "countInfo": "Game nhận tối đa {{max}} vũ khí tùy chỉnh, tính cả của bạn và của cộng đồng.",
   "community": "Cộng đồng",
   "communityInfo": "Vũ khí đi kèm map, chế độ hay vật phẩm bạn đã cài. Ở đây chỉ xem được.",
   "fromCommunity": "Từ cộng đồng (<strong>{{from}}</strong>): chỉ xem.",

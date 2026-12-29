@@ -24,7 +24,7 @@
   "saveFirst": "先保存。",
   "makeOneFirst": "先做一把武器。",
   "countOfMax": "{{count}}/{{max}} 把武器",
-  "countInfo": "游戏最多容纳 32 把自定义武器，你自己的和社区的加在一起算。",
+  "countInfo": "游戏最多容纳 {{max}} 把自定义武器，你自己的和社区的加在一起算。",
   "community": "社区",
   "communityInfo": "随你安装的地图、模式或道具一起来的武器。在这里只读。",
   "fromCommunity": "来自社区（<strong>{{from}}</strong>）：只读。",

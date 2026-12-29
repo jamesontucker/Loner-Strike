@@ -24,7 +24,7 @@
   "saveFirst": "Prvo spremi.",
   "makeOneFirst": "Prvo napravi oružje.",
   "countOfMax": "Oružja: {{count}} od {{max}}",
-  "countInfo": "Igra prima najviše 32 vlastita oružja, tvoja i ona iz zajednice zajedno.",
+  "countInfo": "Igra prima najviše {{max}} vlastita oružja, tvoja i ona iz zajednice zajedno.",
   "community": "Zajednica",
   "communityInfo": "Oružja koja su stigla s instaliranim mapama, načinima ili predmetima. Ovdje samo za čitanje.",
   "fromCommunity": "Iz zajednice (<strong>{{from}}</strong>): samo za čitanje.",
