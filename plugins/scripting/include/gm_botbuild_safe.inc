@@ -760,6 +760,12 @@ bool:stuck_door(id)
 	return true
 }
 
+// A block in one of slot s's walls, where its plan put it
+bool:own_wall(b, s)
+{
+	return g_BState[b] == B_PLACED && g_BSl[b] == s && g_BOp[b] >= 0
+}
+
 // A block of the bots' own walls, or one lying about: what a stuck builder may move
 bool:movable(b)
 {

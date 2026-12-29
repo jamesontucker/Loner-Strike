@@ -4983,10 +4983,72 @@ bool:hd_way(s)
 			dbg("hard door, slot %d: by %d (%.0f %.0f %.0f - %.0f %.0f %.0f)", s, hit, hc[0], hc[1], hc[2], hs[0], hs[1], hs[2])
 			dbg("hard door, slot %d: stopped at step %d of %d, %.0f %.0f %.0f", s, w, g_SbPN[i], g_SbP[i][w][0], g_SbP[i][w][1], g_SbP[i][w][2])
 			g_SbPN[i] = 0
+			hd_clear_runup(s, hit)
 			return false
 		}
 	}
 	return true
+}
+
+// A block of the team's lying on a hard door's run-up in the build (not one of the door's own): taken off it - by its owner
+// if he's one of the base's bots, else by the nearest of them - as a player clears his own door. Aztec: one left in front
+// of the door was found there by every look at the way, six times, nobody moved it, and every go at the door at the prep
+// ran into it and missed: 7 of 8 still out
+hd_clear_runup(s, ent)
+{
+	static Float:last[MAX_ACT]
+	new Float:now = get_gametime()
+	if (!g_Building || ent <= MaxClients || now - last[s] < 3.0)
+		return
+	new b = block_of(ent)
+	// (one lying there, not one of the base's own walls - the run-up along them is the plan's, a wall block taken up was
+	// put back in the same place, five times a build - and twice at most a round)
+	static tries[MAX_BLK], Float:triesAt
+	if (b < 0 || !movable(b) || g_BState[b] == B_TAKEN || own_wall(b, s))
+		return
+	if (triesAt < g_BuildAt)
+	{
+		arrayset(tries, 0, sizeof tries)
+		triesAt = now
+	}
+	if (b < sizeof tries && ++tries[b] > 2)
+		return
+	for (new t = 0; t < g_SbBN[SB_MAX + s]; t++)
+		if (g_SbB[s][t] == b)
+			return
+	last[s] = now
+	new owner = pev(ent, pev_iuser1), Float:c[3], Float:p[3], best, Float:bd = 99999.0
+	if (owner > 0 && owner <= MaxClients && human_bot(owner) && g_BotBase[owner] == s && g_Task[owner] != T_PLACE && !carries_door(owner))
+		best = owner
+	else
+	{
+		block_center(b, c)
+		for (new o = 1; o <= MaxClients; o++)
+		{
+			if (!human_bot(o) || !is_user_alive(o) || g_BotBase[o] != s || g_Task[o] == T_PLACE || carries_door(o))
+				continue
+			pev(o, pev_origin, p)
+			if (get_distance_f(p, c) < bd)
+			{
+				bd = get_distance_f(p, c)
+				best = o
+			}
+		}
+	}
+	if (best && retake_by(best, b))
+		log_amx("[botbuild] hard door, slot %d: block %d on its run-up, %d takes it off", s, ent, best)
+}
+
+// Whether a builder's carrying (or fetching) one of its base's hard door's blocks
+bool:carries_door(id)
+{
+	new b = g_TBlk[id], s = g_BotBase[id]
+	if (b < 0 || s < 0 || s >= MAX_ACT)
+		return false
+	for (new t = 0; t < g_SbBN[SB_MAX + s]; t++)
+		if (g_SbB[s][t] == b)
+			return true
+	return false
 }
 
 // The round's over: how many got in that way
