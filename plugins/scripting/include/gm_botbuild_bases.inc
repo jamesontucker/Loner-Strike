@@ -4400,7 +4400,13 @@ bool:hd_due(Float:now)
 	// (its sill still not in with 20 s of the build left and nobody bringing it: the door's left plain, now, and the
 	// builders go in by it - as players drop a door they've no block for, not fetch a far one to the end and leave it
 	// out of the door for the prep. aztec: "its blocks didn't get there", and the builders were still outside it)
-	if ((left < 20.0 || (get_cvar_num("gm_botbuild_test_giveup") && left < 45.0)) && g_SbBN[i] > 0 && !sb_placed(s, 0) && !sb_who(s, 0))
+	if (left < 20.0 && g_SbBN[i] > 0 && !sb_placed(s, 0) && !sb_who(s, 0))
+	{
+		hd_give_up(s)
+		return false
+	}
+	// (test: gm_botbuild_test_giveup 1 - every door given up 60 s before the build's end, whoever's bringing its blocks)
+	if (get_cvar_num("gm_botbuild_test_giveup") && left < 60.0 && g_SbBN[i] > 0)
 	{
 		hd_give_up(s)
 		return false
