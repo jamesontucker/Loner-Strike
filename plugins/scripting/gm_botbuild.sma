@@ -274,6 +274,7 @@ new g_CornerWhy[5]                                     // (the debug log: room c
 new bool:g_Trig[MAX_AREAS], bool:g_Lift[MAX_AREAS]                            // in a teleport or a push (a lift, a minigame's way in): no place for a base
 new g_Mark[MAX_AREAS], g_Stamp
 new g_InBase[MAX_AREAS]                                // bit k: in candidate base k
+new bool:g_WallMe[MAX_AREAS]                           // walled this round by a builder that ran into a block on it (detour_wall)
 
 // ---- the base candidates (once a map) --------------------------------------------------------
 new g_Plan                                             // 0 not yet, 1 working, 2 done, -1 no mesh / nothing found
@@ -2989,6 +2990,7 @@ public ev_newround()
 	arrayset(g_Breached, false, MAX_ACT)
 	g_Building = false
 	botnav_wall(-1, 0)
+	arrayset(g_WallMe, false, MAX_AREAS)
 	sb_newround()
 	if (g_Replan)
 	{
@@ -4524,6 +4526,25 @@ public task_tick()
 				stSaid[id] = true
 				log_amx("[botbuild] stuck: builder %d 10 s in the prep at %.0f %.0f %.0f (nav %d, on a way %d, turn %d)", id, sp[0], sp[1], sp[2],
 					botnav_status(id), g_RpBase[id] >= 0, g_RpWho[g_S] == id)
+			}
+			// (walking in and got nowhere 8 s, not waiting its turn at a way in: Base Builder's own way out, /respawn - a
+			// builder may in the build and the prep - and the walk in again from the spawn, the walls it ran into known to
+			// the routes by then. Once a round)
+			static Float:rsAt[33]
+			new bool:waits = sb_shown(g_Act[g_S]) && g_RpWho[g_S] != id && g_RpBase[id] < 0
+			if (g_WalkIn[id] && !inside(id) && !waits && g_RpBase[id] < 0 && now - stSince[id] > 8.0 && rsAt[id] < g_PrepAt
+				&& bb_prep() && now - g_PrepAt < 22.0)
+			{
+				rsAt[id] = now
+				log_amx("[botbuild] stuck: builder %d walking in got nowhere 8 s at %.0f %.0f %.0f (nav %d): /respawn, and in again from the spawn",
+					id, sp[0], sp[1], sp[2], botnav_status(id))
+				g_Stat[ST_RESPAWN]++
+				botnav_stop(id)
+				ExecuteHamB(Ham_CS_RoundRespawn, id)
+				g_WalkIn[id] = false
+				g_ReWalk[id] = now
+				vec_copy(sp, stAt[id])
+				stSince[id] = now
 			}
 		}
 		if (g_WalkIn[id])
@@ -7555,6 +7576,16 @@ bool:detour(id, Float:now)
 	}
 	if (now - since[id] < 1.0)
 		return false
+	// (up against a block in a wall - the mesh doesn't know them: the floor the block stands on, or the floor past it, walled
+	// for the round's routes, as a player who's run into a wall goes another way, and its way there routed again. Aztec's
+	// builders walked the mesh's way to their door into a block of their own south wall the whole prep, side-stepping and
+	// back into it, 8 of 8 out)
+	if (detour_wall(id, me))
+	{
+		since[id] = now
+		go_to(id, g_Goal[id])
+		return true
+	}
 	// the clear way that's most the way it wants to go (a bit of luck in it: the same one again
 	// didn't help the last time)
 	new Float:q[3], Float:best[3], Float:bestV = -9.0, Float:f
@@ -7584,6 +7615,39 @@ bool:detour(id, Float:now)
 	botnav_path_to(id, best)
 	until[id] = now + 0.8
 	return true
+}
+
+// detour's part: the block it's up against is one in a wall (anyone's): the nav area under it, else the one past it, walled
+// (not one of a base's floor, nor the one it stands on or is headed for). True: one was
+bool:detour_wall(id, const Float:me[3])
+{
+	new b = block_in_way(id, me)
+	if (b < 0 || g_BState[b] != B_PLACED)
+		return false
+	new Float:c[3], Float:p[3], Float:dir[2], Float:goal[3]
+	block_center(b, c)
+	vec_copy(g_Goal[id], goal)
+	new Float:d = floatmax(1.0, dist2d(me, g_Step[id]))
+	dir[0] = (g_Step[id][0] - me[0]) / d
+	dir[1] = (g_Step[id][1] - me[1]) / d
+	new Float:at[3]
+	vec_copy(me, at)
+	new mine = botnav_area_at(at), there = botnav_area_at(goal)
+	new Float:reach = floatmax(g_BSize[b][0], g_BSize[b][1]) * 0.5 + 40.0
+	for (new t = 0; t < 2; t++)
+	{
+		p[0] = t ? c[0] + dir[0] * reach : c[0]
+		p[1] = t ? c[1] + dir[1] * reach : c[1]
+		p[2] = me[2]
+		new a = botnav_area_at(p)
+		if (a < 0 || a == mine || a == there || a >= MAX_AREAS || g_InBase[a] || g_WallMe[a])
+			continue
+		g_WallMe[a] = true
+		botnav_wall(a, 1)
+		dbg("stuck: builder %d at %.0f %.0f %.0f against block %d of a wall on its way in: nav area %d walled, routed again", id, me[0], me[1], me[2], g_BEnt[b], a)
+		return true
+	}
+	return false
 }
 
 // Walked in by this plugin (the brain finds no way through its own walls often enough): in the prep,
