@@ -4402,13 +4402,15 @@ bool:hd_due(Float:now)
 	// out of the door for the prep. aztec: "its blocks didn't get there", and the builders were still outside it)
 	if (left < 20.0 && g_SbBN[i] > 0 && !sb_placed(s, 0) && !sb_who(s, 0))
 	{
-		hd_give_up(s)
+		new why[96]
+		formatex(why, charsmax(why), g_SbTries[s][0] >= 9 ? "no block for its sill within a walk" : "its sill not in with 20 s left after %d fetch(es)", g_SbTries[s][0])
+		hd_give_up(s, why)
 		return false
 	}
 	// (test: gm_botbuild_test_giveup 1 - every door given up 60 s before the build's end, whoever's bringing its blocks)
 	if (get_cvar_num("gm_botbuild_test_giveup") && left < 60.0 && g_SbBN[i] > 0)
 	{
-		hd_give_up(s)
+		hd_give_up(s, "the give-up test")
 		return false
 	}
 	for (new t = 0; t < g_SbBN[i]; t++)
@@ -4418,7 +4420,7 @@ bool:hd_due(Float:now)
 }
 
 // A hard, jump or crawl door given up in the build: its blocks home again, a plain doorway
-hd_give_up(s)
+hd_give_up(s, const why[])
 {
 	new i = SB_MAX + s
 	// (anyone bringing one of its blocks lets it go: there's no place for it now)
@@ -4430,7 +4432,7 @@ hd_give_up(s)
 	g_SbBN[i] = 0
 	g_SbPN[i] = 0
 	g_HdLid[s] = false
-	log_amx("[botbuild] base %d: its %s given up in the build (%s), a plain door", g_Act[s], DK_NAME[g_DoorKind[s]][2], "its sill didn't come in time")
+	log_amx("[botbuild] base %d: its %s given up in the build (%s), a plain door", g_Act[s], DK_NAME[g_DoorKind[s]][2], why)
 	g_DoorKind[s] = DK_PLAIN
 }
 
