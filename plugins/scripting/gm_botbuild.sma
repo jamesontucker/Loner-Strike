@@ -4541,7 +4541,14 @@ public task_tick()
 					pev(id, pev_origin, mp)
 					vec_copy(st, st2)
 					st2[2] = mp[2]
-					if (dist2d(mp, st) > 30.0 && dist2d(mp, st) < 220.0 && floatabs(mp[2] - st[2] - 36.0) < 40.0 && walk_straight(mp, st2))
+					// (not when it's there already, as near as a player stops: its turn and in reach of the way's start, the way
+					// takes it from there; waiting, within a step of where it waits - it stands and looks again. Walked on by
+					// its keys to the very spot, street's builders pushed at a start another stood on, nav idle, and the turn's
+					// holder never set off: all 8 out at the prep's end once in 31 rounds, most of 19 stalls of 10 s)
+					new i0 = sb_idx(g_S)
+					new bool:there = g_RpWho[g_S] == id ? (dist2d(mp, g_SbP[i0][0]) <= 64.0 && floatabs(mp[2] - g_SbP[i0][0][2]) <= 48.0)
+						: dist2d(mp, st) < 56.0
+					if (!there && dist2d(mp, st) > 30.0 && dist2d(mp, st) < 220.0 && floatabs(mp[2] - st[2] - 36.0) < 40.0 && walk_straight(mp, st2))
 					{
 						botnav_stop(id)
 						esc_point(id, st, 1.0)
