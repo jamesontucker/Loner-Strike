@@ -4337,6 +4337,14 @@ bool:hd_choose(s, t)
 		new Float:walk = botnav_flood_dist(4, botnav_area_at(c))
 		if (walk < 0.0)
 			continue
+		// (and where it's picked up from: a spot a player stands at to grab it, near it and walked to from the base -
+		// street's "handiest" sills had their pick-up spot 147 off, with no way there, and the door was given up)
+		if (!ensure_spot(b) || get_distance_f(g_BFetch[b], c) > 110.0)
+			continue
+		new Float:fw = botnav_flood_dist(4, botnav_area_at(g_BFetch[b]))
+		if (fw < 0.0)
+			continue
+		walk = floatmax(walk, fw)
 		new Float:v = walk + floatabs(c[2] - g_Center[k][2]) * 2.0 + floatabs(g_BSize[b][al] - 110.0) + g_BSize[b][ac] * 2.0
 		// (a crawl door's lid: the taller the better - less of the gap over it left open)
 		if (crawl)
