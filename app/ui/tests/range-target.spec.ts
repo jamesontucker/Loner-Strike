@@ -129,7 +129,9 @@ test("on the page: an edit says what it changed; the pickers are remembered", as
   await openSections(page);
   await open(page, [gun()]);
   const n = page.getByRole("spinbutton", { name: "Damage (number)" });
+  // (a typed number is sent on Enter or leaving the box: numberSlider.tsx)
   await n.fill("25");
+  await n.press("Enter");
   await expect(page.locator(".rg-caption")).toHaveText("Damage: 1 to 25");
   await expect(page.locator(".rg-caption")).toHaveText("", { timeout: 5000 });
   await page.getByRole("combobox", { name: "Target" }).selectOption("strafe");

@@ -237,7 +237,9 @@ test("in the studio: an edit plays by itself, the stance is seen, the camera sta
   await expect(view).toHaveAttribute("data-spread", "4.50");
   await expect(view).toHaveAttribute("data-eye", "93");
   // an edit: the picture's edge lights and it fires, with the new damage
+  // (a typed number is sent on Enter or leaving the box: numberSlider.tsx)
   await page.getByRole("spinbutton", { name: "Damage (number)" }).fill("77");
+  await page.getByRole("spinbutton", { name: "Damage (number)" }).press("Enter");
   await expect(page.locator(".rg-frame")).toHaveClass(/rg-edited/);
   await expect(view).toHaveAttribute("data-state", "playing");
   await expect(page.locator(".rg-ammo")).not.toHaveText("30 / 90");

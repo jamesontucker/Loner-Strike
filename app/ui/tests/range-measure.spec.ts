@@ -93,7 +93,9 @@ test("on the page: switched on they're drawn and follow an edit, switched off th
   await expect(says).toHaveAttribute("data-says", /Spread 2°/);
   await expect(page.locator(".rg-read")).toContainText("Distance: 5.1 m");
   await page.keyboard.press("Escape");
+  // (a typed number is sent on Enter or leaving the box, numberSlider.tsx; Enter keeps it in hand)
   await page.getByRole("spinbutton", { name: "Cone (number)", exact: true }).fill("5");
+  await page.getByRole("spinbutton", { name: "Cone (number)", exact: true }).press("Enter");
   await expect(says).toHaveAttribute("data-says", /Spread 5°/);
   // no two words over each other
   const boxes = await page.locator(".rg-say:not([hidden])").evaluateAll((l) => l.map((e) => e.getBoundingClientRect()).map((r) => [r.left, r.top, r.right, r.bottom]));
