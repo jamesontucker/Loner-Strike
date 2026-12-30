@@ -639,6 +639,10 @@ code, pre, .mono, .address, .err-text, .copyable, .load-error p, .console, input
 .slider-row.wide-out { grid-template-columns: auto minmax(160px, 320px) minmax(56px, max-content) 1fr; }
 /* no big number: the words beside it say the value (Men and women: "90% men, 10% women") */
 .slider-row.no-out { grid-template-columns: auto minmax(200px, 360px) 1fr; }
+/* words at both ends of the slider (Talk vs type: Type / Talk; Men and women: Men / Women): the status beside it
+   ("60% said on the mic, 40% typed") takes its own line, as on a narrow window; in the 4th column it was crushed to
+   a word a line at desktop widths once the number box came (ac52982bc) */
+.slider-row:has(> .slider-step > .muted) > .muted[aria-live] { grid-column: 1 / -1; }
 /* A slider's number, typed (numberSlider.tsx, 2.0.1): it stands where the number was shown, in the
    number's own font and color, in the app's sunken field; as wide as its longest number. */
 .nsl-box { display: inline-flex; flex: none; align-items: baseline; gap: 2px; white-space: nowrap; max-width: 100%; }

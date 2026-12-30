@@ -5,7 +5,7 @@
 // one per key.
 //   npx playwright test -c tests/bots.config.ts number-slider
 import { expect, test, type Page } from "@playwright/test";
-import { MODES, open, SETTINGS } from "./app-fakes";
+import { botsTab, MODES, open, SETTINGS, shot } from "./app-fakes";
 
 const set = (cvar: string, name: string, value: string) => ({ cvar, name, cat: 1, scope: 1, value, values: "", labels: "", visible: 1 });
 const SAVED = {
@@ -120,5 +120,32 @@ test("Bots: arrows step the number (Shift: ten steps) and save after a quiet mom
   await women.press("Enter");
   await expect.poll(() => sends(posts, "gm_women")).toEqual(["35"]);
   await expect(page.locator("#botWomen")).toHaveValue("35");
+  expect(errors).toEqual([]);
+});
+
+// A slider with words at both ends (Men / Women, Type / Talk) and a number box: the status beside it ("90% men, 10%
+// women", "60% said on the mic, 40% typed") is on its own line, one line of text, not crushed to a word a line in a
+// fourth column at desktop widths (ac52982bc's boxes widened the row). LS_SHOTS: pictures of both rows.
+test("Bots: the words beside Men and women and Talk vs type stay on one line", async ({ page }) => {
+  const { errors } = await openBots(page);
+  const oneLine = async (row: ReturnType<Page["locator"]>) => {
+    const status = row.locator(":scope > .muted[aria-live]");
+    await expect(status).toBeVisible();
+    const box = (await status.boundingBox())!;
+    const lineHeight = await status.evaluate((e) => parseFloat(getComputedStyle(e).lineHeight) || 20);
+    expect(box.height, await status.innerText()).toBeLessThan(lineHeight * 1.6);
+    // (it starts at the row's left edge: the label's column, its own line)
+    expect(Math.abs(box.x - (await row.boundingBox())!.x)).toBeLessThan(2);
+  };
+  const women = page.locator(".slider-row").filter({ has: page.locator("#botWomen") });
+  await women.scrollIntoViewIfNeeded();
+  await expect(women.locator(":scope > .muted[aria-live]")).toHaveText("90% men, 10% women");
+  await oneLine(women);
+  await shot(page, "bots-women-row");
+  await botsTab(page, "AI & voice").click();
+  const talk = page.locator("[data-talk]");
+  await talk.scrollIntoViewIfNeeded();
+  await oneLine(talk);
+  await shot(page, "bots-talk-row");
   expect(errors).toEqual([]);
 });
