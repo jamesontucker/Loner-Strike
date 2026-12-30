@@ -195,9 +195,12 @@ test("Bot chat: while one of your lines is being edited the others wait, and Don
 test("Bot chat: a long section says how many it shows and offers them all", async ({ page }) => {
   const { errors } = await openTool(page, "botchat");
   await openChatSection(page, /Freeze time, now and then/);
-  await expect(page.getByText("Showing 150 of 586 lines.")).toBeVisible();
-  await page.getByRole("button", { name: "Show all 586 lines" }).click();
-  await expect(page.locator(".bc-line:not(.mine)")).toHaveCount(586);
+  // (the section's lines as the app answers them: the fixture, which the app's tests write; 586 in 2.0.0, 615 in 2.0.1)
+  const n = (fx("status-en").sections as { name: string; lines: unknown[] }[]).find((s) => s.name === "idle")!.lines.length;
+  expect(n).toBeGreaterThan(150);
+  await expect(page.getByText(`Showing 150 of ${n} lines.`)).toBeVisible();
+  await page.getByRole("button", { name: `Show all ${n} lines` }).click();
+  await expect(page.locator(".bc-line:not(.mine)")).toHaveCount(n);
   expect(errors).toEqual([]);
 });
 

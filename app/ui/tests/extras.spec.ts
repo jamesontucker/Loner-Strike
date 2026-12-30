@@ -230,10 +230,10 @@ for (const m of ["pc", "laptop"] as const) {
     await live.getByText("Minimum, recommended and slower computers").click();
     await expect(live).toContainText("On the processor a line takes about 5 s");
     await expect(live).toContainText("RTX 2080 Ti (Vulkan): 0.5 s a line");
-    // the voice pack's disk is the pinned pack's own size (specs' disk), not a number in the text
+    // the voice pack's disk is the pinned pack's own size (specs' disk), not a number in the text: pack 2g's 250 MB (2f: 195)
     const pack = sec.locator('.ai-specs[aria-label$="Bot voices (the voice pack)"]');
     await pack.getByText("Minimum, recommended and slower computers").click();
-    await expect(pack).toContainText("Any computer; 195 MB of disk.");
+    await expect(pack).toContainText("Any computer; 250 MB of disk.");
     await sec.locator(".dl-row", { hasText: "AI Conversation" }).first().getByText("Minimum, recommended and slower computers").click();
     await page.evaluate(() => document.querySelector("#settings-downloads")?.scrollIntoView());
     await shots(page, `downloads-${m}`, "#settings-downloads");
