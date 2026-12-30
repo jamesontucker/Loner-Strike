@@ -148,7 +148,6 @@ pub const MODELS: &[Model] = &[
     // AI Conversation Full v8 (2026-12-25, ~/loner-strike-sim/chatty/v8): v7b's own weights plus a new LoRA for Romanian,
     // Bulgarian, Czech, Serbian, Croatian, Lithuanian, Kazakh and Uzbek (~11,800 native-written items) and top-ups for Korean,
     // Latvian and Turkish (1,200 each, aimed at what failed v7b's app-path test), with English and the older languages replayed.
-    // Not on the mirror yet: offered only when LONER_STRIKE_AI_FULL_DIR points at the file.
     Model {
         id: "loner-chatty-full-v8",
         name: "AI Conversation Full",
@@ -157,7 +156,7 @@ pub const MODELS: &[Model] = &[
         good_at: "Better stories and conversation, needs a strong PC.",
         credit: "Loner-Strike's fine-tune (AI Conversation v8) of Qwen3.5 2B by Alibaba Cloud, Apache 2.0.",
         page: "https://huggingface.co/Qwen/Qwen3.5-2B",
-        url: NOT_UPLOADED,
+        url: "https://dl.lonerstrike.com/models/loner-chatty-full-v8-Q4_K_M.gguf",
         // (the v8b run, 2026-12-26: full8\lora.pt continued 1 epoch on mix8b, merged onto v7b at 1.0, Q4_K_M)
         sha256: "526e23b9a0985fc0c11662b23701483bea0485d327d7f14c7a53f742e5ea3981",
         mode: PromptMode::Trained,
@@ -453,12 +452,12 @@ mod tests {
             assert!(["Fast", "Medium", "Slower"].contains(&m.speed));
         }
         assert!(model("llama32-1b").is_none(), "the outside test models are gone (1.1.1)");
-        // Light v5, Full v6 and (not uploaded yet, a test build's local file only) Full v7 and v8: the older models are retired
+        // Light v5, Full v6, Full v7 (never uploaded: a test build's local file only) and Full v8 (2.0.1): the older models are retired
         assert_eq!(MODELS.iter().map(|m| m.id).collect::<Vec<_>>(), vec!["loner-chatty-light-v5", "loner-chatty-full-v6", "loner-chatty-full-v7", "loner-chatty-full-v8"]);
         for (id, _) in RETIRED {
             assert!(model(id).is_none(), "{id}");
         }
-        assert!(MODELS.iter().all(|m| m.mode == PromptMode::Trained && (m.uploaded() || m.id == "loner-chatty-full-v7" || m.id == "loner-chatty-full-v8")));
+        assert!(MODELS.iter().all(|m| m.mode == PromptMode::Trained && (m.uploaded() || m.id == "loner-chatty-full-v7")));
     }
 
     #[test]
@@ -467,7 +466,7 @@ mod tests {
         let light = for_tier(Tier::Light, true).expect("an uploaded Light");
         assert!(light.uploaded() && light.tier == Tier::Light);
         assert_eq!(trained().id, "loner-chatty-light-v5");
-        assert_eq!(for_tier(Tier::Full, true).map(|m| m.id), Some("loner-chatty-full-v6"));
+        assert_eq!(for_tier(Tier::Full, true).map(|m| m.id), Some("loner-chatty-full-v8"));
         for m in MODELS.iter().filter(|m| m.tier == Tier::Full) {
             assert!(m.size > 1_000_000_000 && [9, 10].contains(&m.fmt), "{}", m.id);
         }
@@ -479,10 +478,10 @@ mod tests {
         assert_eq!(tier_of(Some("loner-chatty-light-11")), Some(Tier::Light));
         assert_eq!(tier_of(Some("loner-chatty-full-11")), Some(Tier::Full));
         assert_eq!(tier_of(Some("loner-chatty-full-12b")), Some(Tier::Full));
-        assert_eq!(picked(Some("loner-chatty-full-12b")).id, "loner-chatty-full-v6");
-        assert_eq!(picked(Some("loner-chatty-full-11")).id, "loner-chatty-full-v6");
+        assert_eq!(picked(Some("loner-chatty-full-12b")).id, "loner-chatty-full-v8");
+        assert_eq!(picked(Some("loner-chatty-full-11")).id, "loner-chatty-full-v8");
         assert_eq!(tier_of(Some("loner-chatty-full-v5")), Some(Tier::Full));
-        assert_eq!(picked(Some("loner-chatty-full-v5")).id, "loner-chatty-full-v6");
+        assert_eq!(picked(Some("loner-chatty-full-v5")).id, "loner-chatty-full-v8");
         assert_eq!(picked(Some("loner-chatty-8")).id, "loner-chatty-light-v5");
         assert_eq!(picked(Some("loner-chatty-light-11")).id, "loner-chatty-light-v5");
         assert_eq!(tier_of(Some("llama32-1b")), None);

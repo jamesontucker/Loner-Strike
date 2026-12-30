@@ -44,7 +44,7 @@ pub const NOT_UPLOADED: &str = "";
 /// ru zh), voices.ini's 6th field "native". 2c: pack 1 plus 28 lines bots type most (pack2.py, pack2b.py, pack2c.py).
 pub const PACK: PackFile = PackFile {
     version: "2g",
-    url: NOT_UPLOADED,
+    url: "https://dl.lonerstrike.com/voices/gm_botvoice-2g.zip",
     sha256: "3f4f29cbd58a5da2105c67ac7b291ced30c52bbe50327c1549b4ce18e24ae2e8",
     bytes: 250_237_760,
     voices: 802,
