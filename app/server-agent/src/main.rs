@@ -41,21 +41,25 @@ mod admins {
 /// rules.rs words its refusals as the app's message templates (`crate::i18n::Msg`, app/src-tauri/src/
 /// i18n.rs): here they're said in English, as the rest of ls-control's answers. (Without this the
 /// service didn't build since the app's messages became templates.)
+/// (`new` is a const fn, as the app's: rules.rs and common.rs list their messages in consts for the
+/// reply middleware, DENY_TEXTS and OUTRANKED_MSG, and ls-control didn't build with a plain fn)
 mod i18n {
-    pub struct Msg(String);
+    use std::borrow::Cow;
+
+    pub struct Msg(Cow<'static, str>);
 
     impl Msg {
-        pub fn new(_key: &str, en: &str) -> Msg {
-            Msg(en.to_string())
+        pub const fn new(_key: &'static str, en: &'static str) -> Msg {
+            Msg(Cow::Borrowed(en))
         }
 
         #[allow(dead_code)]
         pub fn arg(self, name: &str, value: impl std::fmt::Display) -> Msg {
-            Msg(self.0.replace(&format!("{{{{{name}}}}}"), &value.to_string()))
+            Msg(Cow::Owned(self.0.replace(&format!("{{{{{name}}}}}"), &value.to_string())))
         }
 
         pub fn en(self) -> String {
-            self.0
+            self.0.into_owned()
         }
     }
 }
