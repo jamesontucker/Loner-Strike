@@ -31,6 +31,7 @@
 #include <amxmodx>
 #include <amxmisc>
 #include <fakemeta>
+#include <ls_cmd>
 #include <hamsandwich>
 #include <cstrike>
 #include <fun>
@@ -4577,7 +4578,11 @@ stock tell_brain()
 {
 	if (!g_brain)
 		return;
-	server_cmd("ls_weapon clear");
+	/* (each line straight to the brain, run now, alone (ls_cmd.inc): two lines a weapon, some 230 letters,
+	   queued with server_cmd overflow the engine's command buffer at about 70 weapons and the rest never
+	   reached the brain; and running the whole queue would run a waiting map change inside this plugin. A brain
+	   without ls_cmd gets them queued, as before) */
+	ls_brain_now("ls_weapon clear");
 	for (new w = 0; w < g_n; w++)
 	{
 		/* what a hit takes in all: a rocket's blast counts too, and half of a chain's first link */
@@ -4586,17 +4591,12 @@ stock tell_brain()
 			hit += g_fxDamage[w];
 		if (g_chain[w] > 0)
 			hit *= 1.0 + 0.5 * g_chainKeep[w];
-		server_cmd("ls_weapon def %d %s class=%s dmg=%.1f pellets=%d rate=%.3f spread=%.2f range=%.0f rmod=%.3f clip=%d reload=%.2f proj=%.0f mode=%s cost=%d team=%d fx=%s fxr=%.0f role=%s kind=%s",
+		ls_brain_now("ls_weapon def %d %s class=%s dmg=%.1f pellets=%d rate=%.3f spread=%.2f range=%.0f rmod=%.3f clip=%d reload=%.2f proj=%.0f mode=%s cost=%d team=%d fx=%s fxr=%.0f role=%s kind=%s",
 			w, BASES[g_base[w]][B_NAME], CLASS_WORDS[g_class[w]], hit, g_spread[w] == SP_PATTERN ? max(g_nPat[w], 1) : g_pellets[w],
 			g_rate[w], g_spread[w] == SP_LASER ? 0.0 : g_spreadDeg[w], g_range[w], g_rangeMod[w], g_clip[w], g_reload[w],
 			g_proj[w] != PJ_NONE ? g_projSpeed[w] : 0.0, MODE_WORDS[g_mode[w]], g_price[w], g_offerTeam[w], FX_WORDS[g_fx[w]], g_fxRadius[w], ROLE_WORDS[g_role[w]], KIND_WORDS[g_kind[w]]);
-		server_cmd("ls_weapon offer %d %d", w, g_offer[w] && g_give[w] == GIVE_BUY ? 1 : 0);
-		/* (run them as they go: two lines a weapon, some 230 letters, overflow the engine's command
-		   buffer at about 70 weapons, and the rest never reached the brain) */
-		if (w % 16 == 15)
-			server_exec();
+		ls_brain_now("ls_weapon offer %d %d", w, g_offer[w] && g_give[w] == GIVE_BUY ? 1 : 0);
 	}
-	server_exec();
 }
 
 /* ======================================================================================== */
