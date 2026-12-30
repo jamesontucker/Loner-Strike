@@ -10,6 +10,8 @@
 //   site-*.spec.ts          tests/site.config.ts       (the website, a static server over site/)
 //   walk-*.spec.ts          tests/walk.config.ts       (the walkthroughs, Vite only, every request faked)
 //   local-key.spec.ts       tests/local-key.config.ts  (a server started with the window key, by hand)
+//   radio-live-all.spec.ts, radio-soak.spec.ts  tests/radio-live.config.ts  (headless Edge, the live stations)
+//   radio-site-edge.spec.ts tests/radio-site-edge.config.ts  (headless Edge, the website over a static server)
 //   tests/game-fixtures.mjs's FIXTURE_SPECS  tests/fixtures.config.ts  (after this one, on the same
 //                           dev server: it writes creature types, a custom weapon and trim skins in)
 import { defineConfig } from "@playwright/test";
@@ -18,7 +20,7 @@ import { FIXTURE_SPECS } from "./tests/game-fixtures.mjs";
 const port = Number(process.env.LS_VITE_PORT) || 5173;
 
 /** Specs another config runs (above). */
-export const ELSEWHERE = ["deck.spec.ts", "i18n-200-shots.spec.ts", "site-*.spec.ts", "walk-*.spec.ts", "local-key.spec.ts", ...FIXTURE_SPECS];
+export const ELSEWHERE = ["deck.spec.ts", "i18n-200-shots.spec.ts", "site-*.spec.ts", "walk-*.spec.ts", "local-key.spec.ts", "radio-live-all.spec.ts", "radio-soak.spec.ts", "radio-site-edge.spec.ts", ...FIXTURE_SPECS];
 
 export default defineConfig({
   testDir: "tests",
