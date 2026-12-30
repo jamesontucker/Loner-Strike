@@ -45,6 +45,7 @@
     "switchesIn": "Attivale o disattivale e cambiane le impostazioni in <bots>Gioca › Bot › IA e voce</bots>.",
     "downloaded": "Scaricato",
     "notDownloaded": "Non scaricato",
+    "aiOlder": "In uso la versione precedente",
     "downloading": "Download… {{pct}}%",
     "unpacking": "Estrazione…",
     "download": "Scarica",

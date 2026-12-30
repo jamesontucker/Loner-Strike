@@ -45,6 +45,7 @@
     "switchesIn": "I-on o i-off ang mga ito at baguhin ang settings nila sa <bots>Maglaro › Mga bot › AI at boses</bots>.",
     "downloaded": "Na-download",
     "notDownloaded": "Hindi pa na-download",
+    "aiOlder": "Mas lumang bersyon ang gamit",
     "downloading": "Dina-download… {{pct}}%",
     "unpacking": "Ina-unpack…",
     "download": "I-download",

@@ -83,7 +83,8 @@
     "aiModel": "AI-samtal: {{model}}",
     "aiDownloading": "AI-samtal: laddar ner, {{pct}} %",
     "aiProblem": "AI-samtal: fungerar inte",
-    "aiNoModel": "AI-samtal: modellen är inte nedladdad"
+    "aiNoModel": "AI-samtal: modellen är inte nedladdad",
+    "aiOlder": "AI-samtal: {{model}}, uppdatering finns"
   },
   "smartChat": {
     "notWorking": "Fungerar inte. {{reason}} Bottarna använder sina skrivna repliker.",
@@ -92,6 +93,7 @@
     "starting": "Startar…",
     "waiting": "På. Det startar när du spelar.",
     "missing": "På, men modellen är inte nedladdad. Bottarna använder sina skrivna repliker tills du laddar ner den.",
+    "olderModel": "Bottarna använder den äldre versionen av den här modellen tills du laddar ner uppdateringen.",
     "replaced": "Av. 2.0 ersatte modellen du använde. Slå på det här för att ladda ner den nya ({{size}}).",
     "off": "Av",
     "title": "AI-samtal",
@@ -132,6 +134,8 @@
     "needsShort": "Kräver ungefär 1 GB ledigt minne och lite CPU medan bottarna svarar.",
     "sharedNote": "Laddas ner en gång för den här datorn och delas av ditt spel och lokala servrar.",
     "downloadSize": "Ladda ner ({{size}})",
+    "updateSize": "Ladda ner uppdateringen ({{size}})",
+    "downloadingShort": "Laddar ner…",
     "downloadingOf": "Laddar ner… {{pct}} % av {{size}}",
     "downloadFailed": "Nedladdningen misslyckades. {{reason}}",
     "downloadedTag": "Nedladdad",
@@ -151,6 +155,7 @@
     "recommended": "Rekommenderas för den här datorn",
     "recommendedServer": "Rekommenderas för den här servern",
     "notDownloaded": "Inte nedladdad än",
+    "olderTag": "Äldre version nedladdad",
     "switching": "Byter modell…",
     "switchesAfter": "Laddar ner {{name}}… {{pct}} % av {{size}}. Bytet sker när det är klart.",
     "fullSlow": "Svaren kan bli långsamma på den här datorn.",

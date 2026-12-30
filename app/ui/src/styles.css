@@ -2194,6 +2194,9 @@ details.talk-fold > summary { font-size: 17px; font-weight: 700; color: var(--bo
 .bot-talk:not(.quiet) .ok { color: var(--ok); }
 .bot-talk .err { color: var(--weak); }
 .sc-status.warn { color: var(--warn); }
+/* on without the tier's newest model: its Download (update) by the status (SmarterChat.tsx) */
+.sc-update { margin-top: 6px; gap: 6px 10px; }
+.sc-update .small-note { margin: 0; }
 /* Light or Full: two cards side by side (stacked on a phone), the picked one raised and lit */
 .sc-choice { border-top: 1px solid var(--bevel-lo); padding-top: 10px; display: grid; gap: 8px; }
 .sc-choice-head { display: flex; align-items: center; gap: 6px; }

@@ -45,6 +45,7 @@
     "switchesIn": "Schalte sie ein oder aus und ändere ihre Einstellungen unter <bots>Spielen › Bots › KI & Sprache</bots>.",
     "downloaded": "Heruntergeladen",
     "notDownloaded": "Nicht heruntergeladen",
+    "aiOlder": "Ältere Version in Gebrauch",
     "downloading": "Wird heruntergeladen… {{pct}} %",
     "unpacking": "Wird entpackt…",
     "download": "Herunterladen",

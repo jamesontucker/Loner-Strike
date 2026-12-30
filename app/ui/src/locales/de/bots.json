@@ -83,7 +83,8 @@
     "aiModel": "KI-Gespräche: {{model}}",
     "aiDownloading": "KI-Gespräche: lädt herunter, {{pct}} %",
     "aiProblem": "KI-Gespräche: funktioniert nicht",
-    "aiNoModel": "KI-Gespräche: Modell nicht heruntergeladen"
+    "aiNoModel": "KI-Gespräche: Modell nicht heruntergeladen",
+    "aiOlder": "KI-Gespräche: {{model}}, Update verfügbar"
   },
   "smartChat": {
     "notWorking": "Funktioniert nicht. {{reason}} Bots nutzen ihre geschriebenen Zeilen.",
@@ -92,6 +93,7 @@
     "starting": "Startet…",
     "waiting": "An. Startet, sobald du spielst.",
     "missing": "An, aber das Modell ist nicht heruntergeladen. Bots nutzen ihre geschriebenen Zeilen, bis du es herunterlädst.",
+    "olderModel": "Bots nutzen die ältere Version dieses Modells, bis du das Update herunterlädst.",
     "replaced": "Aus. 2.0 hat das Modell ersetzt, das du genutzt hast. Schalte das hier ein, um das neue herunterzuladen ({{size}}).",
     "off": "Aus",
     "title": "KI-Gespräche",
@@ -132,6 +134,8 @@
     "needsShort": "Braucht etwa 1 GB freien Arbeitsspeicher und etwas CPU, während Bots antworten.",
     "sharedNote": "Wird einmal für diesen Computer heruntergeladen und von deinem Spiel und lokalen Servern geteilt.",
     "downloadSize": "Herunterladen ({{size}})",
+    "updateSize": "Update herunterladen ({{size}})",
+    "downloadingShort": "Lädt herunter…",
     "downloadingOf": "Lädt herunter… {{pct}} % von {{size}}",
     "downloadFailed": "Download fehlgeschlagen. {{reason}}",
     "downloadedTag": "Heruntergeladen",
@@ -151,6 +155,7 @@
     "recommended": "Empfohlen für diesen Computer",
     "recommendedServer": "Empfohlen für diesen Server",
     "notDownloaded": "Noch nicht heruntergeladen",
+    "olderTag": "Ältere Version heruntergeladen",
     "switching": "Modell wird gewechselt…",
     "switchesAfter": "Modell „{{name}}“ wird heruntergeladen… {{pct}} % von {{size}}. Danach wird gewechselt.",
     "fullSlow": "Antworten können auf diesem Computer langsam sein.",

@@ -83,7 +83,8 @@
     "aiModel": "MI-beszélgetés: {{model}}",
     "aiDownloading": "MI-beszélgetés: letöltés, {{pct}}%",
     "aiProblem": "MI-beszélgetés: nem működik",
-    "aiNoModel": "MI-beszélgetés: a modell nincs letöltve"
+    "aiNoModel": "MI-beszélgetés: a modell nincs letöltve",
+    "aiOlder": "MI-beszélgetés: {{model}}, frissítés érhető el"
   },
   "smartChat": {
     "notWorking": "Nem működik. {{reason}} A botok a megírt soraikat használják.",
@@ -92,6 +93,7 @@
     "starting": "Indítás…",
     "waiting": "Be. Akkor indul, amikor játszol.",
     "missing": "Be van kapcsolva, de a modellje nincs letöltve. Amíg le nem töltöd, a botok a megírt soraikat használják.",
+    "olderModel": "A botok a modell régebbi verzióját használják, amíg le nem töltöd a frissítést.",
     "replaced": "Ki. A 2.0 lecserélte az általad használt modellt. Kapcsold be, hogy letöltsd az újat ({{size}}).",
     "off": "Ki",
     "title": "MI-beszélgetés",
@@ -132,6 +134,8 @@
     "needsShort": "Kb. 1 GB szabad memória kell hozzá, és némi CPU, amíg a botok válaszolnak.",
     "sharedNote": "Egyszer töltődik le erre a gépre, a játékod és a helyi szervereid közösen használják.",
     "downloadSize": "Letöltés ({{size}})",
+    "updateSize": "Frissítés letöltése ({{size}})",
+    "downloadingShort": "Letöltés…",
     "downloadingOf": "Letöltés… {{pct}}% / {{size}}",
     "downloadFailed": "A letöltés nem sikerült. {{reason}}",
     "downloadedTag": "Letöltve",
@@ -151,6 +155,7 @@
     "recommended": "Ehhez a géphez ajánlott",
     "recommendedServer": "Ajánlott ehhez a szerverhez",
     "notDownloaded": "Még nincs letöltve",
+    "olderTag": "Régebbi verzió letöltve",
     "switching": "Modellváltás…",
     "switchesAfter": "Letöltés: {{name}}… {{pct}}% / {{size}}. Átvált, amikor kész.",
     "fullSlow": "Ezen a gépen lassúak lehetnek a válaszok.",

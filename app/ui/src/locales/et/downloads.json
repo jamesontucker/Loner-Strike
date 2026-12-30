@@ -45,6 +45,7 @@
     "switchesIn": "Lülita need sisse või välja ja muuda nende seadeid jaotises <bots>„Mängi › Botid › TI ja hääl“</bots>.",
     "downloaded": "Alla laaditud",
     "notDownloaded": "Pole alla laaditud",
+    "aiOlder": "Kasutusel on vanem versioon",
     "downloading": "Allalaadimine… {{pct}}%",
     "unpacking": "Lahtipakkimine…",
     "download": "Laadi alla",

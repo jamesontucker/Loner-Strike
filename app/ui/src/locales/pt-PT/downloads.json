@@ -45,6 +45,7 @@
     "switchesIn": "Liga-as, desliga-as e muda as definições em <bots>Jogar › Bots › IA e voz</bots>.",
     "downloaded": "Transferido",
     "notDownloaded": "Não transferido",
+    "aiOlder": "Versão anterior em uso",
     "downloading": "A transferir… {{pct}}%",
     "unpacking": "A descompactar…",
     "download": "Transferir",

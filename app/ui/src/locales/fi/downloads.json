@@ -45,6 +45,7 @@
     "switchesIn": "Ota ne käyttöön tai pois käytöstä ja muuta niiden asetuksia kohdassa <bots>Pelaa › Botit › Tekoäly ja ääni</bots>.",
     "downloaded": "Ladattu",
     "notDownloaded": "Ei ladattu",
+    "aiOlder": "Vanhempi versio käytössä",
     "downloading": "Ladataan… {{pct}} %",
     "unpacking": "Puretaan…",
     "download": "Lataa",

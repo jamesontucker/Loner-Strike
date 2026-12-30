@@ -83,7 +83,8 @@
     "aiModel": "AI konverzácia: {{model}}",
     "aiDownloading": "AI konverzácia: sťahovanie, {{pct}} %",
     "aiProblem": "AI konverzácia: nefunguje",
-    "aiNoModel": "AI konverzácia: model nie je stiahnutý"
+    "aiNoModel": "AI konverzácia: model nie je stiahnutý",
+    "aiOlder": "AI konverzácia: {{model}}, k dispozícii je aktualizácia"
   },
   "smartChat": {
     "notWorking": "Nefunguje. {{reason}} Boti používajú napísané hlášky.",
@@ -92,6 +93,7 @@
     "starting": "Spúšťanie…",
     "waiting": "Zap. Spustí sa, keď hráš.",
     "missing": "Zap., ale jej model nie je stiahnutý. Kým ho nestiahneš, boti používajú napísané hlášky.",
+    "olderModel": "Boti používajú staršiu verziu tohto modelu, kým nestiahneš aktualizáciu.",
     "replaced": "Vyp. Verzia 2.0 nahradila tvoj doterajší model. Zapni to a stiahne sa nový ({{size}}).",
     "off": "Vyp.",
     "title": "AI konverzácia",
@@ -132,6 +134,8 @@
     "needsShort": "Kým boti odpovedajú, potrebuje asi 1 GB voľnej pamäte a trochu CPU.",
     "sharedNote": "Stiahne sa raz pre tento počítač, zdieľa ho tvoja hra aj lokálne servery.",
     "downloadSize": "Stiahnuť ({{size}})",
+    "updateSize": "Stiahnuť aktualizáciu ({{size}})",
+    "downloadingShort": "Sťahovanie…",
     "downloadingOf": "Sťahovanie… {{pct}} % z {{size}}",
     "downloadFailed": "Sťahovanie zlyhalo. {{reason}}",
     "downloadedTag": "Stiahnuté",
@@ -151,6 +155,7 @@
     "recommended": "Odporúčané pre tento počítač",
     "recommendedServer": "Odporúčané pre tento server",
     "notDownloaded": "Zatiaľ nestiahnuté",
+    "olderTag": "Stiahnutá staršia verzia",
     "switching": "Prepínanie modelu…",
     "switchesAfter": "Sťahovanie: {{name}}… {{pct}} % z {{size}}. Prepne sa, keď bude hotovo.",
     "fullSlow": "Na tomto počítači môžu byť odpovede pomalé.",

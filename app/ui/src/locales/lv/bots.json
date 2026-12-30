@@ -83,7 +83,8 @@
     "aiModel": "MI sarunas: {{model}}",
     "aiDownloading": "MI sarunas: lejupielādē, {{pct}}%",
     "aiProblem": "MI sarunas: nedarbojas",
-    "aiNoModel": "MI sarunas: modelis nav lejupielādēts"
+    "aiNoModel": "MI sarunas: modelis nav lejupielādēts",
+    "aiOlder": "MI sarunas: {{model}}, pieejams atjauninājums"
   },
   "smartChat": {
     "notWorking": "Nedarbojas. {{reason}} Boti lieto savas uzrakstītās frāzes.",
@@ -92,6 +93,7 @@
     "starting": "Palaiž…",
     "waiting": "Ieslēgts. Sāksies, kad spēlēsi.",
     "missing": "Ieslēgtas, bet modelis nav lejupielādēts. Kamēr to nelejupielādēsi, boti lieto uzrakstītās frāzes.",
+    "olderModel": "Kamēr nebūsi lejupielādējis atjauninājumu, boti izmanto šī modeļa vecāko versiju.",
     "replaced": "Izslēgtas. 2.0 nomainīja tevis lietoto modeli. Ieslēdz, lai lejupielādētu jauno ({{size}}).",
     "off": "Izslēgts",
     "title": "MI sarunas",
@@ -132,6 +134,8 @@
     "needsShort": "Vajag ap 1 GB brīvas atmiņas un nedaudz procesora, kamēr boti atbild.",
     "sharedNote": "Lejupielādē vienreiz šim datoram, un to kopīgi izmanto tava spēle un lokālie serveri.",
     "downloadSize": "Lejupielādēt ({{size}})",
+    "updateSize": "Lejupielādēt atjauninājumu ({{size}})",
+    "downloadingShort": "Lejupielādē…",
     "downloadingOf": "Lejupielādē… {{pct}}% no {{size}}",
     "downloadFailed": "Lejupielāde neizdevās. {{reason}}",
     "downloadedTag": "Lejupielādēts",
@@ -151,6 +155,7 @@
     "recommended": "Ieteicams šim datoram",
     "recommendedServer": "Ieteicams šim serverim",
     "notDownloaded": "Vēl nav lejupielādēts",
+    "olderTag": "Lejupielādēta vecāka versija",
     "switching": "Maina modeli…",
     "switchesAfter": "Lejupielādē modeli „{{name}}”… {{pct}}% no {{size}}. Pārslēgsies, kad lejupielāde būs pabeigta.",
     "fullSlow": "Šajā datorā atbildes var būt lēnas.",

@@ -83,7 +83,8 @@
     "aiModel": "Rozmowy z AI: {{model}}",
     "aiDownloading": "Rozmowy z AI: pobieranie, {{pct}}%",
     "aiProblem": "Rozmowy z AI: nie działają",
-    "aiNoModel": "Rozmowy z AI: model nie jest pobrany"
+    "aiNoModel": "Rozmowy z AI: model nie jest pobrany",
+    "aiOlder": "Rozmowy z AI: {{model}}, dostępna aktualizacja"
   },
   "smartChat": {
     "notWorking": "Nie działa. {{reason}} Boty używają gotowych kwestii.",
@@ -92,6 +93,7 @@
     "starting": "Uruchamianie…",
     "waiting": "Włączone. Ruszy, gdy zaczniesz grać.",
     "missing": "Włączone, ale model nie jest pobrany. Boty używają gotowych kwestii, dopóki go nie pobierzesz.",
+    "olderModel": "Boty używają starszej wersji tego modelu, dopóki nie pobierzesz aktualizacji.",
     "replaced": "Wyłączone. Wersja 2.0 zastąpiła twój dotychczasowy model. Włącz, żeby pobrać nowy ({{size}}).",
     "off": "Wyłączony",
     "title": "Rozmowy z AI",
@@ -132,6 +134,8 @@
     "needsShort": "Potrzebuje około 1 GB wolnej pamięci i trochę CPU, gdy boty odpowiadają.",
     "sharedNote": "Pobierany raz na ten komputer i wspólny dla twojej gry i lokalnych serwerów.",
     "downloadSize": "Pobierz ({{size}})",
+    "updateSize": "Pobierz aktualizację ({{size}})",
+    "downloadingShort": "Pobieranie…",
     "downloadingOf": "Pobieranie… {{pct}}% z {{size}}",
     "downloadFailed": "Pobieranie nie powiodło się. {{reason}}",
     "downloadedTag": "Pobrany",
@@ -151,6 +155,7 @@
     "recommended": "Zalecany dla tego komputera",
     "recommendedServer": "Zalecany dla tego serwera",
     "notDownloaded": "Jeszcze niepobrany",
+    "olderTag": "Pobrana starsza wersja",
     "switching": "Zmiana modelu…",
     "switchesAfter": "Pobieranie modelu „{{name}}”… {{pct}}% z {{size}}. Przełączy się po zakończeniu.",
     "fullSlow": "Na tym komputerze odpowiedzi mogą być wolne.",

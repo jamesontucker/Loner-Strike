@@ -26,10 +26,12 @@ export function failReason(s: Pick<Status, "reason" | "model_name" | "why" | "re
   return `${s.model_name ?? ""}: ${serverText(s, "why")}${when}`;
 }
 /** One of the two models to pick from: Light or Full. */
-export type TierOption = { tier: "light" | "full"; model: string; name: string; size: number; downloaded: boolean; local?: boolean; recommended: boolean; slow: boolean };
+export type TierOption = { tier: "light" | "full"; model: string; name: string; size: number; downloaded: boolean; local?: boolean; recommended: boolean; slow: boolean; older?: boolean };
 /** The Light/Full choice for one place (your game, a server): only shown with both there. */
 export type Choice = { current: string; tiers: TierOption[]; cores?: number; ram?: number };
-export type ScInfo = { enabled: boolean; replaced?: boolean; model: string | null; models: Model[]; servers?: string[]; supported: boolean; unsupported_on?: string | null; download: Download; status: Status; choice?: Choice; error?: string };
+/** The tier's older model this computer runs until the tier's newest (`model`) is downloaded (2.0.0's Full v6). */
+export type Older = { id: string; name: string; size: number; langs?: string[] } | null;
+export type ScInfo = { enabled: boolean; replaced?: boolean; model: string | null; older?: Older; models: Model[]; servers?: string[]; supported: boolean; unsupported_on?: string | null; download: Download; status: Status; choice?: Choice; error?: string };
 type Reply = { bot: string; persona: string; mood: string; text?: string | null; rejected?: string | null; ms?: number; error?: string };
 export type Line = { text: string; tone: "" | "ok" | "err"; spin?: boolean };
 
@@ -85,7 +87,7 @@ export function ModelChoice({ choice, target, download, busy, disabled, machine,
               </span>
               <small>{tierNote(t.tier)}</small>
               {t.recommended && <span className="tag ok">{machine ? tr("bots:smartChat.recommendedServer") : tr("bots:smartChat.recommended")}</span>}
-              <small className="muted">{t.local ? tr("bots:smartChat.localFile") : t.downloaded ? tr("bots:smartChat.downloadedTag") : tr("bots:smartChat.notDownloaded")}</small>
+              <small className="muted">{t.local ? tr("bots:smartChat.localFile") : t.downloaded ? tr("bots:smartChat.downloadedTag") : t.older ? tr("bots:smartChat.olderTag") : tr("bots:smartChat.notDownloaded")}</small>
             </span>
           </label>
         ))}
@@ -118,7 +120,7 @@ function statusLine(s: Status, enabled: boolean): Line {
 
 /** The block's frame: the switch with its status, the model, and what goes under it. `percent`:
  *  a download's bar along the switch's row (it takes no room of its own). */
-export function AiConvPanel(p: { label: string; on: boolean; switchDisabled: boolean; onSwitch: (v: boolean) => void; status: Line; percent?: number; model: ReactNode; footer?: ReactNode }) {
+export function AiConvPanel(p: { label: string; on: boolean; switchDisabled: boolean; onSwitch: (v: boolean) => void; status: Line; percent?: number; extra?: ReactNode; model: ReactNode; footer?: ReactNode }) {
   return (
     <div className="panel stack-tight ai-conv">
       <div className="row between setting-line toggle talk-head">
@@ -128,6 +130,7 @@ export function AiConvPanel(p: { label: string; on: boolean; switchDisabled: boo
             {p.status.spin && <span className="spinner" aria-hidden="true" />}
             {p.status.text}
           </p>
+          {p.extra}
         </div>
         <Switch on={p.on} label={p.label} disabled={p.switchDisabled} onChange={p.onSwitch} />
         {p.percent != null && <progress className="talk-bar" max={100} value={p.percent} aria-label={p.status.text} />}
@@ -183,7 +186,7 @@ export function Progress({ percent, text }: { percent: number | null; text: stri
 /** The model on this computer, for your game and local servers alike (`id`: a server's pick):
  *  Download with its progress when it isn't here yet, Remove (at the computer) when it is.
  *  `choice` (Light or Full) goes above it. */
-export function LocalModel({ d, id, choice }: { d: ScInfo; id?: string | null; choice?: ReactNode }) {
+export function LocalModel({ d, id, choice, older }: { d: ScInfo; id?: string | null; choice?: ReactNode; older?: Older }) {
   const toast = useToast();
   const ask = useConfirm();
   const { run: act, busy } = useActions();
@@ -223,6 +226,7 @@ export function LocalModel({ d, id, choice }: { d: ScInfo; id?: string | null; c
     <ModelLine name={m.name} bytes={m.size} needs={m.tier === "full" ? tr("bots:smartChat.needsFull") : undefined} credit={m.credit} page={m.page} side={side}>
       {going && <Progress percent={dl!.percent} text={tr("bots:smartChat.downloadingOf", { pct: dl!.percent, size: size(m.size) })} />}
       {dl?.done && dl.error && !m.downloaded && <p className="sc-status err">{tr("bots:smartChat.downloadFailed", { reason: serverText(dl) })}</p>}
+      {older && !m.downloaded && !going && <p className="sc-status">{tr("bots:smartChat.olderModel")}</p>}
       <p className="muted small-note">
         {tr("bots:smartChat.sharedNote")}
         {m.downloaded && !ON_THIS_COMPUTER && <> {tr("bots:smartChat.removeOnComputer")}</>}
@@ -297,7 +301,10 @@ export function SmarterChat() {
   const m = modelInUse(d);
   const pending = waitsForDownload(d, "play");
   const dl = d.download && d.download.id === m.id ? d.download : null;
-  const status: Line = pending
+  // (the tier's older model runs until its newest is downloaded: 2.0.0's Full v6 until v8)
+  const older = d.older ?? null;
+  // (updating from it: the older model's own state, and the Light/Full choice shows the download)
+  const status: Line = pending && !older
     ? { text: tr("bots:smartChat.turnsOnAfter"), tone: "", spin: true }
     : dl?.done && dl.error && !m.downloaded
       ? { text: tr("bots:smartChat.downloadFailed", { reason: serverText(dl) }), tone: "err" }
@@ -306,11 +313,30 @@ export function SmarterChat() {
         : statusLine(d.status, d.enabled);
   const tier = d.choice?.tiers.find((t) => t.tier === d.choice!.current);
   const hasChoice = (d.choice?.tiers.length ?? 0) > 1;
+  const runs = m.downloaded || !!older;
+  const going = !!dl && !dl.done;
+  // on without the tier's newest model: its download (Settings › Downloads & features' own) right by the status
+  const offer = d.enabled && !pending && !m.downloaded && !m.local && !going && (!!older || d.status.state === "missing");
+  const getIt = () =>
+    act("smartchat:update", async () => {
+      const r = await postJson<{ ok?: boolean; error?: string }>("/api/features/get", { ai: m.tier ?? d.choice?.current ?? "light" });
+      if (r.error) toast(serverText(r), true);
+      await Promise.all([reload(), queryClient.invalidateQueries({ queryKey: ["features"] })]);
+    }, tr("bots:smartChat.downloading", { name: m.name }));
+  const extra = offer ? (
+    <div className="row sc-update">
+      {older && <span className="muted small-note">{tr("bots:smartChat.olderModel")}</span>}
+      <BusyButton className="btn primary small" busy={busy("smartchat:update")} label={older ? tr("bots:smartChat.updateSize", { size: size(m.size) }) : tr("bots:smartChat.downloadSize", { size: size(m.size) })} busyLabel={tr("bots:smartChat.downloadingShort")} onClick={getIt} />
+    </div>
+  ) : going && older && !hasChoice ? (
+    <Progress percent={dl!.percent} text={tr("bots:smartChat.switchesAfter", { name: m.name, pct: dl!.percent, size: size(m.size) })} />
+  ) : null;
 
   const pick = async (tier: string) => {
-    // (one that isn't here yet is a download: asked first, so a curious click doesn't start 1.3 GB)
+    // (one that isn't here yet is a download: asked first, so a curious click doesn't start 1.3 GB; one
+    // whose older model is here switches at once)
     const t = d.choice?.tiers.find((x) => x.tier === tier);
-    if (t && !t.downloaded && !t.local && !(await ask(tr("bots:smartChat.pickAsk", { name: tierName(t.tier), size: size(t.size) }), { ok: tr("bots:smartChat.downloadSize", { size: size(t.size) }) }))) return;
+    if (t && !t.downloaded && !t.local && !t.older && !(await ask(tr("bots:smartChat.pickAsk", { name: tierName(t.tier), size: size(t.size) }), { ok: tr("bots:smartChat.downloadSize", { size: size(t.size) }) }))) return;
     await act("smartchat:pick", async () => {
       const r = await postJson<ScInfo>("/api/smartchat/set", { model: tier });
       if (r.error) toast(serverText(r), true);
@@ -320,7 +346,7 @@ export function SmarterChat() {
   };
 
   const toggle = (v: boolean) => {
-    if (v && !m.downloaded) return downloadThenOn(d, "play");
+    if (v && !runs) return downloadThenOn(d, "play");
     act("smartchat:on", async () => {
       const r = await postJson<ScInfo>("/api/smartchat/set", { enabled: v });
       if (r.error) toast(serverText(r), true);
@@ -336,7 +362,8 @@ export function SmarterChat() {
         switchDisabled={pending || busy("smartchat:on") || busy("smartchat:dl:play")}
         onSwitch={toggle}
         status={status}
-        percent={pending ? d.download?.percent : undefined}
+        percent={pending && !older ? d.download?.percent : undefined}
+        extra={extra}
         model={
           <div className="row between setting-line">
             <div style={{ flex: 1 }}>
@@ -346,14 +373,14 @@ export function SmarterChat() {
                 <>
                   <b>{tr("bots:smartChat.model")}</b>
                   <p className="muted">
-                    {tier ? tierName(tier.tier) : m.name} ({size((tier ?? m).size)}) · {(tier ?? m).local ? tr("bots:smartChat.localFile") : (tier ?? m).downloaded ? tr("bots:smartChat.downloadedTag") : tr("bots:smartChat.notDownloaded")}
+                    {tier ? tierName(tier.tier) : m.name} ({size((tier ?? m).size)}) · {(tier ?? m).local ? tr("bots:smartChat.localFile") : (tier ?? m).downloaded ? tr("bots:smartChat.downloadedTag") : older ? tr("bots:smartChat.olderTag") : tr("bots:smartChat.notDownloaded")}
                   </p>
                 </>
               )}
               <AiSpecs k={(tier?.tier ?? m.tier) === "full" ? "ai_full" : "ai_light"} bare />
-              <ModelLangs langs={m.langs} />
+              <ModelLangs langs={older?.langs ?? m.langs} />
             </div>
-            <button className="btn" disabled={!m.downloaded} onClick={() => setTrying(true)}>
+            <button className="btn" disabled={!runs} onClick={() => setTrying(true)}>
               {tr("bots:smartChat.tryIt")}
             </button>
           </div>
@@ -362,7 +389,7 @@ export function SmarterChat() {
           <>
             <details className="advanced">
               <summary>{tr("bots:smartChat.modelAndDownload")}</summary>
-              <LocalModel d={d} />
+              <LocalModel d={d} older={older} />
               <OrderFiles at="ai" />
             </details>
             <p className="muted small-note">{tr("bots:smartChat.playNote")}</p>
@@ -395,7 +422,7 @@ export function ModelLangs({ langs }: { langs?: string[] }) {
 export function TryIt({ info, onClose }: { info: ScInfo; onClose: () => void }) {
   const toast = useToast();
   const have = info.models.filter((m) => m.downloaded);
-  const [model, setModel] = useState(have.find((m) => m.id === info.model)?.id ?? have[0]?.id ?? "");
+  const [model, setModel] = useState(have.find((m) => m.id === (info.older?.id ?? info.model))?.id ?? have[0]?.id ?? "");
   const [text, setText] = useState("");
   const [replies, setReplies] = useState<Reply[] | null>(null);
   const [asking, setAsking] = useState(false);

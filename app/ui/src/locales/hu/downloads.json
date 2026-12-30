@@ -45,6 +45,7 @@
     "switchesIn": "Be- és kikapcsolni, illetve beállítani itt tudod őket: <bots>Játék › Botok › MI és hang</bots>.",
     "downloaded": "Letöltve",
     "notDownloaded": "Nincs letöltve",
+    "aiOlder": "Régebbi verzió használatban",
     "downloading": "Letöltés… {{pct}}%",
     "unpacking": "Kicsomagolás…",
     "download": "Letöltés",

@@ -46,6 +46,7 @@
     "switchesIn": "Zapneš, vypneš a nastavíš ich v <bots>Hrať › Boti › AI a hlas</bots>.",
     "downloaded": "Stiahnuté",
     "notDownloaded": "Nestiahnuté",
+    "aiOlder": "Používa sa staršia verzia",
     "downloading": "Sťahovanie… {{pct}} %",
     "unpacking": "Rozbaľovanie…",
     "download": "Stiahnuť",

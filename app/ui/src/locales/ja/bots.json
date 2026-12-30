@@ -83,7 +83,8 @@
     "aiModel": "AI会話：{{model}}",
     "aiDownloading": "AI会話：ダウンロード中、{{pct}}%",
     "aiProblem": "AI会話：動作していません",
-    "aiNoModel": "AI会話：モデル未ダウンロード"
+    "aiNoModel": "AI会話：モデル未ダウンロード",
+    "aiOlder": "AI会話：{{model}}、アップデートあり"
   },
   "smartChat": {
     "notWorking": "動作していません。{{reason}} ボットは用意されたセリフを使います。",
@@ -92,6 +93,7 @@
     "starting": "開始中…",
     "waiting": "オン。プレイすると開始します。",
     "missing": "オンですが、モデルがダウンロードされていません。ダウンロードするまで、ボットは用意されたセリフを使います。",
+    "olderModel": "アップデートをダウンロードするまで、ボットはこのモデルの旧バージョンを使います。",
     "replaced": "オフ。2.0で以前のモデルが置き換えられました。オンにすると新しいモデル（{{size}}）をダウンロードします。",
     "off": "オフ",
     "title": "AI会話",
@@ -132,6 +134,8 @@
     "needsShort": "ボットの返事中は約1 GBの空きメモリとある程度のCPUが必要です。",
     "sharedNote": "このコンピューターに1回だけダウンロードし、自分のゲームとローカルサーバーで共有します。",
     "downloadSize": "ダウンロード（{{size}}）",
+    "updateSize": "アップデートをダウンロード（{{size}}）",
+    "downloadingShort": "ダウンロード中…",
     "downloadingOf": "ダウンロード中… {{size}}中{{pct}}%",
     "downloadFailed": "ダウンロードに失敗しました。{{reason}}",
     "downloadedTag": "ダウンロード済み",
@@ -151,6 +155,7 @@
     "recommended": "このコンピューターにおすすめ",
     "recommendedServer": "このサーバーにおすすめ",
     "notDownloaded": "未ダウンロード",
+    "olderTag": "旧バージョンをダウンロード済み",
     "switching": "モデルを切り替え中…",
     "switchesAfter": "{{name}}をダウンロード中… {{size}}中{{pct}}%。完了すると切り替わります。",
     "fullSlow": "このコンピューターでは返事が遅くなることがあります。",

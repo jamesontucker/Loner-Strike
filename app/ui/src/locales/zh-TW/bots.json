@@ -83,7 +83,8 @@
     "aiModel": "AI 對話：{{model}}",
     "aiDownloading": "AI 對話：下載中，{{pct}}%",
     "aiProblem": "AI 對話：無法運作",
-    "aiNoModel": "AI 對話：模型未下載"
+    "aiNoModel": "AI 對話：模型未下載",
+    "aiOlder": "AI 對話：{{model}}，有可用更新"
   },
   "smartChat": {
     "notWorking": "無法運作。{{reason}} 機器人會使用預先寫好的台詞。",
@@ -92,6 +93,7 @@
     "starting": "啟動中…",
     "waiting": "已開啟。開始玩時才會啟動。",
     "missing": "已開啟，但模型還沒下載。下載前機器人會使用預先寫好的台詞。",
+    "olderModel": "在你下載更新之前，機器人會使用這個模型的舊版本。",
     "replaced": "已關閉。2.0 換掉了你之前用的模型。開啟後就會下載新的模型（{{size}}）。",
     "off": "關",
     "title": "AI 對話",
@@ -132,6 +134,8 @@
     "needsShort": "機器人回覆時需要約 1 GB 可用記憶體和一些 CPU。",
     "sharedNote": "每台電腦只需下載一次，你的遊戲和本機伺服器共用。",
     "downloadSize": "下載（{{size}}）",
+    "updateSize": "下載更新（{{size}}）",
+    "downloadingShort": "下載中…",
     "downloadingOf": "下載中… {{pct}}%，共 {{size}}",
     "downloadFailed": "下載失敗。{{reason}}",
     "downloadedTag": "已下載",
@@ -151,6 +155,7 @@
     "recommended": "推薦這台電腦使用",
     "recommendedServer": "推薦這台伺服器使用",
     "notDownloaded": "尚未下載",
+    "olderTag": "已下載舊版本",
     "switching": "正在切換模型…",
     "switchesAfter": "正在下載 {{name}}… {{pct}}%，共 {{size}}。完成後就會切換。",
     "fullSlow": "在這台電腦上回覆可能會很慢。",

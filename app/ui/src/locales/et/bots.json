@@ -83,7 +83,8 @@
     "aiModel": "TI-vestlus: {{model}}",
     "aiDownloading": "TI-vestlus: allalaadimine, {{pct}}%",
     "aiProblem": "TI-vestlus: ei tööta",
-    "aiNoModel": "TI-vestlus: mudel pole alla laaditud"
+    "aiNoModel": "TI-vestlus: mudel pole alla laaditud",
+    "aiOlder": "TI-vestlus: {{model}}, uuendus saadaval"
   },
   "smartChat": {
     "notWorking": "Ei tööta. {{reason}} Botid kasutavad kirjutatud lauseid.",
@@ -92,6 +93,7 @@
     "starting": "Käivitamine…",
     "waiting": "Sees. Käivitub, kui mängid.",
     "missing": "Sees, aga mudel pole alla laaditud. Botid kasutavad kirjutatud lauseid, kuni selle alla laadid.",
+    "olderModel": "Robotid kasutavad selle mudeli vanemat versiooni, kuni sa uuenduse alla laadid.",
     "replaced": "Väljas. 2.0 asendas sinu kasutatud mudeli. Lülita see sisse, et uus alla laadida ({{size}}).",
     "off": "Väljas",
     "title": "TI-vestlus",
@@ -132,6 +134,8 @@
     "needsShort": "Vajab umbes 1 GB vaba mälu ja natuke protsessorit, kui botid vastavad.",
     "sharedNote": "Laaditakse sellesse arvutisse üks kord alla, ühine sinu mängule ja kohalikele serveritele.",
     "downloadSize": "Laadi alla ({{size}})",
+    "updateSize": "Laadi uuendus alla ({{size}})",
+    "downloadingShort": "Allalaadimine…",
     "downloadingOf": "Allalaadimine… {{pct}}% / {{size}}",
     "downloadFailed": "Allalaadimine ebaõnnestus. {{reason}}",
     "downloadedTag": "Alla laaditud",
@@ -151,6 +155,7 @@
     "recommended": "Soovitatud sellele arvutile",
     "recommendedServer": "Soovitatud sellele serverile",
     "notDownloaded": "Pole veel alla laaditud",
+    "olderTag": "Vanem versioon on alla laaditud",
     "switching": "Mudeli vahetamine…",
     "switchesAfter": "Allalaadimine: {{name}}… {{pct}}% / {{size}}. Vahetus toimub, kui see on valmis.",
     "fullSlow": "Vastused võivad selles arvutis aeglased olla.",

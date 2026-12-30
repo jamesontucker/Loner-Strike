@@ -46,6 +46,7 @@
     "switchesIn": "הפעלה, כיבוי והגדרות נמצאים ב־<bots>משחק › בוטים › AI וקול</bots>.",
     "downloaded": "הורד",
     "notDownloaded": "לא הורד",
+    "aiOlder": "גרסה ישנה בשימוש",
     "downloading": "הורדה… {{pct}}%",
     "unpacking": "חילוץ…",
     "download": "הורדה",

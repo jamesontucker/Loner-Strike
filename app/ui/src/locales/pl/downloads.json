@@ -47,6 +47,7 @@
     "switchesIn": "Włączaj je, wyłączaj i zmieniaj ich ustawienia w <bots>Graj › Boty › AI i głos</bots>.",
     "downloaded": "Pobrane",
     "notDownloaded": "Niepobrane",
+    "aiOlder": "Używana starsza wersja",
     "downloading": "Pobieranie… {{pct}}%",
     "unpacking": "Rozpakowywanie…",
     "download": "Pobierz",

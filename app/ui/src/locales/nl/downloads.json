@@ -45,6 +45,7 @@
     "switchesIn": "Zet ze aan of uit en wijzig hun instellingen bij <bots>Spelen › Bots › AI & spraak</bots>.",
     "downloaded": "Gedownload",
     "notDownloaded": "Niet gedownload",
+    "aiOlder": "Oudere versie in gebruik",
     "downloading": "Bezig met downloaden… {{pct}}%",
     "unpacking": "Bezig met uitpakken…",
     "download": "Downloaden",

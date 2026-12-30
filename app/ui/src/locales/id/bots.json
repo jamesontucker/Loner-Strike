@@ -83,7 +83,8 @@
     "aiModel": "Obrolan AI: {{model}}",
     "aiDownloading": "Obrolan AI: mengunduh, {{pct}}%",
     "aiProblem": "Obrolan AI: tidak jalan",
-    "aiNoModel": "Obrolan AI: model belum diunduh"
+    "aiNoModel": "Obrolan AI: model belum diunduh",
+    "aiOlder": "Obrolan AI: {{model}}, ada pembaruan"
   },
   "smartChat": {
     "notWorking": "Tidak jalan. {{reason}} Bot memakai kalimat bawaan mereka.",
@@ -92,6 +93,7 @@
     "starting": "Memulai…",
     "waiting": "Aktif. Mulai jalan saat kamu main.",
     "missing": "Aktif, tapi modelnya belum diunduh. Bot memakai kalimat bawaan sampai kamu mengunduhnya.",
+    "olderModel": "Bot memakai versi lama model ini sampai kamu mengunduh pembaruannya.",
     "replaced": "Nonaktif. 2.0 mengganti model yang kamu pakai. Aktifkan ini untuk mengunduh yang baru ({{size}}).",
     "off": "Nonaktif",
     "title": "Obrolan AI",
@@ -132,6 +134,8 @@
     "needsShort": "Butuh sekitar 1 GB memori kosong dan sedikit CPU saat bot membalas.",
     "sharedNote": "Diunduh sekali untuk komputer ini, dipakai bersama oleh game kamu dan server lokal.",
     "downloadSize": "Unduh ({{size}})",
+    "updateSize": "Unduh pembaruan ({{size}})",
+    "downloadingShort": "Mengunduh…",
     "downloadingOf": "Mengunduh… {{pct}}% dari {{size}}",
     "downloadFailed": "Unduhan gagal. {{reason}}",
     "downloadedTag": "Diunduh",
@@ -151,6 +155,7 @@
     "recommended": "Disarankan untuk komputer ini",
     "recommendedServer": "Disarankan untuk server ini",
     "notDownloaded": "Belum diunduh",
+    "olderTag": "Versi lama sudah diunduh",
     "switching": "Mengganti model…",
     "switchesAfter": "Mengunduh {{name}}… {{pct}}% dari {{size}}. Diganti setelah selesai.",
     "fullSlow": "Balasan mungkin lambat di komputer ini.",

@@ -83,7 +83,8 @@
     "aiModel": "Trò chuyện AI: {{model}}",
     "aiDownloading": "Trò chuyện AI: đang tải về, {{pct}}%",
     "aiProblem": "Trò chuyện AI: không hoạt động",
-    "aiNoModel": "Trò chuyện AI: chưa tải model"
+    "aiNoModel": "Trò chuyện AI: chưa tải model",
+    "aiOlder": "Trò chuyện AI: {{model}}, có bản cập nhật"
   },
   "smartChat": {
     "notWorking": "Không hoạt động. {{reason}} Bot dùng các câu thoại viết sẵn.",
@@ -92,6 +93,7 @@
     "starting": "Đang khởi động…",
     "waiting": "Bật. Sẽ chạy khi bạn chơi.",
     "missing": "Đang bật, nhưng chưa tải model về. Bot dùng câu thoại viết sẵn cho đến khi bạn tải về.",
+    "olderModel": "Bot dùng phiên bản cũ của model này cho đến khi bạn tải bản cập nhật về.",
     "replaced": "Tắt. Bản 2.0 đã thay model bạn từng dùng. Bật lên để tải model mới ({{size}}).",
     "off": "Tắt",
     "title": "Trò chuyện AI",
@@ -132,6 +134,8 @@
     "needsShort": "Cần khoảng 1 GB RAM trống và một ít CPU khi bot trả lời.",
     "sharedNote": "Chỉ tải về một lần cho máy tính này, dùng chung cho game của bạn và các server trên máy.",
     "downloadSize": "Tải về ({{size}})",
+    "updateSize": "Tải bản cập nhật ({{size}})",
+    "downloadingShort": "Đang tải về…",
     "downloadingOf": "Đang tải về… {{pct}}% của {{size}}",
     "downloadFailed": "Tải về thất bại. {{reason}}",
     "downloadedTag": "Đã tải về",
@@ -151,6 +155,7 @@
     "recommended": "Khuyên dùng cho máy tính này",
     "recommendedServer": "Khuyên dùng cho server này",
     "notDownloaded": "Chưa tải về",
+    "olderTag": "Đã tải phiên bản cũ",
     "switching": "Đang đổi model…",
     "switchesAfter": "Đang tải {{name}}… {{pct}}% của {{size}}. Sẽ đổi khi tải xong.",
     "fullSlow": "Trả lời có thể chậm trên máy tính này.",

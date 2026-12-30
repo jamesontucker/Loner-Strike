@@ -44,6 +44,7 @@
     "switchesIn": "在“<bots>开始游戏 > 机器人 > AI 和语音</bots>”里开关它们、修改设置。",
     "downloaded": "已下载",
     "notDownloaded": "未下载",
+    "aiOlder": "正在使用旧版本",
     "downloading": "下载中… {{pct}}%",
     "unpacking": "解压中…",
     "download": "下载",

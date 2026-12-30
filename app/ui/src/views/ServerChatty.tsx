@@ -8,7 +8,7 @@ import { getJson, postJson, useActions } from "../api";
 import type { ServerInfo } from "../types";
 import { Info, LoadError, SectionHead, Skeleton, useToast } from "../ui";
 import { serverText, tr } from "../i18n";
-import { AiConvPanel, LocalModel, ModelChoice, ModelLine, Progress, TryIt, modelInUse, failReason, size, useDownloadDone, useDownloadThenOn, useSmartChat, waitsForDownload, type Choice, type Line, type ScInfo } from "./SmarterChat";
+import { AiConvPanel, LocalModel, ModelChoice, ModelLine, Progress, TryIt, modelInUse, failReason, size, useDownloadDone, useDownloadThenOn, useSmartChat, waitsForDownload, type Choice, type Line, type Older, type ScInfo } from "./SmarterChat";
 
 type LocalState = { state: "off" | "waiting" | "starting" | "ready" | "failed"; reason: string | null; model_name?: string; why?: string; retry?: { text: string | null } };
 /** A Linux server's setup while it runs: the script's step and the model download's percent. */
@@ -23,6 +23,8 @@ type Status = {
   model_size?: number | null;
   /** this computer: the model this server picked (downloaded or not) */
   model_id?: string;
+  /** this computer: the tier's older model it runs until `model_id` is downloaded */
+  older?: Older;
   /** Light or Full for this server (only both once both are offered) */
   choice?: Choice;
   credit?: string;
@@ -51,7 +53,7 @@ function linuxLine(st: Status, saving: boolean): Line {
 function localLine(st: Status, d: ScInfo, pending: boolean): Line {
   if (pending) return { text: tr("bots:smartChat.turnsOnAfter"), tone: "", spin: true };
   if (!st.enabled) return { text: tr("bots:serverChat.off"), tone: "" };
-  if (!modelInUse(d, st.model_id).downloaded) return { text: tr("bots:serverChat.onNoModel"), tone: "err" };
+  if (!modelInUse(d, st.model_id).downloaded && !st.older) return { text: tr("bots:serverChat.onNoModel"), tone: "err" };
   const s = st.status;
   if (s?.state === "failed") return { text: tr("bots:smartChat.notWorking", { reason: failReason(s) }), tone: "err" };
   if (!st.running) return { text: tr("bots:serverChat.localStopped"), tone: "" };
@@ -196,7 +198,8 @@ export function ServerChatty({ server }: { server: ServerInfo }) {
   const info = d!;
   const m = modelInUse(info, st.model_id);
   const pending = waitsForDownload(info, server.id);
-  const toggle = (on: boolean) => (on && !m.downloaded ? downloadThenOn(info, server.id, st.model_id) : save(on));
+  const runs = m.downloaded || !!st.older;
+  const toggle = (on: boolean) => (on && !runs ? downloadThenOn(info, server.id, st.model_id) : save(on));
   return (
     <section>
       {head}
@@ -206,12 +209,12 @@ export function ServerChatty({ server }: { server: ServerInfo }) {
         switchDisabled={pending || saving || busy(`smartchat:dl:${server.id}`)}
         onSwitch={toggle}
         status={localLine(st, info, pending)}
-        model={<LocalModel d={info} id={st.model_id} choice={<ModelChoice choice={st.choice} target={server.id} download={info.download} busy={busy(pickKey)} onPick={pick} />} />}
+        model={<LocalModel d={info} id={st.model_id} older={st.older} choice={<ModelChoice choice={st.choice} target={server.id} download={info.download} busy={busy(pickKey)} onPick={pick} />} />}
         footer={
           <>
             <div className="row between setting-line">
               <p className="muted small-note">{tr("bots:serverChat.localNote")}</p>
-              <button className="btn" disabled={!m.downloaded} onClick={() => setTrying(true)}>
+              <button className="btn" disabled={!runs} onClick={() => setTrying(true)}>
                 {tr("bots:smartChat.tryIt")}
               </button>
             </div>

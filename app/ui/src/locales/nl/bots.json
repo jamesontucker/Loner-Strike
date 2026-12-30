@@ -83,7 +83,8 @@
     "aiModel": "AI-gesprekken: {{model}}",
     "aiDownloading": "AI-gesprekken: bezig met downloaden, {{pct}}%",
     "aiProblem": "AI-gesprekken: werken niet",
-    "aiNoModel": "AI-gesprekken: model niet gedownload"
+    "aiNoModel": "AI-gesprekken: model niet gedownload",
+    "aiOlder": "AI-gesprekken: {{model}}, update beschikbaar"
   },
   "smartChat": {
     "notWorking": "Werkt niet. {{reason}} Bots gebruiken hun vaste zinnen.",
@@ -92,6 +93,7 @@
     "starting": "Bezig met starten…",
     "waiting": "Aan. Start zodra je speelt.",
     "missing": "Aan, maar het model is niet gedownload. Bots gebruiken hun vaste zinnen tot je het downloadt.",
+    "olderModel": "Bots gebruiken de oudere versie van dit model tot je de update downloadt.",
     "replaced": "Uit. 2.0 heeft het model dat je gebruikte vervangen. Zet dit aan om het nieuwe te downloaden ({{size}}).",
     "off": "Uit",
     "title": "AI-gesprekken",
@@ -132,6 +134,8 @@
     "needsShort": "Heeft ongeveer 1 GB vrij geheugen nodig en wat CPU terwijl bots antwoorden.",
     "sharedNote": "Eén keer gedownload voor deze computer, gedeeld door je spel en lokale servers.",
     "downloadSize": "Downloaden ({{size}})",
+    "updateSize": "Update downloaden ({{size}})",
+    "downloadingShort": "Bezig met downloaden…",
     "downloadingOf": "Bezig met downloaden… {{pct}}% van {{size}}",
     "downloadFailed": "Downloaden mislukt. {{reason}}",
     "downloadedTag": "Gedownload",
@@ -151,6 +155,7 @@
     "recommended": "Aanbevolen voor deze computer",
     "recommendedServer": "Aanbevolen voor deze server",
     "notDownloaded": "Nog niet gedownload",
+    "olderTag": "Oudere versie gedownload",
     "switching": "Bezig met wisselen van model…",
     "switchesAfter": "{{name}} wordt gedownload… {{pct}}% van {{size}}. Het model wisselt zodra dat klaar is.",
     "fullSlow": "Antwoorden kunnen traag zijn op deze computer.",

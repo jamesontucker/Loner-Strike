@@ -44,6 +44,7 @@
     "switchesIn": "Hidupkan atau matikan, dan ubah tetapannya di <bots>Main › Bot › AI & suara</bots>.",
     "downloaded": "Dimuat turun",
     "notDownloaded": "Belum dimuat turun",
+    "aiOlder": "Versi lama sedang digunakan",
     "downloading": "Memuat turun… {{pct}}%",
     "unpacking": "Membuka pakej…",
     "download": "Muat turun",

@@ -83,7 +83,8 @@
     "aiModel": "Perbualan AI: {{model}}",
     "aiDownloading": "Perbualan AI: memuat turun, {{pct}}%",
     "aiProblem": "Perbualan AI: tidak berfungsi",
-    "aiNoModel": "Perbualan AI: model belum dimuat turun"
+    "aiNoModel": "Perbualan AI: model belum dimuat turun",
+    "aiOlder": "Perbualan AI: {{model}}, kemas kini tersedia"
   },
   "smartChat": {
     "notWorking": "Tidak berfungsi. {{reason}} Bot guna ayat yang sudah ditulis.",
@@ -92,6 +93,7 @@
     "starting": "Memulakan…",
     "waiting": "Hidup. Bermula bila anda main.",
     "missing": "Hidup, tetapi modelnya belum dimuat turun. Bot guna ayat yang sudah ditulis sehingga anda memuat turunnya.",
+    "olderModel": "Bot menggunakan versi lama model ini sehingga anda memuat turun kemas kini.",
     "replaced": "Mati. 2.0 menggantikan model yang anda guna. Hidupkan ini untuk muat turun model baharu ({{size}}).",
     "off": "Mati",
     "title": "Perbualan AI",
@@ -132,6 +134,8 @@
     "needsShort": "Perlu kira-kira 1 GB memori kosong dan sedikit CPU semasa bot membalas.",
     "sharedNote": "Dimuat turun sekali untuk komputer ini, dikongsi oleh game anda dan server tempatan.",
     "downloadSize": "Muat turun ({{size}})",
+    "updateSize": "Muat turun kemas kini ({{size}})",
+    "downloadingShort": "Memuat turun…",
     "downloadingOf": "Memuat turun… {{pct}}% daripada {{size}}",
     "downloadFailed": "Muat turun gagal. {{reason}}",
     "downloadedTag": "Dimuat turun",
@@ -151,6 +155,7 @@
     "recommended": "Disyorkan untuk komputer ini",
     "recommendedServer": "Disyorkan untuk server ini",
     "notDownloaded": "Belum dimuat turun",
+    "olderTag": "Versi lama sudah dimuat turun",
     "switching": "Menukar model…",
     "switchesAfter": "Memuat turun {{name}}… {{pct}}% daripada {{size}}. Ia bertukar selepas siap.",
     "fullSlow": "Balasan mungkin lambat pada komputer ini.",

@@ -45,6 +45,7 @@
     "switchesIn": "Onları <bots>Oyna › Botlar › AI və səs</bots> bölməsində yandırıb-söndürün və ayarlarını dəyişin.",
     "downloaded": "Endirilib",
     "notDownloaded": "Endirilməyib",
+    "aiOlder": "Köhnə versiya istifadədədir",
     "downloading": "Endirilir… {{pct}}%",
     "unpacking": "Açılır…",
     "download": "Endir",

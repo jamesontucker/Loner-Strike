@@ -46,6 +46,7 @@
     "switchesIn": "Ieslēdz vai izslēdz tās un maini to iestatījumus sadaļā <bots>„Spēlēt” › „Boti” › „MI un balss”</bots>.",
     "downloaded": "Lejupielādēts",
     "notDownloaded": "Nav lejupielādēts",
+    "aiOlder": "Tiek izmantota vecāka versija",
     "downloading": "Lejupielādē… {{pct}}%",
     "unpacking": "Atarhivē…",
     "download": "Lejupielādēt",

@@ -83,7 +83,8 @@
     "aiModel": "Conversație AI: {{model}}",
     "aiDownloading": "Conversație AI: se descarcă, {{pct}}%",
     "aiProblem": "Conversație AI: nu merge",
-    "aiNoModel": "Conversație AI: modelul nu e descărcat"
+    "aiNoModel": "Conversație AI: modelul nu e descărcat",
+    "aiOlder": "Conversație AI: {{model}}, actualizare disponibilă"
   },
   "smartChat": {
     "notWorking": "Nu merge. {{reason}} Boții folosesc replicile scrise.",
@@ -92,6 +93,7 @@
     "starting": "Se pornește…",
     "waiting": "Activat. Pornește când joci.",
     "missing": "Activat, dar modelul nu e descărcat. Boții folosesc replicile scrise până îl descarci.",
+    "olderModel": "Boții folosesc versiunea mai veche a acestui model până descarci actualizarea.",
     "replaced": "Dezactivat. 2.0 a înlocuit modelul pe care îl foloseai. Activează ca să-l descarci pe cel nou ({{size}}).",
     "off": "Dezactivat",
     "title": "Conversație AI",
@@ -132,6 +134,8 @@
     "needsShort": "Are nevoie de vreo 1 GB de memorie liberă și ceva procesor cât răspund boții.",
     "sharedNote": "Se descarcă o singură dată pe calculatorul ăsta, comun pentru jocul tău și serverele locale.",
     "downloadSize": "Descarcă ({{size}})",
+    "updateSize": "Descarcă actualizarea ({{size}})",
+    "downloadingShort": "Se descarcă…",
     "downloadingOf": "Se descarcă… {{pct}}% din {{size}}",
     "downloadFailed": "Descărcarea a eșuat. {{reason}}",
     "downloadedTag": "Descărcat",
@@ -151,6 +155,7 @@
     "recommended": "Recomandat pentru calculatorul ăsta",
     "recommendedServer": "Recomandat pentru serverul ăsta",
     "notDownloaded": "Nedescărcat încă",
+    "olderTag": "Versiune mai veche descărcată",
     "switching": "Se schimbă modelul…",
     "switchesAfter": "Se descarcă {{name}}… {{pct}}% din {{size}}. Se schimbă când e gata.",
     "fullSlow": "Răspunsurile pot fi lente pe calculatorul ăsta.",

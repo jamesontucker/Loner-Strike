@@ -83,7 +83,8 @@
     "aiModel": "AI razgovor: {{model}}",
     "aiDownloading": "AI razgovor: preuzimanje, {{pct}} %",
     "aiProblem": "AI razgovor: ne radi",
-    "aiNoModel": "AI razgovor: model nije preuzet"
+    "aiNoModel": "AI razgovor: model nije preuzet",
+    "aiOlder": "AI razgovor: {{model}}, dostupno ažuriranje"
   },
   "smartChat": {
     "notWorking": "Ne radi. {{reason}} Botovi koriste napisane rečenice.",
@@ -92,6 +93,7 @@
     "starting": "Pokretanje…",
     "waiting": "Uključeno. Pokreće se kad igraš.",
     "missing": "Uključeno, ali model nije preuzet. Botovi koriste napisane rečenice dok ga ne preuzmeš.",
+    "olderModel": "Botovi koriste stariju verziju ovog modela dok ne preuzmeš ažuriranje.",
     "replaced": "Isključeno. Verzija 2.0 zamjenjuje tvoj dosadašnji model. Uključi ovo za preuzimanje novog ({{size}}).",
     "off": "Isključeno",
     "title": "AI razgovor",
@@ -132,6 +134,8 @@
     "needsShort": "Treba oko 1 GB slobodne memorije i nešto procesora dok botovi odgovaraju.",
     "sharedNote": "Preuzima se jednom za ovo računalo, a dijele ga tvoja igra i lokalni serveri.",
     "downloadSize": "Preuzmi ({{size}})",
+    "updateSize": "Preuzmi ažuriranje ({{size}})",
+    "downloadingShort": "Preuzimanje…",
     "downloadingOf": "Preuzimanje… {{pct}} % od {{size}}",
     "downloadFailed": "Preuzimanje nije uspjelo. {{reason}}",
     "downloadedTag": "Preuzeto",
@@ -151,6 +155,7 @@
     "recommended": "Preporučeno za ovo računalo",
     "recommendedServer": "Preporučeno za ovaj server",
     "notDownloaded": "Još nije preuzeto",
+    "olderTag": "Preuzeta starija verzija",
     "switching": "Promjena modela…",
     "switchesAfter": "Preuzimanje: {{name}}… {{pct}} % od {{size}}. Prelazi se kad to završi.",
     "fullSlow": "Odgovori mogu biti spori na ovom računalu.",

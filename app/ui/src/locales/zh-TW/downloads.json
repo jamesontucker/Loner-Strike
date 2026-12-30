@@ -44,6 +44,7 @@
     "switchesIn": "到 <bots>「開始遊戲 › 機器人 › AI 與語音」</bots> 開啟或關閉它們，並修改設定。",
     "downloaded": "已下載",
     "notDownloaded": "未下載",
+    "aiOlder": "正在使用舊版本",
     "downloading": "下載中… {{pct}}%",
     "unpacking": "解壓縮中…",
     "download": "下載",
