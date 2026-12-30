@@ -55,7 +55,6 @@ pub struct Size {
 pub const SMALL: Size = Size {
     key: "small",
     file: "loner-orders-small-4-Q4_K_M.gguf",
-    // (NOT UPLOADED yet: the mirror gets this file only with the owner's OK; until then the download fails its check)
     url: "https://dl.lonerstrike.com/models/loner-orders-small-4-Q4_K_M.gguf",
     sha: "22223e997bded2a8c5306dd81f54aa859e6ef56f7d242effc951355032990a38",
     bytes: 396_704_608,
