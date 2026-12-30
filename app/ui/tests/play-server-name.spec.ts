@@ -23,6 +23,9 @@ async function start(page: Page, o: Fake = {}, saved = { name: "", password: "al
     posts,
     slow: { "/api/share": 400 },
     handle: (path, post, body) => {
+      // (the rest of the real Play page around it: the coach's switch and Bot friends' row)
+      if (path === "/api/coach") return { on: false, keep: 10, cap_mb: 2000, modes: ["classic"], recording: false, disk_mb: 0, reviews: [] };
+      if (path === "/api/botfriends") return { friends: [], max: 40, maxInvited: 8, invited: 0, last: null, notes: [], game: true };
       if (path !== "/api/share") return undefined;
       if (post) {
         const b = body as { name: string; password?: string };

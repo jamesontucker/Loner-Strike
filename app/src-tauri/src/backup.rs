@@ -2298,8 +2298,8 @@ impl Restore {
                 if let Some(g) = self.own_game().filter(|_| backup_name.is_some() || join_pw.is_some()) {
                     let now: Value = crate::servers::friends(&data).unwrap_or(Value::Null);
                     let name = backup_name.clone().unwrap_or_else(|| text(&now["name"]));
-                    let pw = join_pw.clone().unwrap_or_else(|| text(&now["password"]));
-                    if let Err(why) = g.sharing.set_server(&g.rcon, &g.data, &name, &pw) {
+                    // (no join password in the backup: the game keeps its own, never "" from a file that couldn't be read)
+                    if let Err(why) = g.sharing.set_server(&g.rcon, &g.data, &name, join_pw.as_deref()) {
                         notes.push(crate::i18n::Msg::new("backup.nameJoinPasswordNotSet", "The name and join password weren't set: {{text}}").arg("text", &why).en());
                     }
                 }

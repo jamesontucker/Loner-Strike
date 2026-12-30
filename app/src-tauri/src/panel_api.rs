@@ -345,9 +345,9 @@ async fn share_post(State(st): State<Shared>, headers: HeaderMap, body: Bytes) -
         let s = |k: &str| req.get(k).map(text).unwrap_or_default();
         let done = match req["action"].as_str().unwrap_or("") {
             "server" => {
-                // (a name alone, as Play's field and agents send it, keeps the join password)
-                let password = if req.get("password").is_some_and(|p| !p.is_null()) { s("password") } else { sh.saved_password(&g.data) };
-                sh.set_server(&g.rcon, &g.data, &s("name"), &password).map(|()| {
+                // (a name alone, as Play's field and agents send it, keeps the join password as it is)
+                let password = req.get("password").is_some_and(|p| !p.is_null()).then(|| s("password"));
+                sh.set_server(&g.rcon, &g.data, &s("name"), password.as_deref()).map(|()| {
                     // the own game's name cleared: back to its default now, not "Half-Life" or the old name
                     if crate::sharing::clean_name(&s("name")).is_empty() {
                         if let Some(d) = crate::sharing::own_default_name(g) {
