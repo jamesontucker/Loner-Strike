@@ -2,6 +2,71 @@
 
 What changed in each version. The downloads are on the [Releases](https://github.com/jamesontucker/Loner-Strike/releases) page.
 
+## 2.0.1
+
+Radio fixed on Windows, AI Conversation on Linux and in 10 more languages, bots that play by the same rules as you, a new Hide and Seek: Chase mode, and far fewer stuck bots.
+
+### Radio
+- The radio works on Windows again: stations start in a second or two instead of giving up with "isn't answering" (the website radio too)
+
+### AI Conversation and bot voices
+- AI Conversation on Linux, with the mic
+- More languages: Romanian, Bulgarian, Czech, Serbian, Croatian, Lithuanian, Kazakh, Uzbek, Hungarian and Thai
+- 180 new bot voices for the new languages (802 in all), speaking the common lines out loud
+- Every bot chat language gets its own bot nationality: names, cities and chat language
+
+### Smarter bots, every mode
+- Bots play by the same rules as you: every move is a real key press, no hidden speed or gravity help
+- Trick jumps: gap jumps, crouch jumps, long jumps and prestrafe, only where a real player could make them and only when it helps
+- Jump routes for almost every map in the nav download
+- Better on ladders, edges and drops; far fewer bots stuck
+
+### Stuck bots fixed
+- de_mirage (mid fence, the crate on cat, A site), de_cpl_mill sewer (they shoot the grate now), cs_militia yard fence, cs_assault, cs_siege, cs_estate, as_oilrig, de_survivor, de_torn and more
+- Random spawns no longer put players out of bounds (cs_assault)
+- Bots no longer flip-flop over a bomb they can't reach
+
+### Hide and Seek
+- New mode: Hide and Seek: Chase. Runners flee, seekers chase with knives
+- Seekers search properly and handle pits, ledges and ladders; runners don't hide where nobody can reach
+
+### Zombie modes
+- Zombies chase smarter: cut-offs, following jumps, sweeping camp spots, stacking on heads to reach campers
+- Zombies left standing still go after the nearest human
+- Human bots climb up to camp spots properly
+
+### Base Builder
+- Bots play by normal Base Builder rules: no more floating or teleporting into bases
+- Zombie bots get in through doors, crawl spaces and up towers; builders hold their fort and escape while shooting when it's overrun
+- Builders no longer get shut out of their own base or stall at the door
+- Bot damage bonus is now a host setting, off by default
+
+### Racing
+- Bots drive real racing lines, brake for corners and learn each track
+- They throw grenades and shoot while racing (Death Race too)
+- Far fewer crashes, lava deaths and pile-ups; getting into karts is reliable
+
+### Scoutz and Knivez
+- Bots use the low gravity: perches, high jumps and steering in the air
+
+### Weapons
+- Up to 128 custom weapons on a server (was 32), and bots buy and use all of them
+
+### The app
+- Game resolution is never overridden; new Resolution setting with clear info
+- Your game is named after you by default instead of "Half-Life", and you can rename it in Play or Friends
+- Every slider has a number box you can type in
+- Map Viewer: new Jumps layer. Nav Fixer: view, add, delete and test jump routes
+- Weapon Studio: fixed imported models not being recognized
+- Round-end music: tracks you turn off stay off
+- Fewer freezes with AI on: AI helpers restart only at a quiet moment
+- Crash and freeze records in Copy diagnostics
+
+### Hosting
+- Server language files always get sent (fixes blank menu text)
+- Discord links are kept when a server updates
+- Server-list fix for servers with long rule lists
+
 ## 2.0.0
 
 Career, bots you can talk to out loud, a much smarter bot brain, Practice, three new studios, eight new modes and 45 languages. How-tos for all of it: lonerstrike.com/docs
