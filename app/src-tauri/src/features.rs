@@ -454,6 +454,14 @@ pub fn restart(w: &Wanted) -> Starting {
     match w.key.split_once(':') {
         Some(("ai", id)) => match catalog::model(id).filter(|m| m.offered()) {
             None => Starting::Never,
+            // (an older model's download, 2.0.0's Full v6 say: it's its tier's newest that's wanted now, and what it
+            // was to switch on goes with it)
+            Some(m) if catalog::for_tier(m.tier, false).is_some_and(|n| n.id != m.id) => {
+                if let Some(n) = catalog::for_tier(m.tier, false) {
+                    downloads::want(&format!("ai:{}", n.id), &w.turn_on);
+                }
+                Starting::Never
+            }
             Some(m) if runtime::has_model(m) && runtime::server_exe().is_some() => Starting::Here,
             Some(m) => {
                 let _ = crate::smartchat::start_download(m, None, None);

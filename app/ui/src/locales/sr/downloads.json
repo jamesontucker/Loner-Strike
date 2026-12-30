@@ -46,6 +46,7 @@
     "switchesIn": "Uključi ih ili isključi i menjaj im podešavanja u <bots>Igraj › Botovi › AI i glas</bots>.",
     "downloaded": "Preuzeto",
     "notDownloaded": "Nije preuzeto",
+    "aiOlder": "Koristi se starija verzija",
     "downloading": "Preuzimanje… {{pct}}%",
     "unpacking": "Raspakivanje…",
     "download": "Preuzmi",

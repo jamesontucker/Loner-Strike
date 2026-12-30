@@ -83,7 +83,8 @@
     "aiModel": "Conversa com IA: {{model}}",
     "aiDownloading": "Conversa com IA: a transferir, {{pct}}%",
     "aiProblem": "Conversa com IA: não está a funcionar",
-    "aiNoModel": "Conversa com IA: modelo não transferido"
+    "aiNoModel": "Conversa com IA: modelo não transferido",
+    "aiOlder": "Conversa com IA: {{model}}, atualização disponível"
   },
   "smartChat": {
     "notWorking": "Não está a funcionar. {{reason}} Os bots usam as frases escritas.",
@@ -92,6 +93,7 @@
     "starting": "A iniciar…",
     "waiting": "Ligado. Arranca quando jogares.",
     "missing": "Ligada, mas o modelo não está transferido. Os bots usam as frases escritas até o transferires.",
+    "olderModel": "Os bots usam a versão anterior deste modelo até transferires a atualização.",
     "replaced": "Desligada. A 2.0 substituiu o modelo que usavas. Liga isto para transferir o novo ({{size}}).",
     "off": "Desligado",
     "title": "Conversa com IA",
@@ -132,6 +134,8 @@
     "needsShort": "Precisa de cerca de 1 GB de memória livre e de algum CPU enquanto os bots respondem.",
     "sharedNote": "Transferido uma vez para este computador e partilhado pelo teu jogo e pelos servidores locais.",
     "downloadSize": "Transferir ({{size}})",
+    "updateSize": "Transferir atualização ({{size}})",
+    "downloadingShort": "A transferir…",
     "downloadingOf": "A transferir… {{pct}}% de {{size}}",
     "downloadFailed": "A transferência falhou. {{reason}}",
     "downloadedTag": "Transferido",
@@ -151,6 +155,7 @@
     "recommended": "Recomendado para este computador",
     "recommendedServer": "Recomendado para este servidor",
     "notDownloaded": "Ainda não transferido",
+    "olderTag": "Versão anterior transferida",
     "switching": "A mudar de modelo…",
     "switchesAfter": "A transferir {{name}}… {{pct}}% de {{size}}. Muda quando terminar.",
     "fullSlow": "As respostas podem ser lentas neste computador.",

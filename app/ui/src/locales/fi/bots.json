@@ -83,7 +83,8 @@
     "aiModel": "Tekoälykeskustelu: {{model}}",
     "aiDownloading": "Tekoälykeskustelu: ladataan, {{pct}} %",
     "aiProblem": "Tekoälykeskustelu: ei toimi",
-    "aiNoModel": "Tekoälykeskustelu: mallia ei ole ladattu"
+    "aiNoModel": "Tekoälykeskustelu: mallia ei ole ladattu",
+    "aiOlder": "Tekoälykeskustelu: {{model}}, päivitys saatavilla"
   },
   "smartChat": {
     "notWorking": "Ei toimi. {{reason}} Botit käyttävät valmiita repliikkejään.",
@@ -92,6 +93,7 @@
     "starting": "Käynnistetään…",
     "waiting": "Päällä. Käynnistyy, kun pelaat.",
     "missing": "Päällä, mutta sen mallia ei ole ladattu. Botit käyttävät valmiita repliikkejään, kunnes lataat sen.",
+    "olderModel": "Botit käyttävät tämän mallin vanhempaa versiota, kunnes lataat päivityksen.",
     "replaced": "Pois. 2.0 korvasi käyttämäsi mallin. Kytke tämä päälle, niin uusi ladataan ({{size}}).",
     "off": "Pois",
     "title": "Tekoälykeskustelu",
@@ -132,6 +134,8 @@
     "needsShort": "Vaatii noin 1 GB vapaata muistia ja jonkin verran prosessoria bottien vastatessa.",
     "sharedNote": "Ladataan kerran tälle tietokoneelle, ja sitä käyttävät sekä pelisi että paikalliset palvelimet.",
     "downloadSize": "Lataa ({{size}})",
+    "updateSize": "Lataa päivitys ({{size}})",
+    "downloadingShort": "Ladataan…",
     "downloadingOf": "Ladataan… {{pct}} % / {{size}}",
     "downloadFailed": "Lataus epäonnistui. {{reason}}",
     "downloadedTag": "Ladattu",
@@ -151,6 +155,7 @@
     "recommended": "Suositeltu tälle tietokoneelle",
     "recommendedServer": "Suositeltu tälle palvelimelle",
     "notDownloaded": "Ei vielä ladattu",
+    "olderTag": "Vanhempi versio ladattu",
     "switching": "Vaihdetaan mallia…",
     "switchesAfter": "Ladataan: {{name}}… {{pct}} % / {{size}}. Malli vaihtuu, kun lataus on valmis.",
     "fullSlow": "Vastaukset voivat olla hitaita tällä tietokoneella.",

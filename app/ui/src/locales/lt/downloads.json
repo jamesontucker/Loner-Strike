@@ -46,6 +46,7 @@
     "switchesIn": "Įjunk, išjunk ir keisk jų nustatymus skiltyje <bots>„Žaisti › Botai › DI ir balsas“</bots>.",
     "downloaded": "Atsisiųsta",
     "notDownloaded": "Neatsisiųsta",
+    "aiOlder": "Naudojama senesnė versija",
     "downloading": "Atsisiunčiama… {{pct}} %",
     "unpacking": "Išpakuojama…",
     "download": "Atsisiųsti",

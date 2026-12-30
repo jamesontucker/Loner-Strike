@@ -44,6 +44,7 @@
     "switchesIn": "켜고 끄기와 설정 변경은 <bots>‘플레이 › 봇 › AI & 음성’</bots>에서 해요.",
     "downloaded": "받음",
     "notDownloaded": "안 받음",
+    "aiOlder": "이전 버전 사용 중",
     "downloading": "다운로드 중… {{pct}}%",
     "unpacking": "압축 푸는 중…",
     "download": "다운로드",

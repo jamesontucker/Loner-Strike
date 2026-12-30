@@ -83,7 +83,8 @@
     "aiModel": "Conversation IA : {{model}}",
     "aiDownloading": "Conversation IA : téléchargement, {{pct}} %",
     "aiProblem": "Conversation IA : ne fonctionne pas",
-    "aiNoModel": "Conversation IA : modèle non téléchargé"
+    "aiNoModel": "Conversation IA : modèle non téléchargé",
+    "aiOlder": "Conversation IA : {{model}}, mise à jour disponible"
   },
   "smartChat": {
     "notWorking": "Ne fonctionne pas. {{reason}} Les bots utilisent leurs répliques écrites.",
@@ -92,6 +93,7 @@
     "starting": "Démarrage…",
     "waiting": "Activé. Démarre quand tu joues.",
     "missing": "Activé, mais son modèle n'est pas téléchargé. Les bots utilisent leurs répliques écrites jusqu'à ce que tu le télécharges.",
+    "olderModel": "Les bots utilisent l'ancienne version de ce modèle jusqu'à ce que tu télécharges la mise à jour.",
     "replaced": "Désactivé. La 2.0 a remplacé le modèle que tu utilisais. Active-le pour télécharger le nouveau ({{size}}).",
     "off": "Désactivé",
     "title": "Conversation IA",
@@ -132,6 +134,8 @@
     "needsShort": "Nécessite environ 1 Go de mémoire libre et un peu de CPU pendant que les bots répondent.",
     "sharedNote": "Téléchargé une seule fois pour cet ordinateur, partagé par ton jeu et tes serveurs locaux.",
     "downloadSize": "Télécharger ({{size}})",
+    "updateSize": "Télécharger la mise à jour ({{size}})",
+    "downloadingShort": "Téléchargement…",
     "downloadingOf": "Téléchargement… {{pct}} % de {{size}}",
     "downloadFailed": "Échec du téléchargement. {{reason}}",
     "downloadedTag": "Téléchargé",
@@ -151,6 +155,7 @@
     "recommended": "Recommandé pour cet ordinateur",
     "recommendedServer": "Recommandé pour ce serveur",
     "notDownloaded": "Pas encore téléchargé",
+    "olderTag": "Ancienne version téléchargée",
     "switching": "Changement de modèle…",
     "switchesAfter": "Téléchargement de {{name}}… {{pct}} % de {{size}}. Le changement se fait une fois terminé.",
     "fullSlow": "Les réponses peuvent être lentes sur cet ordinateur.",

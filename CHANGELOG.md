@@ -12,6 +12,7 @@ Radio fixed on Windows, AI Conversation on Linux and in 10 more languages, bots 
 ### AI Conversation and bot voices
 - AI Conversation on Linux, with the mic
 - More languages: Romanian, Bulgarian, Czech, Serbian, Croatian, Lithuanian, Kazakh, Uzbek, Hungarian and Thai
+- Full keeps running on the model you have until you download the update, offered right on the AI Conversation block; the old model's file is removed once the new one is in
 - 180 new bot voices for the new languages (802 in all), speaking the common lines out loud
 - Every bot chat language gets its own bot nationality: names, cities and chat language
 

@@ -395,12 +395,13 @@ fn status(e: &Entry) -> Value {
         // on this computer: the app's own llama-server, with the model chosen on the Bots page
         // (the model and its download are /api/smartchat's: one copy on this computer, shared
         // with your game and the other local servers)
+        // (the tier's newest model once it's downloaded, else the older one of the tier that is: `older`)
         let m = super::server_model(e, &crate::app_api::load_settings());
-        let chosen = Some(m).filter(|m| super::runtime::has_model(m));
+        let chosen = super::runnable(m);
         return json!({"enabled": e.chatty.enabled, "linux": false, "supported": catalog::runtime().is_some(),
-                      "model": chosen.map(|m| m.name), "model_size": chosen.map(|m| m.size), "model_id": m.id,
+                      "model": chosen.map(|m| m.name), "model_size": chosen.map(|m| m.size), "model_id": m.id, "older": super::older_json(m),
                       "choice": super::tiers_json(m, super::machine(), false),
-                      "status": super::status_for(m, e.chatty.enabled), "running": crate::servers::running(&e.id)});
+                      "status": super::status_for(chosen.unwrap_or(m), e.chatty.enabled), "running": crate::servers::running(&e.id)});
     }
     let m = model_for(e);
     let base = json!({"enabled": e.chatty.enabled, "linux": true, "slots": slots(e), "port": port(e), "model": m.name, "model_size": m.size,

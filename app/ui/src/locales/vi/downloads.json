@@ -44,6 +44,7 @@
     "switchesIn": "Bật tắt và đổi cài đặt của chúng ở <bots>Chơi > Bot > AI & giọng nói</bots>.",
     "downloaded": "Đã tải về",
     "notDownloaded": "Chưa tải về",
+    "aiOlder": "Đang dùng phiên bản cũ",
     "downloading": "Đang tải… {{pct}}%",
     "unpacking": "Đang giải nén…",
     "download": "Tải về",

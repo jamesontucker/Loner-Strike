@@ -45,6 +45,7 @@
     "switchesIn": "Switch them on or off and change their settings in <bots>Play › Bots › AI & voice</bots>.",
     "downloaded": "Downloaded",
     "notDownloaded": "Not downloaded",
+    "aiOlder": "Older version in use",
     "downloading": "Downloading… {{pct}}%",
     "unpacking": "Unpacking…",
     "download": "Download",

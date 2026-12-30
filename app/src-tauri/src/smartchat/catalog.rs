@@ -260,6 +260,23 @@ pub fn picked_or(saved: Option<&str>, fallback: Tier) -> &'static Model {
     for_tier(t, false).unwrap_or_else(trained)
 }
 
+/// What runs for `newest` (the model a tier means now: for_tier, picked_or), `here` saying which models are
+/// downloaded: itself once it's here, else the newest older model of its tier that is (a 2.0.0 player's Full v6
+/// until 2.0.1's v8 is downloaded; each model keeps its own fmt, order_p and langs), else None.
+pub fn runnable(newest: &'static Model, here: &dyn Fn(&Model) -> bool) -> Option<&'static Model> {
+    if here(newest) {
+        return Some(newest);
+    }
+    let i = MODELS.iter().position(|x| x.id == newest.id)?;
+    MODELS[..i].iter().rev().find(|x| x.mode == PromptMode::Trained && x.tier == newest.tier && here(*x))
+}
+
+/// A newer model of `m`'s tier is here (`here`): nothing runs `m` any more (every pick means its tier's newest,
+/// runnable then gives that one), so its download can go.
+pub fn superseded(m: &Model, here: &dyn Fn(&Model) -> bool) -> bool {
+    MODELS.iter().skip_while(|x| x.id != m.id).skip(1).any(|x| x.mode == PromptMode::Trained && x.tier == m.tier && here(x))
+}
+
 /// The model a saved pick means now, Light when nothing is saved.
 #[cfg(test)]
 pub fn picked(saved: Option<&str>) -> &'static Model {
@@ -492,6 +509,41 @@ mod tests {
             assert_eq!(picked(Some("full")).tier, Tier::Light);
             assert_eq!(tiers(false), vec![Tier::Light]);
         }
+    }
+
+    /// A 2.0.0 player with Full v6 downloaded: v6 runs until v8 is here, then v8, and v6 is superseded; Light,
+    /// with one model, is never affected
+    #[test]
+    fn the_newest_downloaded_model_of_the_tier_runs() {
+        let id = |m: Option<&'static Model>| m.map(|m| m.id);
+        let full = model("loner-chatty-full-v8").unwrap();
+        let light = model("loner-chatty-light-v5").unwrap();
+        let v6 = model("loner-chatty-full-v6").unwrap();
+        let only = |ids: &'static [&'static str]| move |m: &Model| ids.contains(&m.id);
+        // a pick of Full means v8 (saved as "full", as v6's id, or as a retired Full)
+        for saved in ["full", "loner-chatty-full-v6", "loner-chatty-full-v5"] {
+            assert_eq!(picked(Some(saved)).id, full.id, "{saved}");
+        }
+        // only v6 here: v6 runs (its own layout, gate and languages)
+        let r = runnable(full, &only(&["loner-chatty-full-v6"])).unwrap();
+        assert_eq!(r.id, v6.id);
+        assert_eq!((r.fmt, r.order_p, r.langs.len()), (10, 0.8, 8));
+        assert!(!superseded(v6, &only(&["loner-chatty-full-v6"])));
+        // v8 here too: v8 runs, v6 is superseded (its file can go), v8 isn't
+        assert_eq!(id(runnable(full, &only(&["loner-chatty-full-v6", "loner-chatty-full-v8"]))), Some(full.id));
+        assert!(superseded(v6, &only(&["loner-chatty-full-v6", "loner-chatty-full-v8"])));
+        assert!(!superseded(full, &only(&["loner-chatty-full-v6", "loner-chatty-full-v8"])));
+        // only v8: v8
+        assert_eq!(id(runnable(full, &only(&["loner-chatty-full-v8"]))), Some(full.id));
+        // nothing of Full here: nothing runs Full (Light being here doesn't stand in for it)
+        assert_eq!(id(runnable(full, &only(&["loner-chatty-light-v5"]))), None);
+        assert_eq!(id(runnable(full, &only(&[]))), None);
+        // Light: itself or nothing, whatever Full has
+        assert_eq!(id(runnable(light, &only(&["loner-chatty-light-v5", "loner-chatty-full-v6"]))), Some(light.id));
+        assert_eq!(id(runnable(light, &only(&["loner-chatty-full-v6", "loner-chatty-full-v8"]))), None);
+        assert!(!superseded(light, &only(&["loner-chatty-light-v5", "loner-chatty-full-v6", "loner-chatty-full-v8"])));
+        // an older model never stands in for a newer one's tier the other way round
+        assert_eq!(id(runnable(v6, &only(&["loner-chatty-full-v8"]))), None);
     }
 
     #[test]

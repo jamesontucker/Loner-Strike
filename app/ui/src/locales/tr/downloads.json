@@ -44,6 +44,7 @@
     "switchesIn": "Onları <bots>Oyna › Botlar › AI ve ses</bots> bölümünde aç, kapat ve ayarlarını değiştir.",
     "downloaded": "İndirildi",
     "notDownloaded": "İndirilmedi",
+    "aiOlder": "Eski sürüm kullanılıyor",
     "downloading": "İndiriliyor… %{{pct}}",
     "unpacking": "Açılıyor…",
     "download": "İndir",

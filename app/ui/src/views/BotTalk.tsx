@@ -69,6 +69,8 @@ export function aiTalk(d: ScInfo): TalkStatus | null {
   if (!d.enabled) return { text: tt("aiOff"), tone: "" };
   if (d.status.state === "failed") return { text: tt("aiProblem"), tone: "err" };
   if (d.status.state === "missing") return { text: tt("aiNoModel"), tone: "err" };
+  // (the tier's older model runs until its newest is downloaded: the AI & voice tab offers the update)
+  if (d.older) return { text: tt("aiOlder", { model: d.choice ? tierName(d.choice.current) : d.older.name }), tone: "" };
   return { text: d.choice ? tt("aiModel", { model: tierName(d.choice.current) }) : tt("aiOn"), tone: "ok" };
 }
 

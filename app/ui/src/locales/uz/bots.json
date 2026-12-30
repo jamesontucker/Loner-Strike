@@ -83,7 +83,8 @@
     "aiModel": "AI bilan suhbat: {{model}}",
     "aiDownloading": "AI bilan suhbat: yuklab olinmoqda, {{pct}}%",
     "aiProblem": "AI bilan suhbat: ishlamayapti",
-    "aiNoModel": "AI bilan suhbat: model yuklab olinmagan"
+    "aiNoModel": "AI bilan suhbat: model yuklab olinmagan",
+    "aiOlder": "AI bilan suhbat: {{model}}, yangilanish bor"
   },
   "smartChat": {
     "notWorking": "Ishlamayapti. {{reason}} Botlar oldindan yozilgan gaplarni ishlatadi.",
@@ -92,6 +93,7 @@
     "starting": "Ishga tushirilmoqda…",
     "waiting": "Yoqilgan. O‘ynaganingizda ishga tushadi.",
     "missing": "Yoqiq, lekin uning modeli yuklab olinmagan. Uni yuklab olmaguningizcha botlar oldindan yozilgan gaplarni ishlatadi.",
+    "olderModel": "Yangilanishni yuklab olmaguningizcha botlar bu modelning eski versiyasidan foydalanadi.",
     "replaced": "O‘chiq. 2.0 siz ishlatgan modelni almashtirdi. Yangisini yuklab olish uchun buni yoqing ({{size}}).",
     "off": "O‘chiq",
     "title": "AI bilan suhbat",
@@ -132,6 +134,8 @@
     "needsShort": "Botlar javob berayotganda 1 GB atrofida bo‘sh xotira va biroz protsessor kerak.",
     "sharedNote": "Bu kompyuter uchun bir marta yuklab olinadi, o‘yiningiz va lokal serverlar birgalikda ishlatadi.",
     "downloadSize": "Yuklab olish ({{size}})",
+    "updateSize": "Yangilanishni yuklab olish ({{size}})",
+    "downloadingShort": "Yuklab olinmoqda…",
     "downloadingOf": "Yuklab olinmoqda… {{pct}}% (jami {{size}})",
     "downloadFailed": "Yuklab olib bo‘lmadi. {{reason}}",
     "downloadedTag": "Yuklab olingan",
@@ -151,6 +155,7 @@
     "recommended": "Bu kompyuter uchun tavsiya etiladi",
     "recommendedServer": "Bu server uchun tavsiya etiladi",
     "notDownloaded": "Hali yuklab olinmagan",
+    "olderTag": "Eski versiya yuklab olingan",
     "switching": "Model almashtirilmoqda…",
     "switchesAfter": "Yuklab olinmoqda: {{name}}… {{pct}}% (jami {{size}}). Tugagach almashadi.",
     "fullSlow": "Bu kompyuterda javoblar sekin bo‘lishi mumkin.",

@@ -45,6 +45,7 @@
     "switchesIn": "Slå på eller av dem och ändra deras inställningar under <bots>Spela › Bottar › AI & röst</bots>.",
     "downloaded": "Nedladdad",
     "notDownloaded": "Inte nedladdad",
+    "aiOlder": "Äldre version används",
     "downloading": "Laddar ner… {{pct}} %",
     "unpacking": "Packar upp…",
     "download": "Ladda ner",

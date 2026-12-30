@@ -83,7 +83,8 @@
     "aiModel": "AI ilə söhbət: {{model}}",
     "aiDownloading": "AI ilə söhbət: endirilir, {{pct}}%",
     "aiProblem": "AI ilə söhbət: işləmir",
-    "aiNoModel": "AI ilə söhbət: model endirilməyib"
+    "aiNoModel": "AI ilə söhbət: model endirilməyib",
+    "aiOlder": "AI ilə söhbət: {{model}}, yeniləmə var"
   },
   "smartChat": {
     "notWorking": "İşləmir. {{reason}} Botlar yazılmış cümlələrini işlədir.",
@@ -92,6 +93,7 @@
     "starting": "Başladılır…",
     "waiting": "Açıqdır. Oynayanda başlayacaq.",
     "missing": "Açıqdır, amma modeli endirilməyib. Siz endirənə qədər botlar yazılmış cümlələrini işlədir.",
+    "olderModel": "Yeniləməni endirənə qədər botlar bu modelin köhnə versiyasından istifadə edir.",
     "replaced": "Bağlıdır. 2.0 işlətdiyiniz modeli əvəz etdi. Yenisini endirmək üçün bunu açın ({{size}}).",
     "off": "Bağlı",
     "title": "AI ilə söhbət",
@@ -132,6 +134,8 @@
     "needsShort": "Botlar cavab verəndə təxminən 1 GB boş yaddaş və bir az CPU lazımdır.",
     "sharedNote": "Bu kompüter üçün bir dəfə endirilir, oyununuz və lokal serverləriniz onu ortaq işlədir.",
     "downloadSize": "Endir ({{size}})",
+    "updateSize": "Yeniləməni endir ({{size}})",
+    "downloadingShort": "Endirilir…",
     "downloadingOf": "Endirilir… {{pct}}% (cəmi {{size}})",
     "downloadFailed": "Endirmə alınmadı. {{reason}}",
     "downloadedTag": "Endirilib",
@@ -151,6 +155,7 @@
     "recommended": "Bu kompüter üçün tövsiyə olunur",
     "recommendedServer": "Bu server üçün tövsiyə olunur",
     "notDownloaded": "Hələ endirilməyib",
+    "olderTag": "Köhnə versiya endirilib",
     "switching": "Model dəyişdirilir…",
     "switchesAfter": "Endirilir: {{name}}… {{pct}}% (cəmi {{size}}). Bitəndə keçid olacaq.",
     "fullSlow": "Bu kompüterdə cavablar yavaş ola bilər.",

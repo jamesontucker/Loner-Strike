@@ -44,6 +44,7 @@
     "switchesIn": "オン／オフや設定の変更は<bots>プレイ › ボット › AI＆ボイス</bots>で行います。",
     "downloaded": "ダウンロード済み",
     "notDownloaded": "未ダウンロード",
+    "aiOlder": "旧バージョンを使用中",
     "downloading": "ダウンロード中… {{pct}}%",
     "unpacking": "展開中…",
     "download": "ダウンロード",

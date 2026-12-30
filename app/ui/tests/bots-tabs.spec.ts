@@ -311,3 +311,66 @@ test("Memory says what it's opening while it loads", async ({ page }) => {
   await expect(page.getByText("Opening Memory…")).toHaveCount(0, { timeout: 10_000 });
   expect(errors).toEqual([]);
 });
+
+// 2.0.1 upgrade (RC201): a 2.0.0 player on Full v6, with v8 not downloaded yet. The older model runs (the app's
+// smartchat runnable()), so the block says so instead of "isn't downloaded", and offers the update by the status: the
+// same download Settings › Downloads & features starts (/api/features/get), with its busy label; once it's going, the
+// Light/Full choice shows its progress. The Bots tab's line says an update is there.
+const FULL_LANGS = ["en", "zh-CN", "de", "es", "pt-BR", "uk", "pl", "ru"];
+const olderInfo = (o: object = {}) => {
+  const base = ai(false);
+  const tiers = [
+    { tier: "light", model: "light", name: "AI Conversation Light", size: 547e6, downloaded: false, older: false, recommended: false, slow: false },
+    { tier: "full", model: "full", name: "AI Conversation Full", size: 1.323e9, downloaded: false, older: true, recommended: true, slow: false },
+  ];
+  const v6 = { ...base.models[1], id: "loner-chatty-full-v6", downloaded: true, langs: FULL_LANGS };
+  return ai(false, { ...AI_ON("waiting"), status: { state: "waiting", reason: null, running: null, trial: false }, older: { id: v6.id, name: v6.name, size: v6.size, langs: FULL_LANGS }, models: [...base.models, v6], choice: { current: "full", tiers }, ...o });
+};
+test("AI Conversation: on the older model, the update is offered by the status", async ({ page }) => {
+  const posts: [string, Record<string, unknown>][] = [];
+  const going = olderInfo({ download: { id: "full", percent: 12, got: 160e6, total: 1.323e9, done: false, error: null, turn_on: ["play"], choose: ["play"] } });
+  const f: Fake = { posts, ai: olderInfo(), slow: { "/api/features/get": 900 } };
+  f.handle = (path, post) => {
+    if (path === "/api/features/get" && post) {
+      f.ai = going;
+      return { ok: true };
+    }
+  };
+  const { errors } = await open(page, f);
+  await expect(block(page, "Talking").locator(".bot-talk button").last()).toHaveText("AI Conversation: Full, update available");
+  await tab(page, "AI & voice").click();
+  const conv = block(page, "AI Conversation");
+  // on, and running: not "isn't downloaded"
+  await expect(conv.locator(".sc-status").first()).toHaveText("On. It starts when you play.");
+  await expect(conv).not.toContainText("isn't downloaded");
+  await expect(conv.locator(".sc-update")).toContainText("Bots use the older version of this model until you download the update.");
+  const update = conv.locator(".sc-update").getByRole("button", { name: /^Download update \(1\.3\sGB\)$/ });
+  await expect(update).toBeVisible();
+  await expect(conv.getByRole("radiogroup", { name: "Model" }).getByRole("radio", { name: /^Full/ })).toHaveAccessibleName(/Older version downloaded/);
+  await expect(conv.getByRole("button", { name: "Try it" })).toBeEnabled();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await shot(page, "ai-older");
+  await update.click();
+  await expect(conv.locator(".sc-update").getByRole("button", { name: "Downloading…" })).toBeDisabled();
+  await expect.poll(() => posts.filter(([p]) => p === "/api/features/get")).toEqual([["/api/features/get", { ai: "full" }]]);
+  // going: the button gives way to the choice's progress; still on, on the older model
+  await expect(conv.locator(".sc-update")).toHaveCount(0);
+  await expect(conv.locator(".sc-choice .sc-progress")).toHaveText(/Downloading Full… 12% of 1\.3\sGB\. It switches when that's done\./);
+  await expect(conv.locator(".sc-status").first()).toHaveText("On. It starts when you play.");
+  await shot(page, "ai-older-updating");
+  expect(errors).toEqual([]);
+});
+
+test("AI Conversation: on with no model downloaded, its download is by the status", async ({ page }) => {
+  const posts: [string, Record<string, unknown>][] = [];
+  const tiers = ["light", "full"].map((tier) => ({ tier, model: tier, name: `AI Conversation ${tier}`, size: tier === "full" ? 1.323e9 : 547e6, downloaded: false, recommended: tier === "full", slow: false }));
+  const { errors } = await open(page, { posts, ai: ai(false, { ...AI_ON("missing"), choice: { current: "full", tiers } }), answers: { "/api/features/get": { ok: true } } });
+  await tab(page, "AI & voice").click();
+  const conv = block(page, "AI Conversation");
+  await expect(conv.locator(".sc-status").first()).toHaveText("On, but its model isn't downloaded. Bots use their written lines until you download it.");
+  await expect(conv.locator(".sc-update")).not.toContainText("older version");
+  await conv.locator(".sc-update").getByRole("button", { name: /^Download \(1\.3\sGB\)$/ }).click();
+  await expect.poll(() => posts.filter(([p]) => p === "/api/features/get")).toEqual([["/api/features/get", { ai: "full" }]]);
+  await shot(page, "ai-missing-download");
+  expect(errors).toEqual([]);
+});

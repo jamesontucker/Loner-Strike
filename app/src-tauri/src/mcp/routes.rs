@@ -1560,7 +1560,8 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
     // a model that isn't here yet is a big download first (smartchat/mod.rs api_set)
     if route == "/api/smartchat/set" {
         if let Some(id) = b("model").and_then(Value::as_str) {
-            if !crate::smartchat::pick_model(id).map(crate::smartchat::runtime::has_model).unwrap_or(true) {
+            // (an older model of the tier on this computer runs at once: Full v6 until v8 is downloaded)
+            if !crate::smartchat::pick_model(id).map(|m| crate::smartchat::runnable(m).is_some()).unwrap_or(true) {
                 return Policy::Ask("download a chat model (large) and switch AI Conversation to it".into());
             }
         }

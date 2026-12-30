@@ -83,7 +83,8 @@
     "aiModel": "AI Conversation: {{model}}",
     "aiDownloading": "AI Conversation: downloading, {{pct}}%",
     "aiProblem": "AI Conversation: not working",
-    "aiNoModel": "AI Conversation: model not downloaded"
+    "aiNoModel": "AI Conversation: model not downloaded",
+    "aiOlder": "AI Conversation: {{model}}, update available"
   },
   "smartChat": {
     "notWorking": "Not working. {{reason}} Bots use their written lines.",
@@ -92,6 +93,7 @@
     "starting": "Starting…",
     "waiting": "On. It starts when you play.",
     "missing": "On, but its model isn't downloaded. Bots use their written lines until you download it.",
+    "olderModel": "Bots use the older version of this model until you download the update.",
     "replaced": "Off. 2.0 replaced the model you used. Turn this on to download the new one ({{size}}).",
     "off": "Off",
     "title": "AI Conversation",
@@ -132,6 +134,8 @@
     "needsShort": "Needs about 1 GB of free memory and some CPU while bots reply.",
     "sharedNote": "Downloaded once for this computer, shared by your game and local servers.",
     "downloadSize": "Download ({{size}})",
+    "updateSize": "Download update ({{size}})",
+    "downloadingShort": "Downloading…",
     "downloadingOf": "Downloading… {{pct}}% of {{size}}",
     "downloadFailed": "Download failed. {{reason}}",
     "downloadedTag": "Downloaded",
@@ -151,6 +155,7 @@
     "recommended": "Recommended for this computer",
     "recommendedServer": "Recommended for this server",
     "notDownloaded": "Not downloaded yet",
+    "olderTag": "Older version downloaded",
     "switching": "Switching model…",
     "switchesAfter": "Downloading {{name}}… {{pct}}% of {{size}}. It switches when that's done.",
     "fullSlow": "Replies may be slow on this computer.",

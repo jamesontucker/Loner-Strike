@@ -215,7 +215,7 @@ pub(crate) fn start_download(m: &'static Model, turn_on: Option<String>, choose:
             targets.dedup();
             let tier = Some(m.tier.key().to_string());
             edit_settings(|s| {
-                if targets.iter().any(|t| t == "play") || s.smart_chat_model.is_none() && !runtime::has_model(play_model_in(s)) {
+                if targets.iter().any(|t| t == "play") || s.smart_chat_model.is_none() && runnable(play_model_in(s)).is_none() {
                     s.smart_chat_model = tier.clone();
                 }
                 if turn_on.iter().any(|t| t == "play") {
@@ -235,6 +235,8 @@ pub(crate) fn start_download(m: &'static Model, turn_on: Option<String>, choose:
                 });
             }
             with_run(|r| r.failed.clear());
+            // (the tier's older model, 2.0.0's Full v6 say, isn't used any more: its file goes)
+            drop_superseded();
         }
     });
     Ok(())
@@ -262,6 +264,49 @@ pub(crate) fn picked_model() -> &'static Model {
 /// The model a server on this computer uses: its own pick, else this computer's.
 pub(crate) fn server_model(e: &crate::servers::Entry, s: &crate::app_api::Settings) -> &'static Model {
     catalog::picked_or(e.chatty.model.as_deref().or(s.smart_chat_model.as_deref()), machine().recommended())
+}
+
+/// What runs here for a pick's model (`m`: play_model_in, server_model): it once it's downloaded, else the
+/// newest older model of its tier that is (2.0.0's Full v6 until v8 is downloaded), else None.
+pub(crate) fn runnable(m: &'static Model) -> Option<&'static Model> {
+    catalog::runnable(m, &runtime::has_model)
+}
+
+/// What a pick runs on this computer: runnable, or the pick itself when nothing of its tier is here (its
+/// state then says it's missing).
+fn in_use(m: &'static Model) -> &'static Model {
+    runnable(m).unwrap_or(m)
+}
+
+/// The older model a pick runs on while its tier's newest isn't downloaded (the page offers the update).
+pub(crate) fn older_json(m: &'static Model) -> Value {
+    runnable(m).filter(|x| x.id != m.id).map_or(Value::Null, |x| json!({"id": x.id, "name": x.name, "size": x.size, "langs": x.langs}))
+}
+
+/// Older models of a tier whose newer one is downloaded now (2.0.0's Full v6 once v8 is in): nothing runs them
+/// (every pick means its tier's newest, and that one's here), so their files go. Never a test build's local
+/// file or a download that's going; a server running one is stopped first. At start and after each download.
+fn drop_superseded() {
+    let going = DOWNLOAD.lock().unwrap_or_else(|e| e.into_inner()).as_ref().filter(|d| !d.done).map(|d| d.id.clone());
+    // (only real downloads count as here: a test build's local file never makes another file go)
+    let here = |x: &Model| x.local_file().is_none() && runtime::has_model(x);
+    let keep = |x: &Model| x.local_file().is_some() || going.as_deref() == Some(x.id);
+    let gone = runtime::drop_superseded_in(&runtime::dir().join("models"), &here, &keep, &|m| {
+        let x = with_run(|r| {
+            if r.trial.is_some_and(|(t, _)| t.id == m.id) {
+                r.trial = None;
+                r.trial_used = None;
+            }
+            r.running.iter().position(|x| x.server.model.id == m.id).map(|i| r.running.remove(i))
+        });
+        if let Some(x) = x {
+            x.server.stop();
+        }
+    });
+    for id in gone {
+        crate::downloads::done(&format!("ai:{id}"));
+        crate::hostwatch::mark(&format!("AI Conversation: {id} deleted (a newer model of its tier is downloaded)"));
+    }
 }
 
 /// Whether AI Conversation can answer outside a game (Career's Locker room): it's on, a model's
@@ -360,9 +405,10 @@ pub(crate) fn complete_now(prompt: &str, n: u32) -> Option<String> {
     text.map(|t| reply::plain(t, 120)).filter(|t| !t.is_empty())
 }
 
-/// The model your own game uses: the chosen one, if it's downloaded.
+/// The model your own game runs: the chosen one if it's downloaded, else the newest downloaded model of its
+/// tier (runnable: Full v6 until v8 is here).
 pub(crate) fn chosen() -> Option<&'static Model> {
-    Some(picked_model()).filter(|m| runtime::has_model(m))
+    runnable(picked_model())
 }
 
 /// The choice for one place (your game or a server): each tier there's a model for, with its
@@ -374,6 +420,8 @@ pub(crate) fn tiers_json(current: &'static Model, m: catalog::Machine, uploaded:
         .into_iter()
         .filter_map(|t| catalog::for_tier(t, uploaded).map(|x| (t, x)))
         .map(|(t, x)| json!({"tier": t.key(), "model": x.id, "name": x.name, "size": if uploaded { x.size } else { shown_size(x) }, "downloaded": runtime::has_model(x),
+                             // (this computer runs an older model of the tier until this one is downloaded; never for a Linux server's own copy)
+                             "older": !uploaded && runnable(x).is_some_and(|r| r.id != x.id),
                              "local": x.local_file().is_some(), "recommended": t == rec, "slow": m.slow_for(t)}))
         .collect();
     json!({"current": current.tier.key(), "tiers": list, "cores": m.cores, "ram": m.ram})
@@ -399,11 +447,11 @@ fn hosting(st: &Shared, s: &crate::app_api::Settings) -> Vec<(String, std::sync:
     let mut out = Vec::new();
     // (hosting from the start of the game, and through blips: hostwatch.rs)
     if let Some(g) = st.local_game().filter(|g| !g.dedicated && g.remote.is_none() && crate::hostwatch::hosting("local", g)) {
-        out.push(("local".to_string(), g, s.smart_chat, play_model_in(s)));
+        out.push(("local".to_string(), g, s.smart_chat, in_use(play_model_in(s))));
     }
     for e in crate::servers::load().into_iter().filter(|e| e.ready && e.remote.is_none() && crate::servers::running(&e.id)) {
         if let Some(g) = crate::servers::game_for(&e.id, || None).filter(|g| g.remote.is_none() && crate::hostwatch::hosting(&e.id, g)) {
-            let m = server_model(&e, s);
+            let m = in_use(server_model(&e, s));
             out.push((e.id.clone(), g, e.chatty.enabled, m));
         }
     }
@@ -761,7 +809,10 @@ fn told_by_us(r: &Runner, id: &str) -> bool {
 /// Every 2 seconds, from app start. Costs nothing while the feature is off and the Try
 /// it sheet is closed (no server, no game queries).
 pub fn watch(st: Shared) {
-    std::thread::spawn(drop_unlisted_models);
+    std::thread::spawn(|| {
+        drop_unlisted_models();
+        drop_superseded();
+    });
     std::thread::spawn(move || loop {
         // (every half second while a model is loading, so the game hears of it as soon as it's ready)
         let loading = with_run(|r| r.running.iter().any(|x| !x.ready));
@@ -800,7 +851,7 @@ fn drop_unlisted_models() {
             runtime::tidy_old();
         }
         edit_settings(|s| {
-            if replaced_while_on(s.smart_chat, runtime::has_model(play_model_in(s)), downloading()) {
+            if replaced_while_on(s.smart_chat, runnable(play_model_in(s)).is_some(), downloading()) {
                 s.smart_chat = false;
                 s.smart_chat_replaced = true;
             }
@@ -879,7 +930,7 @@ pub(crate) fn status_json() -> Value {
     let trial = with_run(|r| r.trial.map(|(m, _)| m));
     match trial {
         Some(m) => status_for(m, true),
-        None => status_for(play_model_in(&s), s.smart_chat),
+        None => status_for(in_use(play_model_in(&s)), s.smart_chat),
     }
 }
 
@@ -1199,6 +1250,8 @@ pub(crate) fn page_json() -> Value {
         "replaced": s.smart_chat_replaced && !s.smart_chat,
         "servers": local_servers_on(),
         "model": m.id,
+        // (the tier's older model that runs until `model` is downloaded: the page offers the update)
+        "older": older_json(m),
         "choice": tiers_json(m, machine(), false),
         "models": models_json(),
         "supported": catalog::runtime().is_some(),
@@ -1229,7 +1282,7 @@ async fn api_set(State(st): State<Shared>, headers: HeaderMap, on: Option<axum::
     let mut pick = None;
     if let Some(id) = &req.model {
         match pick_model(id) {
-            Ok(m) if runtime::has_model(m) => pick = Some(m.tier.key().to_string()),
+            Ok(m) if runnable(m).is_some() => pick = Some(m.tier.key().to_string()),
             Ok(m) => {
                 if let Err(e) = start_download(m, None, Some("play".into())) {
                     return (StatusCode::OK, Json(json!({"error": e})));
@@ -1263,7 +1316,7 @@ pub(crate) fn pick_model(id: &str) -> Result<&'static Model, String> {
 /// downloaded first and switched to when that's done. (A Linux server's pick is linux.rs's.)
 pub(crate) fn pick_for_server(server: &str, id: &str) -> Result<(), String> {
     let m = pick_model(id)?;
-    if !runtime::has_model(m) {
+    if runnable(m).is_none() {
         return start_download(m, None, Some(server.to_string()));
     }
     crate::servers::edit(|l| {
@@ -1356,7 +1409,8 @@ async fn api_remove(State(st): State<Shared>, headers: HeaderMap, Json(req): Jso
         crate::orders::drop_if_unused();
         // your game's pick goes to a model that's still here, if there is one
         edit_settings(|s| {
-            if play_model_in(s).id == m.id {
+            let p = play_model_in(s);
+            if p.tier == m.tier && runnable(p).is_none() {
                 if let Some(x) = MODELS.iter().find(|x| x.offered() && runtime::has_model(x)) {
                     s.smart_chat_model = Some(x.tier.key().to_string());
                 }
@@ -1391,7 +1445,8 @@ async fn api_try_start(State(st): State<Shared>, headers: HeaderMap, on: Option<
     if !from_panel(&headers) || !crate::server::owner(&on, &phone) {
         return forbidden();
     }
-    let m = req.model.as_deref().and_then(catalog::model).filter(|m| m.offered() && runtime::has_model(m)).or_else(chosen);
+    // (an older model a newer one of its tier has replaced is never started again: its file is going)
+    let m = req.model.as_deref().and_then(catalog::model).filter(|m| m.offered() && runtime::has_model(m) && !catalog::superseded(m, &runtime::has_model)).or_else(chosen);
     let Some(m) = m else { return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("smartchat.downloadAModelFirst", "Download a model first.").en()}))) };
     let hidden = {
         let st = st.clone();

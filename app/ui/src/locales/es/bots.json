@@ -83,7 +83,8 @@
     "aiModel": "Conversación con IA: {{model}}",
     "aiDownloading": "Conversación con IA: descargando, {{pct}}%",
     "aiProblem": "Conversación con IA: no funciona",
-    "aiNoModel": "Conversación con IA: modelo sin descargar"
+    "aiNoModel": "Conversación con IA: modelo sin descargar",
+    "aiOlder": "Conversación con IA: {{model}}, actualización disponible"
   },
   "smartChat": {
     "notWorking": "No funciona. {{reason}} Los bots usan sus frases escritas.",
@@ -92,6 +93,7 @@
     "starting": "Iniciando…",
     "waiting": "Activado. Empieza cuando juegues.",
     "missing": "Activada, pero su modelo no está descargado. Los bots usan sus frases escritas hasta que lo descargues.",
+    "olderModel": "Los bots usan la versión anterior de este modelo hasta que descargues la actualización.",
     "replaced": "Desactivada. La 2.0 reemplazó el modelo que usabas. Actívala para descargar el nuevo ({{size}}).",
     "off": "Desactivado",
     "title": "Conversación con IA",
@@ -132,6 +134,8 @@
     "needsShort": "Necesita cerca de 1 GB de memoria libre y algo de CPU mientras los bots responden.",
     "sharedNote": "Se descarga una vez para este equipo y lo comparten tu partida y los servidores locales.",
     "downloadSize": "Descargar ({{size}})",
+    "updateSize": "Descargar actualización ({{size}})",
+    "downloadingShort": "Descargando…",
     "downloadingOf": "Descargando… {{pct}}% de {{size}}",
     "downloadFailed": "La descarga falló. {{reason}}",
     "downloadedTag": "Descargado",
@@ -151,6 +155,7 @@
     "recommended": "Recomendado para esta computadora",
     "recommendedServer": "Recomendado para este servidor",
     "notDownloaded": "Aún no descargado",
+    "olderTag": "Versión anterior descargada",
     "switching": "Cambiando de modelo…",
     "switchesAfter": "Descargando el modelo {{name}}… {{pct}}% de {{size}}. Cambia al terminar.",
     "fullSlow": "Las respuestas pueden ir lentas en esta computadora.",

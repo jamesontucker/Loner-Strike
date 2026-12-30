@@ -83,7 +83,8 @@
     "aiModel": "DI pokalbiai: {{model}}",
     "aiDownloading": "DI pokalbiai: atsisiunčiama, {{pct}} %",
     "aiProblem": "DI pokalbiai: neveikia",
-    "aiNoModel": "DI pokalbiai: modelis neatsisiųstas"
+    "aiNoModel": "DI pokalbiai: modelis neatsisiųstas",
+    "aiOlder": "DI pokalbiai: {{model}}, yra atnaujinimas"
   },
   "smartChat": {
     "notWorking": "Neveikia. {{reason}} Botai naudoja parašytas frazes.",
@@ -92,6 +93,7 @@
     "starting": "Paleidžiama…",
     "waiting": "Įjungta. Pasileis, kai žaisi.",
     "missing": "Įjungta, bet modelis neatsisiųstas. Kol jo neatsisiųsi, botai naudoja parašytas frazes.",
+    "olderModel": "Kol neatsisiųsi atnaujinimo, botai naudoja senesnę šio modelio versiją.",
     "replaced": "Išjungta. 2.0 pakeitė tavo naudotą modelį. Įjunk, kad atsisiųstum naująjį ({{size}}).",
     "off": "Išjungta",
     "title": "DI pokalbiai",
@@ -132,6 +134,8 @@
     "needsShort": "Kol botai atsakinėja, reikia apie 1 GB laisvos atminties ir šiek tiek procesoriaus.",
     "sharedNote": "Atsisiunčiamas vieną kartą šiam kompiuteriui, bendras tavo žaidimui ir vietiniams serveriams.",
     "downloadSize": "Atsisiųsti ({{size}})",
+    "updateSize": "Atsisiųsti atnaujinimą ({{size}})",
+    "downloadingShort": "Atsisiunčiama…",
     "downloadingOf": "Atsisiunčiama… {{pct}} % iš {{size}}",
     "downloadFailed": "Atsisiųsti nepavyko. {{reason}}",
     "downloadedTag": "Atsisiųsta",
@@ -151,6 +155,7 @@
     "recommended": "Rekomenduojama šiam kompiuteriui",
     "recommendedServer": "Rekomenduojama šiam serveriui",
     "notDownloaded": "Dar neatsisiųsta",
+    "olderTag": "Atsisiųsta senesnė versija",
     "switching": "Keičiamas modelis…",
     "switchesAfter": "Atsisiunčiama: {{name}}… {{pct}} % iš {{size}}. Persijungs, kai baigsis atsisiuntimas.",
     "fullSlow": "Šiame kompiuteryje atsakymai gali būti lėti.",

@@ -83,7 +83,8 @@
     "aiModel": "AI sohbeti: {{model}}",
     "aiDownloading": "AI sohbeti: indiriliyor, %{{pct}}",
     "aiProblem": "AI sohbeti: çalışmıyor",
-    "aiNoModel": "AI sohbeti: model indirilmedi"
+    "aiNoModel": "AI sohbeti: model indirilmedi",
+    "aiOlder": "AI sohbeti: {{model}}, güncelleme var"
   },
   "smartChat": {
     "notWorking": "Çalışmıyor. {{reason}} Botlar hazır mesajlarını kullanır.",
@@ -92,6 +93,7 @@
     "starting": "Başlatılıyor…",
     "waiting": "Açık. Oynamaya başlayınca çalışır.",
     "missing": "Açık ama modeli indirilmedi. Sen indirene kadar botlar hazır satırlarını kullanır.",
+    "olderModel": "Güncellemeyi indirene kadar botlar bu modelin eski sürümünü kullanır.",
     "replaced": "Kapalı. 2.0, kullandığın modeli değiştirdi. Yenisini indirmek için bunu aç ({{size}}).",
     "off": "Kapalı",
     "title": "AI sohbeti",
@@ -132,6 +134,8 @@
     "needsShort": "Botlar cevap verirken yaklaşık 1 GB boş bellek ve biraz CPU ister.",
     "sharedNote": "Bu bilgisayar için bir kez indirilir; oyunun ve yerel sunucular ortak kullanır.",
     "downloadSize": "İndir ({{size}})",
+    "updateSize": "Güncellemeyi indir ({{size}})",
+    "downloadingShort": "İndiriliyor…",
     "downloadingOf": "İndiriliyor… {{size}} içinden %{{pct}}",
     "downloadFailed": "İndirme başarısız. {{reason}}",
     "downloadedTag": "İndirildi",
@@ -151,6 +155,7 @@
     "recommended": "Bu bilgisayar için önerilir",
     "recommendedServer": "Bu sunucu için önerilir",
     "notDownloaded": "Henüz indirilmedi",
+    "olderTag": "Eski sürüm indirildi",
     "switching": "Model değiştiriliyor…",
     "switchesAfter": "{{name}} model indiriliyor… {{size}} içinden %{{pct}}. Bitince geçiş yapılacak.",
     "fullSlow": "Bu bilgisayarda cevaplar yavaş olabilir.",

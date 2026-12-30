@@ -197,7 +197,7 @@ export function LiveDownloadActs({ paused, percent, bytes }: { paused: boolean; 
 // ---- Settings › Downloads & features ------------------------------------------------------
 
 type Fit = "rec" | "ok" | "slow";
-type Tier = { tier: "light" | "full"; model: string; name: string; size: number; downloaded: boolean; recommended: boolean; slow: boolean };
+type Tier = { tier: "light" | "full"; model: string; name: string; size: number; downloaded: boolean; recommended: boolean; slow: boolean; older?: boolean };
 type SizeOpt = { size: string; bytes: number; downloaded: boolean; recommended: boolean; slow: boolean };
 export type Features = {
   machine: { cores: number; ram: number; gpu: { name: string; vram: number; apple: boolean } | null };
@@ -306,7 +306,7 @@ export function DownloadsFeatures({ kept }: { kept?: ReactNode }) {
         {d.ai.supported && tier && (
           <div className="row between setting-line dl-row">
             <div>
-              <b>{td("page.ai")}</b> {state(!!tier.downloaded, aiPct)} {tier.recommended ? <FitTag fit="rec" /> : tier.slow ? <FitTag fit="slow" /> : null}
+              <b>{td("page.ai")}</b> {state(!!tier.downloaded, aiPct, tier.older ? td("page.aiOlder") : undefined)} {tier.recommended ? <FitTag fit="rec" /> : tier.slow ? <FitTag fit="slow" /> : null}
               <p className="muted">{td("page.aiNote")} {size(tier.size)}</p>
               <AiSpecs k={tier.tier === "full" ? "ai_full" : "ai_light"} bare />
             </div>

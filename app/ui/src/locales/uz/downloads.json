@@ -45,6 +45,7 @@
     "switchesIn": "Ularni <bots>«O‘ynash» › «Botlar» › «AI va ovoz»</bots> bo‘limida yoqing, o‘chiring va sozlang.",
     "downloaded": "Yuklab olingan",
     "notDownloaded": "Yuklab olinmagan",
+    "aiOlder": "Eski versiya ishlatilmoqda",
     "downloading": "Yuklab olinmoqda… {{pct}}%",
     "unpacking": "Ochilmoqda…",
     "download": "Yuklab olish",
