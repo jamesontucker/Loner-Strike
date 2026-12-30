@@ -65,7 +65,8 @@ test.describe("spray composer", () => {
     await expect(page.getByRole("region", { name: "Picture settings" })).toBeVisible();
 
     // opacity: 100% shows the layer fully (the default), and the sticker picker is a grid
-    await expect(page.getByRole("slider", { name: "Opacity" })).toHaveValue("1");
+    // (the slider is in percent since the number boxes, ac52982bc, as the box beside it)
+    await expect(page.getByRole("slider", { name: "Opacity" })).toHaveValue("100");
     await expect(page.getByText("See-through", { exact: true })).toHaveCount(0);
     await page.getByRole("button", { name: "Add a heart sticker" }).click();
     const picker = page.getByRole("group", { name: "Sticker shape" });
@@ -182,7 +183,7 @@ test("spray: Start a spray sheet (templates grid, focus, keys) and Opacity in ga
   // Opacity says what happens in game, for each color mode
   await page.getByRole("option").first().click();
   const slider = page.getByRole("slider", { name: "Opacity" });
-  await slider.fill("0.5");
+  await slider.fill("50");
   await expect(page.locator(".sc-opacity-note")).toContainText("solid where nothing is under it");
   await page.getByRole("group", { name: "Colors" }).getByRole("button", { name: "One color" }).click();
   await expect(page.locator(".sc-opacity-note")).toContainText("see-through");

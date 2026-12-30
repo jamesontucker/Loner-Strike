@@ -95,8 +95,9 @@ async function build(page: Page) {
   await box([0, 1024, 0], [3072, 1040, 256]);
   await box([0, 256, 0], [1400, 272, 256]);
   await box([1656, 256, 0], [3072, 272, 256]);
-  for (const o of [[100, 128, 36], [100, 200, 36], [180, 160, 36]]) await cmd(page, { op: "add_entity", classname: "info_player_start", origin: o });
-  for (const o of [[2600, 128, 36], [2680, 200, 36]]) await cmd(page, { op: "add_entity", classname: "info_player_deathmatch", origin: o });
+  // (Terrorists are info_player_deathmatch, CTs info_player_start: insights.rs since b2a2abdca, as the game has them)
+  for (const o of [[100, 128, 36], [100, 200, 36], [180, 160, 36]]) await cmd(page, { op: "add_entity", classname: "info_player_deathmatch", origin: o });
+  for (const o of [[2600, 128, 36], [2680, 200, 36]]) await cmd(page, { op: "add_entity", classname: "info_player_start", origin: o });
   const a = await box([2900, 0, 0], [3072, 256, 128], "AAATRIGGER");
   await cmd(page, { op: "tie", brushes: a.created.brushes, classname: "func_bomb_target" });
   const b = await box([1300, 800, 0], [1700, 1024, 128], "AAATRIGGER");

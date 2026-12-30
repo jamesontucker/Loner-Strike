@@ -228,9 +228,11 @@ test("Creature Studio: a type's form, the preview drawn as the game would, the p
   await expect(page.getByRole("dialog", { name: /Add an? .* sound/ })).toBeVisible();
   await page.screenshot({ path: info.outputPath("creatures-spitter-sounds.png") });
   await page.keyboard.press("Escape");
-  // a value past the game's limit says so under its control
-  await page.getByRole("spinbutton", { name: "Health (number)" }).fill("200000");
-  await expect(page.locator(".cs-error").first()).toContainText(/between 1 and 100000/, { timeout: 5_000 });
+  // a value past the game's limit is fitted to it on leaving the box (the number boxes since ac52982bc), never kept
+  const hp = page.getByRole("spinbutton", { name: "Health (number)" });
+  await hp.fill("200000");
+  await hp.press("Tab");
+  await expect(hp).toHaveValue(/^100[ ,.\u00a0\u202f]?000$/, { timeout: 5_000 });
   await page.getByRole("button", { name: "Undo changes" }).click();
   await page.getByRole("button", { name: "Waves & spawn groups" }).click();
   await expect(page.locator(".cs-wave-row").first()).toBeVisible();

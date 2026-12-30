@@ -38,14 +38,16 @@ test("Creature Studio: target line, blank numbers, keyboard list, new-type dialo
   await page.keyboard.press("Home");
   await expect(page.locator(".cs-main h3")).toHaveText(before ?? "");
 
-  // a blank number: "Type a number." under it, and Save is blocked
+  // a blank number goes back to the last good one on leaving the box (the number boxes since 2.0.1, ac52982bc: never
+  // NaN), so there's nothing to fix and nothing changed
   const hp = page.getByRole("spinbutton", { name: "Health (number)" });
+  const was = await hp.inputValue();
+  expect(was).not.toBe("");
   await hp.fill("");
   await hp.press("Tab");
-  await expect(page.locator(".cs-field", { has: hp }).locator(".cs-error")).toHaveText("Type a number.");
-  await expect(page.locator(".tl-actionbar").getByRole("button", { name: "Save", exact: true })).toBeDisabled();
-  await expect(page.locator(".tl-actionbar")).toContainText(/to fix before saving/);
-  await page.getByRole("button", { name: "Undo changes" }).click();
+  await expect(hp).toHaveValue(was);
+  await expect(page.locator(".cs-field", { has: hp }).locator(".cs-error")).toHaveCount(0);
+  await expect(page.locator(".tl-actionbar")).not.toContainText(/to fix before saving/);
 
   // the new-type dialog: a taken name keeps it open with what was typed
   await page.getByRole("button", { name: "Duplicate" }).click();
