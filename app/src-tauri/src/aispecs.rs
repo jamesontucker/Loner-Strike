@@ -214,7 +214,9 @@ pub fn verdicts(f: &Facts) -> Vec<(&'static str, &'static str, &'static str)> {
             Some(ms) if ms <= 600 => ("orders_small", "rec", "measured"),
             Some(ms) if ms <= 1500 => ("orders_small", "ok", "measured"),
             Some(_) => ("orders_small", "slow", "measured"),
-            None if f.card => ("orders_small", "rec", "card"),
+            // (Vulkan's loader with no card found, a VM or a server: the card build finds no device and the
+            // processor's takes over, orders.rs card_here; so it's the processor's verdict, not "the graphics card")
+            None if f.card && f.gpu.is_some() => ("orders_small", "rec", "card"),
             None if f.cores >= 4 => ("orders_small", "rec", "cpu"),
             None => ("orders_small", "ok", "few-threads"),
         });
@@ -342,6 +344,11 @@ mod tests {
         // a slow measured order model
         let v = verdicts(&Facts { orders_ms: Some(2000), gpu: None, ..small });
         assert_eq!(get(&v, "orders_small"), ("slow", "measured"));
+        // Vulkan's loader but no card found (a VM, the RC201 Arch bench): the processor, never "the graphics card
+        // (no graphics card it can use)"; with a card found, the card
+        assert_eq!(get(&verdicts(&Facts { card: true, gpu: None, ..small }), "orders_small"), ("rec", "cpu"));
+        let card = Some(Gpu { name: "NVIDIA GeForce RTX 3060".into(), vram: 12 * GB, apple: false });
+        assert_eq!(get(&verdicts(&Facts { card: true, gpu: card, ..small }), "orders_small"), ("rec", "card"));
         // an old processor (no AVX2): no speech and no order model (ls-intent and ls-voice are made for AVX2;
         // the game's phrase matcher reads orders), AI Conversation still runs (llama.cpp picks its build)
         let old = Facts { avx2: false, orders_ms: Some(2000), ..small };
