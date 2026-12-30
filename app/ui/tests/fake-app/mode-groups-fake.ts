@@ -8,7 +8,7 @@ export const BUILTIN_GROUPS: [string, string[]][] = [
   ["zombies", ["zombie", "zp5", "ze", "basebuilder"]],
   ["survival", ["laststand", "br", "br_duo", "br_squads"]],
   ["movement", ["kreedz", "surf", "race", "deathrace", "deathrun"]],
-  ["party", ["hns", "jailbreak", "paintball", "soccerjam", "fun"]],
+  ["party", ["hns", "hns_chase", "jailbreak", "paintball", "soccerjam", "fun"]],
   ["rpg", ["shero", "war3"]],
 ];
 export const GROUP_IDS = [...BUILTIN_GROUPS.map(([g]) => g), "more"];
