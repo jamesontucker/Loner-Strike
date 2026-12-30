@@ -16,7 +16,8 @@ test("the server lists built-in, your own and installed types", async ({ request
   const n = await (await request.get("/api/tools/creatures/names")).json();
   expect(n.builtin).toContain("zombie");
   expect(n.own).toContain("my_runner");
-  expect(n.installed).toContainEqual({ name: "jo.ghoul", label: "ghoul by jo", from: ["mode-77"] });
+  // (the label also comes as a template for the translation since e1e49d833: label_key, label_args)
+  expect(n.installed).toContainEqual({ name: "jo.ghoul", label: "ghoul by jo", label_key: "tools.creatures.label.by", label_args: { author: "jo", name: "ghoul" }, from: ["mode-77"] });
 });
 
 test("map editor: the creature type picker, its warning and the Checks entry", async ({ page }) => {
