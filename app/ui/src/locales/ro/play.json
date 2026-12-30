@@ -82,7 +82,9 @@
       "3": "Jucători buni",
       "4": "Foarte greu"
     },
-    "botsSame": "La fel ca în <bots>Boți</bots> · schimbările se aplică când pornești un joc"
+    "botsSame": "La fel ca în <bots>Boți</bots> · schimbările se aplică când pornești un joc",
+    "serverNameInfo": "Apare în tabela de scor și prietenilor din rețeaua ta.",
+    "serverNameSame": "La fel ca în <friends>Joacă cu prietenii</friends> · parola de intrare o setezi acolo"
   },
   "rules": {
     "line": "Reguli: {{time}}, {{fire}}",

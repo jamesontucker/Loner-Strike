@@ -82,7 +82,9 @@
       "3": "Labi spēlētāji",
       "4": "Ļoti grūti"
     },
-    "botsSame": "Tāpat kā sadaļā <bots>Boti</bots> · izmaiņas stājas spēkā, kad sāc spēli"
+    "botsSame": "Tāpat kā sadaļā <bots>Boti</bots> · izmaiņas stājas spēkā, kad sāc spēli",
+    "serverNameInfo": "Redzams rezultātu tabulā un draugiem tavā tīklā.",
+    "serverNameSame": "Tāpat kā sadaļā <friends>Spēlēt ar draugiem</friends> · pievienošanās paroli iestati tur"
   },
   "rules": {
     "line": "Noteikumi: {{time}}, {{fire}}",

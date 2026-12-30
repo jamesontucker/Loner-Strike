@@ -82,7 +82,9 @@
       "3": "Gute Spieler",
       "4": "Sehr schwer"
     },
-    "botsSame": "Wie unter <bots>Bots</bots> · Änderungen greifen, wenn du ein Spiel startest"
+    "botsSame": "Wie unter <bots>Bots</bots> · Änderungen greifen, wenn du ein Spiel startest",
+    "serverNameInfo": "Steht in der Punktetabelle und ist für Freunde in deinem Netzwerk sichtbar.",
+    "serverNameSame": "Wie unter <friends>Mit Freunden</friends> · dort setzt du auch ein Join-Passwort"
   },
   "rules": {
     "line": "Regeln: {{time}}, {{fire}}",

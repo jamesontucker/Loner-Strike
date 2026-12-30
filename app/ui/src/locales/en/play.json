@@ -82,7 +82,9 @@
       "3": "Good players",
       "4": "Very hard"
     },
-    "botsSame": "Same as <bots>Bots</bots> · changes apply when you start a game"
+    "botsSame": "Same as <bots>Bots</bots> · changes apply when you start a game",
+    "serverNameInfo": "Shown in the scoreboard and to friends on your network.",
+    "serverNameSame": "Same as <friends>Play with friends</friends> · set a join password there"
   },
   "rules": {
     "line": "Rules: {{time}}, {{fire}}",

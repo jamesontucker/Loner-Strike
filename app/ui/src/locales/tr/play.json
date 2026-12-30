@@ -82,7 +82,9 @@
       "3": "İyi oyuncular",
       "4": "Çok zor"
     },
-    "botsSame": "<bots>Botlar</bots> ile aynı · değişiklikler oyun başlatınca uygulanır"
+    "botsSame": "<bots>Botlar</bots> ile aynı · değişiklikler oyun başlatınca uygulanır",
+    "serverNameInfo": "Skor tablosunda ve ağındaki arkadaşlarına görünür.",
+    "serverNameSame": "<friends>Arkadaşlarla oyna</friends> ile aynı · giriş şifresini orada ayarla"
   },
   "rules": {
     "line": "Kurallar: {{time}}, {{fire}}",

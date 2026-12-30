@@ -312,8 +312,21 @@ async fn gb_uninstall(State(st): State<Shared>, headers: HeaderMap, phone: Optio
 
 // ---- playing with friends ---------------------------------------------------------------
 
+/// The own game's default_name (what it's called while no name is saved), for the empty field
+fn put_default_name(g: &Game, v: &mut Value) {
+    if let Some(d) = crate::sharing::own_default_name(g) {
+        v["default_name"] = json!(d);
+    }
+}
+
 async fn share_get(State(st): State<Shared>) -> Response {
-    match with_game(&st, |g| g.sharing.status_for(&g.data, g.port)).await {
+    match with_game(&st, |g| {
+        let mut v = g.sharing.status_for(&g.data, g.port);
+        put_default_name(g, &mut v);
+        v
+    })
+    .await
+    {
         Some(v) => reply(StatusCode::OK, v),
         None => no_game_found(),
     }
@@ -331,7 +344,18 @@ async fn share_post(State(st): State<Shared>, headers: HeaderMap, body: Bytes) -
         let sh = &g.sharing;
         let s = |k: &str| req.get(k).map(text).unwrap_or_default();
         let done = match req["action"].as_str().unwrap_or("") {
-            "server" => sh.set_server(&g.rcon, &g.data, &s("name"), &s("password")),
+            "server" => {
+                // (a name alone, as Play's field and agents send it, keeps the join password as it is)
+                let password = req.get("password").is_some_and(|p| !p.is_null()).then(|| s("password"));
+                sh.set_server(&g.rcon, &g.data, &s("name"), password.as_deref()).map(|()| {
+                    // the own game's name cleared: back to its default now, not "Half-Life" or the old name
+                    if crate::sharing::clean_name(&s("name")).is_empty() {
+                        if let Some(d) = crate::sharing::own_default_name(g) {
+                            let _ = g.rcon.send(&crate::sharing::hostname_line(&d));
+                        }
+                    }
+                })
+            }
             "method" => sh.set_method(&s("method")),
             "connect" => {
                 sh.connect();
@@ -358,6 +382,7 @@ async fn share_post(State(st): State<Shared>, headers: HeaderMap, body: Bytes) -
         };
         done.map(|()| {
             let mut v = sh.status_for(&g.data, g.port);
+            put_default_name(g, &mut v);
             v["ok"] = json!(true);
             v
         })

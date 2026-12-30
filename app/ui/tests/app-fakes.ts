@@ -75,6 +75,10 @@ export function asks(page: Page) {
   page.on("requestfailed", done);
   return { quiet: () => expect.poll(() => on === 0 && Date.now() - last > 800, { timeout: 15_000, intervals: [100] }).toBe(true) };
 }
+/** /api/share for the person's own game, not shared, with no server name saved (sharing.rs status_for
+ *  + default_name): Play's Server name field shows "Player's game" as its placeholder. Not answered
+ *  by default (Play's other specs keep their layout); play-server-name.spec.ts passes it. */
+export const SHARE_OFF = { installed: true, connected: false, claim: null, phase: "off", error: "", address: null, account: "", name: "", password: "", method: "playit", tailscale: { installed: false }, port: 27015, shared_port: 27015, default_name: "Player's game" };
 /** Opens the app on a page (Bots unless said); the returned object changes what's answered. */
 export async function open(page: Page, fake: Fake = {}) {
   const errors: string[] = [];

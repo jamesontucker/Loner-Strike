@@ -82,7 +82,9 @@
       "3": "Magagaling na player",
       "4": "Sobrang hirap"
     },
-    "botsSame": "Pareho sa <bots>Mga bot</bots> · aandar ang mga pagbabago pagsimula mo ng game"
+    "botsSame": "Pareho sa <bots>Mga bot</bots> · aandar ang mga pagbabago pagsimula mo ng game",
+    "serverNameInfo": "Makikita sa scoreboard at ng mga kaibigan mo sa network mo.",
+    "serverNameSame": "Pareho sa <friends>Kasama ang barkada</friends> · doon maglagay ng password sa pagsali"
   },
   "rules": {
     "line": "Patakaran: {{time}}, {{fire}}",

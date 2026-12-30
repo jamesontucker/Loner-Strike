@@ -82,7 +82,9 @@
       "3": "Dobri igrači",
       "4": "Veoma teško"
     },
-    "botsSame": "Isto kao na stranici <bots>Botovi</bots> · izmene važe kad pokreneš igru"
+    "botsSame": "Isto kao na stranici <bots>Botovi</bots> · izmene važe kad pokreneš igru",
+    "serverNameInfo": "Prikazuje se na tabeli rezultata i drugarima na tvojoj mreži.",
+    "serverNameSame": "Isto kao na stranici <friends>Igraj sa drugarima</friends> · tamo podešavaš lozinku za ulaz"
   },
   "rules": {
     "line": "Pravila: {{time}}, {{fire}}",

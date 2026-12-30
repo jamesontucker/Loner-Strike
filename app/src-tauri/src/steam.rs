@@ -700,13 +700,20 @@ pub fn persona_name() -> Option<String> {
 /// The name of whoever plays here: for a game started directly (not in a Steam library) the name
 /// set in the game, else their Steam name, else the game's.
 pub fn player_name() -> Option<String> {
-    let hl = crate::navs::local_hl();
-    if let Some(hl) = hl.as_deref().filter(|h| !via_steam(h)) {
+    match crate::navs::local_hl() {
+        Some(hl) => player_name_at(&hl),
+        None => persona_name(),
+    }
+}
+
+/// player_name for the game at `hl` (the one Play starts).
+pub fn player_name_at(hl: &Path) -> Option<String> {
+    if !via_steam(hl) {
         if let Some(n) = game_name_setting(hl) {
             return Some(n);
         }
     }
-    persona_name().or_else(|| hl.as_deref().and_then(game_name_setting))
+    persona_name().or_else(|| game_name_setting(hl))
 }
 
 /// The Steam account this computer's Steam last signed in with, as an in-game SteamID

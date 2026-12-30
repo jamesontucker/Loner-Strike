@@ -82,7 +82,9 @@
       "3": "Bons jogadores",
       "4": "Muito difíceis"
     },
-    "botsSame": "Igual a <bots>Bots</bots> · as alterações aplicam-se quando começas um jogo"
+    "botsSame": "Igual a <bots>Bots</bots> · as alterações aplicam-se quando começas um jogo",
+    "serverNameInfo": "Aparece no quadro de pontuação e aos amigos na tua rede.",
+    "serverNameSame": "Igual a <friends>Jogar com amigos</friends> · a palavra-passe de entrada define-se lá"
   },
   "rules": {
     "line": "Regras: {{time}}, {{fire}}",

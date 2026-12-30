@@ -82,7 +82,9 @@
       "3": "Giocatori forti",
       "4": "Molto difficili"
     },
-    "botsSame": "Come in <bots>Bot</bots> · le modifiche valgono quando avvii una partita"
+    "botsSame": "Come in <bots>Bot</bots> · le modifiche valgono quando avvii una partita",
+    "serverNameInfo": "Compare nella tabella dei punteggi e agli amici sulla tua rete.",
+    "serverNameSame": "Come in <friends>Gioca con gli amici</friends> · lì imposti anche la password d'accesso"
   },
   "rules": {
     "line": "Regole: {{time}}, {{fire}}",

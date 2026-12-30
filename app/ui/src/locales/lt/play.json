@@ -82,7 +82,9 @@
       "3": "Geri žaidėjai",
       "4": "Labai sunku"
     },
-    "botsSame": "Tas pat kaip „<bots>Botai</bots>“ · pakeitimai įsigalioja pradėjus žaidimą"
+    "botsSame": "Tas pat kaip „<bots>Botai</bots>“ · pakeitimai įsigalioja pradėjus žaidimą",
+    "serverNameInfo": "Rodoma rezultatų lentelėje ir draugams tavo tinkle.",
+    "serverNameSame": "Tas pat kaip „<friends>Žaisti su draugais</friends>“ · prisijungimo slaptažodį nustatai ten"
   },
   "rules": {
     "line": "Taisyklės: {{time}}, {{fire}}",

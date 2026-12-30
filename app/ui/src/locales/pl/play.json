@@ -82,7 +82,9 @@
       "3": "Dobrzy gracze",
       "4": "Bardzo trudne"
     },
-    "botsSame": "Tak samo jak na stronie <bots>Boty</bots> · zmiany zadziałają, gdy zaczniesz grę"
+    "botsSame": "Tak samo jak na stronie <bots>Boty</bots> · zmiany zadziałają, gdy zaczniesz grę",
+    "serverNameInfo": "Widać ją na tablicy wyników i u znajomych w twojej sieci.",
+    "serverNameSame": "Tak samo jak na stronie <friends>Graj ze znajomymi</friends> · tam ustawisz hasło do serwera"
   },
   "rules": {
     "line": "Zasady: {{time}}, {{fire}}",

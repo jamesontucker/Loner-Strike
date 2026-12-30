@@ -60,6 +60,66 @@ pub fn clean_name(name: &str) -> String {
     out.trim().to_string()
 }
 
+/// What the person's own game is called while no server name is saved (Play and the Friends
+/// tab show it in the empty field): "<in-game name>'s game", or "Loner-Strike" with no name.
+/// Cleaned like any server name; a long name is cut so "'s game" always fits the 63 bytes.
+pub fn default_game_name(player: Option<&str>) -> String {
+    const SUFFIX: &str = "'s game";
+    let who = player.map(clean_name).unwrap_or_default();
+    if who.is_empty() {
+        return "Loner-Strike".into();
+    }
+    let mut cut = String::new();
+    for c in who.chars() {
+        if cut.len() + c.len_utf8() + SUFFIX.len() > MAX_NAME_BYTES {
+            break;
+        }
+        cut.push(c);
+    }
+    clean_name(&format!("{}{SUFFIX}", cut.trim_end()))
+}
+
+/// A config file's (or the console's) line naming the server: `hostname "<name>"`, the name
+/// cleaned first, so nothing in it ends the quotes or starts another command.
+pub fn hostname_line(name: &str) -> String {
+    format!("hostname \"{}\"", clean_name(name))
+}
+
+/// "Couldn't read <file>, so nothing in it was changed: <why>"
+fn cant_read(file: &str, why: &str) -> String {
+    crate::i18n::Msg::new("game.cantRead", "Couldn't read {{file}}, so nothing in it was changed: {{error}}").arg("file", file).arg("error", why).en()
+}
+
+/// friends.ini as saved: None when it isn't there (or is empty), an error when it's there but
+/// can't be read or isn't the JSON the app writes.
+fn friends_ini(data: &Path) -> Result<Option<Value>, String> {
+    let name = crate::gamesecrets::FRIENDS;
+    let bytes = match std::fs::read(crate::gamesecrets::path(data, name)) {
+        Ok(b) => b,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(None),
+        Err(e) => return Err(cant_read(name, &e.to_string())),
+    };
+    if bytes.trim_ascii().is_empty() {
+        return Ok(None);
+    }
+    match serde_json::from_slice::<Value>(&bytes) {
+        Ok(v) if v.is_object() => Ok(Some(v)),
+        Ok(_) => Err(cant_read(name, "not the settings Loner-Strike writes")),
+        Err(e) => Err(cant_read(name, &e.to_string())),
+    }
+}
+
+/// The default name of the person's own game, the one Play hosts (None for a server).
+pub fn own_default_name(g: &crate::game::Game) -> Option<String> {
+    (!g.dedicated && g.remote.is_none()).then(|| default_game_name(crate::steam::player_name_at(&g.hl).as_deref()))
+}
+
+/// The name the person's own game starts under: its saved name, else its default.
+pub fn own_game_name(g: &crate::game::Game) -> Option<String> {
+    let saved = g.sharing.saved_name(&g.data);
+    own_default_name(g).map(|d| if saved.is_empty() { d } else { saved })
+}
+
 pub fn password_ok(p: &str) -> bool {
     p.len() <= 24 && p.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'_' || c == b'-')
 }
@@ -234,6 +294,11 @@ impl Sharing {
 
     pub fn port(&self) -> u16 {
         self.target.lock().unwrap().port
+    }
+
+    /// The server name saved for one game or server ("" when none is).
+    pub fn saved_name(&self, data: &Path) -> String {
+        clean_name(self.server_settings(data).0.as_str().unwrap_or_default())
     }
 
     /// The server name and password: per game (friends.ini), or what the
@@ -450,32 +515,83 @@ impl Sharing {
     }
 
     // ---- server name and password ----------------------------------------
-    /// The server name and password of one game or server (its data folder and RCON).
-    pub fn set_server(&self, rcon: &Rcon, data: &Path, name: &str, password: &str) -> Result<(), String> {
+    /// The server name and join password of one game or server (its data folder and RCON).
+    /// `password` None changes the name only (Play's Server name, an agent, a backup without one):
+    /// the saved join password stays, and is what friends.cfg and the game end up with (sent only
+    /// when friends.cfg didn't already say it); a saved password that can't be read or used is an
+    /// error, never "". Some("") clears it, as the Friends tab's empty field does.
+    pub fn set_server(&self, rcon: &Rcon, data: &Path, name: &str, password: Option<&str>) -> Result<(), String> {
         let name = clean_name(name);
-        let password = password.trim().to_string();
-        if !password_ok(&password) {
+        let password = password.map(|p| p.trim().to_string());
+        if password.as_deref().is_some_and(|p| !password_ok(p)) {
             return Err(crate::i18n::Msg::new("browser.passwordsCanUseLettersNumbers", "Passwords can use letters, numbers, - and _ (up to 24).").en().into());
         }
-        let _ = crate::sys::write_secret(&data.join(crate::gamesecrets::FRIENDS), json!({"name": name, "password": password}).to_string().as_bytes());
+        let cfg_path = data.join("friends.cfg");
+        // (friends.cfg read first, so a name-only change that can't keep its join password
+        // changes nothing)
+        let old_cfg = match std::fs::read_to_string(&cfg_path) {
+            Ok(t) => t,
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => String::new(),
+            Err(e) if password.is_none() => return Err(cant_read("friends.cfg", &e.to_string())),
+            Err(_) => String::new(),
+        };
+        let is_pw_line = |l: &str| l.split_whitespace().next().is_some_and(|w| w.eq_ignore_ascii_case("sv_password"));
+        // A name alone: the join password kept is the one saved (friends.ini, else the old
+        // sharing.json), never guessed as "" from a file that couldn't be read. It ends up in
+        // friends.cfg and the game whatever the old friends.cfg held (missing, no line, another
+        // password): the saved one is the one the Friends tab shows. With none saved, the old
+        // file's line stays as it is, so a name change never opens a game.
+        let mut enforce: Option<String> = None;
+        let saved = match &password {
+            Some(p) => json!({"name": name, "password": p}),
+            None => {
+                let mut v = json!({"name": name});
+                let kept = match friends_ini(data)? {
+                    Some(ini) => ini.get("password").cloned(),
+                    None => self.saved.lock().unwrap().get("password").cloned(),
+                };
+                if let Some(pw) = kept {
+                    match &pw {
+                        Value::Null => {}
+                        Value::String(p) if p.trim().is_empty() => {}
+                        Value::String(p) if password_ok(p.trim()) => enforce = Some(p.trim().to_string()),
+                        _ => return Err(cant_read(crate::gamesecrets::FRIENDS, "its join password isn't one the game can use; set it again in Play with friends")),
+                    }
+                    v["password"] = pw;
+                }
+                v
+            }
+        };
+        let _ = crate::sys::write_secret(&data.join(crate::gamesecrets::FRIENDS), saved.to_string().as_bytes());
         let _ = std::fs::remove_file(data.join("friends.json"));
         let mut lines = Vec::new();
         if !name.is_empty() {
-            lines.push(format!("hostname \"{name}\""));
+            lines.push(hostname_line(&name));
         }
-        lines.push(format!("sv_password \"{password}\""));
+        if let Some(p) = &password {
+            lines.push(format!("sv_password \"{p}\""));
+        }
+        // the saved password, when the old file doesn't already say exactly it: written and sent
+        let pw_line = enforce.as_ref().map(|p| format!("sv_password \"{p}\""));
+        let resend = pw_line.as_ref().is_some_and(|want| old_cfg.lines().filter(|l| is_pw_line(l)).map(str::trim).collect::<Vec<_>>() != [want.as_str()]);
+        if let (true, Some(l)) = (resend, &pw_line) {
+            lines.push(l.clone());
+        }
         // a dedicated server's "bots play on an empty server" line stays (servers.rs write_join),
-        // and the own game's RCON password (gamesecrets::ready_game)
-        let kept: Vec<String> = std::fs::read_to_string(data.join("friends.cfg"))
-            .unwrap_or_default()
+        // and the own game's RCON password (gamesecrets::ready_game); a name-only change keeps
+        // the join password's line too (or the saved one written above in its place)
+        let kept: Vec<String> = old_cfg
             .lines()
-            .filter(|l| l.trim_start().starts_with("bot_join_after_player") || crate::gamesecrets::is_rcon_line(l))
+            .filter(|l| {
+                let w = l.trim_start();
+                w.starts_with("bot_join_after_player") || crate::gamesecrets::is_rcon_line(l) || password.is_none() && !resend && is_pw_line(l)
+            })
             .map(String::from)
             .collect();
         // The plugin runs this after every map change (see task_reapply_saved)
         let mut file = lines.clone();
         file.extend(kept);
-        crate::sys::write_secret(&data.join("friends.cfg"), format!("// Written by Loner-Strike's Friends tab\n{}\n", file.join("\n")).as_bytes()).map_err(|e| e.to_string())?;
+        crate::sys::write_secret(&cfg_path, format!("// Written by Loner-Strike's Friends tab\n{}\n", file.join("\n")).as_bytes()).map_err(|e| e.to_string())?;
         for line in &lines {
             if rcon.send(line).is_err() {
                 break; // applied when the game next loads a map
@@ -762,6 +878,187 @@ pub fn tunnel_address(t: &Value) -> (Option<Value>, Vec<String>) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The own game's name while none is saved, and the line that names it (Play's start file,
+    /// the console after the name is cleared): nothing a name holds gets out of its quotes.
+    #[test]
+    fn default_game_name_and_hostname_line() {
+        assert_eq!(default_game_name(Some("Dave")), "Dave's game");
+        assert_eq!(default_game_name(Some("  Café Ünter ")), "Café Ünter's game");
+        assert_eq!(default_game_name(None), "Loner-Strike");
+        assert_eq!(default_game_name(Some("")), "Loner-Strike");
+        assert_eq!(default_game_name(Some("\";\\\n\t")), "Loner-Strike", "nothing left once cleaned");
+        assert_eq!(default_game_name(Some("Bad\";quit\nme")), "Badquitme's game");
+        // a long (Steam) name is cut so "'s game" stays whole, inside 63 bytes, between characters
+        let long = default_game_name(Some(&"é".repeat(40)));
+        assert!(long.ends_with("'s game") && long.len() <= MAX_NAME_BYTES, "{long}");
+        assert_eq!(long, format!("{}'s game", "é".repeat(28)));
+        assert_eq!(default_game_name(Some(&"x".repeat(63))).len(), MAX_NAME_BYTES);
+        // the line: one command, the name inside one pair of quotes
+        assert_eq!(hostname_line("Dave's game"), "hostname \"Dave's game\"");
+        for evil in ["a\"; quit", "x;rcon_password y", "one\ntwo\r\nexec evil.cfg", "back\\slash\"", "\"\""] {
+            let line = hostname_line(evil);
+            assert!(line.starts_with("hostname \"") && line.ends_with('"'), "{line}");
+            assert_eq!(line.matches('"').count(), 2, "{line}");
+            assert!(!line.contains(';') && !line.contains('\n') && !line.contains('\r') && !line.contains('\\'), "{line}");
+        }
+        assert_eq!(hostname_line("one\ntwo\r\nexec evil.cfg"), "hostname \"onetwoexec evil.cfg\"");
+    }
+
+    /// A stand-in game on a local port: every console command it's sent, until "echo ls-end".
+    fn fake_game() -> (Rcon, std::thread::JoinHandle<Vec<String>>) {
+        let game = std::net::UdpSocket::bind("127.0.0.1:0").unwrap();
+        game.set_read_timeout(Some(std::time::Duration::from_secs(10))).ok();
+        let port = game.local_addr().unwrap().port();
+        let t = std::thread::spawn(move || {
+            let mut got = vec![];
+            let mut buf = [0u8; 2048];
+            while let Ok((n, from)) = game.recv_from(&mut buf) {
+                let text: String = buf[4..n].iter().map(|&b| b as char).collect();
+                let reply = if text.starts_with("challenge rcon") {
+                    "\u{ff}\u{ff}\u{ff}\u{ff}challenge rcon 777\n".to_string()
+                } else {
+                    got.push(text.clone());
+                    "\u{ff}\u{ff}\u{ff}\u{ff}lok\n".to_string()
+                };
+                game.send_to(&reply.chars().map(|c| c as u8).collect::<Vec<_>>(), from).unwrap();
+                if text.contains("echo ls-end") {
+                    break;
+                }
+            }
+            got
+        });
+        (Rcon::new("pw".into(), port), t)
+    }
+
+    fn scratch(tag: &str) -> (std::path::PathBuf, std::path::PathBuf) {
+        let base = std::env::temp_dir().join(format!("ls-setserver-{tag}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&base);
+        let data = base.join("data");
+        std::fs::create_dir_all(&data).unwrap();
+        (base, data)
+    }
+
+    /// Play's Server name sends a name alone: the join password stays in friends.ini and
+    /// friends.cfg, and the running game is only sent the hostname.
+    #[test]
+    fn a_name_alone_keeps_the_join_password() {
+        let (base, data) = scratch("keep");
+        let sh = Sharing::new(&base.join("app"), &data, 27015);
+        std::fs::write(data.join(crate::gamesecrets::FRIENDS), r#"{"name":"Old","password":"alpha-123"}"#).unwrap();
+        std::fs::write(data.join("friends.cfg"), "// Written by Loner-Strike's Friends tab\nhostname \"Old\"\nsv_password \"alpha-123\"\nbot_join_after_player 0\n").unwrap();
+        let (rcon, game) = fake_game();
+        sh.set_server(&rcon, &data, "New \"name\"; quit", None).unwrap();
+        let _ = rcon.send("echo ls-end");
+        let sent = game.join().unwrap();
+        assert!(sent.iter().any(|c| c.trim_end().ends_with("hostname \"New name quit\"")), "{sent:?}");
+        assert!(!sent.iter().any(|c| c.contains("sv_password")), "no join password sent: {sent:?}");
+        let ini: Value = serde_json::from_str(&std::fs::read_to_string(data.join(crate::gamesecrets::FRIENDS)).unwrap()).unwrap();
+        assert_eq!(ini, json!({"name": "New name quit", "password": "alpha-123"}));
+        let cfg = std::fs::read_to_string(data.join("friends.cfg")).unwrap();
+        assert_eq!(cfg, "// Written by Loner-Strike's Friends tab\nhostname \"New name quit\"\nsv_password \"alpha-123\"\nbot_join_after_player 0\n");
+        assert_eq!(sh.saved_name(&data), "New name quit");
+        // cleared: no hostname line (the default comes from Play's start), the password still kept
+        sh.set_server(&Rcon::new("pw".into(), 1), &data, "", None).unwrap();
+        let cfg = std::fs::read_to_string(data.join("friends.cfg")).unwrap();
+        assert!(!cfg.contains("hostname") && cfg.contains("sv_password \"alpha-123\""), "{cfg}");
+        let _ = std::fs::remove_dir_all(&base);
+    }
+
+    /// A name alone with the password saved but not (or not rightly) in friends.cfg: friends.cfg
+    /// deleted, a line missing, another password in it. The saved one is written and sent.
+    #[test]
+    fn a_name_alone_puts_the_saved_password_back() {
+        let (base, data) = scratch("missingcfg");
+        let sh = Sharing::new(&base.join("app"), &data, 27015);
+        std::fs::write(data.join(crate::gamesecrets::FRIENDS), r#"{"name":"Old","password":"alpha-123"}"#).unwrap();
+        // no friends.cfg at all
+        let (rcon, game) = fake_game();
+        sh.set_server(&rcon, &data, "New", None).unwrap();
+        let _ = rcon.send("echo ls-end");
+        let sent = game.join().unwrap();
+        assert!(sent.iter().any(|c| c.trim_end().ends_with("hostname \"New\"")) && sent.iter().any(|c| c.trim_end().ends_with("sv_password \"alpha-123\"")), "{sent:?}");
+        assert_eq!(std::fs::read_to_string(data.join("friends.cfg")).unwrap(), "// Written by Loner-Strike's Friends tab\nhostname \"New\"\nsv_password \"alpha-123\"\n");
+        // a line missing, or another password: the saved one replaces it (never left open)
+        for old in ["hostname \"Old\"\nbot_join_after_player 0\n", "sv_password \"\"\n", "sv_password \"other-9\"\n", "sv_password \"alpha-123\"\nsv_password \"\"\n"] {
+            std::fs::write(data.join("friends.cfg"), old).unwrap();
+            sh.set_server(&Rcon::new("pw".into(), 1), &data, "New", None).unwrap();
+            let cfg = std::fs::read_to_string(data.join("friends.cfg")).unwrap();
+            assert_eq!(cfg.matches("sv_password").count(), 1, "{old:?} -> {cfg}");
+            assert!(cfg.contains("sv_password \"alpha-123\"\n"), "{old:?} -> {cfg}");
+        }
+        // a saved password the game can't take: refused, nothing written
+        std::fs::write(data.join(crate::gamesecrets::FRIENDS), r#"{"name":"Old","password":"bad \"; quit"}"#).unwrap();
+        std::fs::write(data.join("friends.cfg"), "sv_password \"alpha-123\"\n").unwrap();
+        assert!(sh.set_server(&Rcon::new("pw".into(), 1), &data, "New", None).unwrap_err().contains("friends.ini"));
+        assert_eq!(std::fs::read_to_string(data.join("friends.cfg")).unwrap(), "sv_password \"alpha-123\"\n");
+        let _ = std::fs::remove_dir_all(&base);
+    }
+
+    /// No friends.ini yet: the password the Friends tab saved before servers had their own
+    /// (playit/sharing.json) is the one kept, written into friends.cfg and friends.ini.
+    #[test]
+    fn a_name_alone_keeps_the_legacy_password() {
+        let (base, data) = scratch("legacy");
+        std::fs::create_dir_all(base.join("app/playit")).unwrap();
+        std::fs::write(base.join("app/playit/sharing.json"), r#"{"name":"Old","password":"legacy-7"}"#).unwrap();
+        let sh = Sharing::new(&base.join("app"), &data, 27015);
+        sh.set_server(&Rcon::new("pw".into(), 1), &data, "New", None).unwrap();
+        let ini: Value = serde_json::from_str(&std::fs::read_to_string(data.join(crate::gamesecrets::FRIENDS)).unwrap()).unwrap();
+        assert_eq!(ini, json!({"name": "New", "password": "legacy-7"}));
+        let cfg = std::fs::read_to_string(data.join("friends.cfg")).unwrap();
+        assert!(cfg.contains("hostname \"New\"\n") && cfg.contains("sv_password \"legacy-7\"\n"), "{cfg}");
+        // and with nothing saved anywhere, the old file's line is left as it is
+        let (base2, data2) = scratch("nothing");
+        let sh2 = Sharing::new(&base2.join("app"), &data2, 27015);
+        std::fs::write(data2.join("friends.cfg"), "sv_password \"hand-1\"\n").unwrap();
+        sh2.set_server(&Rcon::new("pw".into(), 1), &data2, "New", None).unwrap();
+        assert!(std::fs::read_to_string(data2.join("friends.cfg")).unwrap().contains("sv_password \"hand-1\""));
+        let _ = std::fs::remove_dir_all(&base);
+        let _ = std::fs::remove_dir_all(&base2);
+    }
+
+    /// A friends.ini that's there but can't be read (or isn't the app's JSON): a name-only change
+    /// is refused and nothing is written, never a join password guessed as "".
+    #[test]
+    fn an_unreadable_friends_ini_is_an_error() {
+        let (base, data) = scratch("bad");
+        let sh = Sharing::new(&base.join("app"), &data, 27015);
+        let cfg = "hostname \"Old\"\nsv_password \"alpha-123\"\n";
+        std::fs::write(data.join("friends.cfg"), cfg).unwrap();
+        let off = Rcon::new("pw".into(), 1);
+        // (a folder where the file should be: reading it fails on every system)
+        std::fs::create_dir_all(data.join(crate::gamesecrets::FRIENDS)).unwrap();
+        let e = sh.set_server(&off, &data, "New", None).unwrap_err();
+        assert!(e.contains("friends.ini"), "{e}");
+        std::fs::remove_dir_all(data.join(crate::gamesecrets::FRIENDS)).unwrap();
+        std::fs::write(data.join(crate::gamesecrets::FRIENDS), "{not json").unwrap();
+        assert!(sh.set_server(&off, &data, "New", None).unwrap_err().contains("friends.ini"));
+        assert_eq!(std::fs::read_to_string(data.join("friends.cfg")).unwrap(), cfg, "nothing changed");
+        assert_eq!(std::fs::read_to_string(data.join(crate::gamesecrets::FRIENDS)).unwrap(), "{not json");
+        let _ = std::fs::remove_dir_all(&base);
+    }
+
+    /// The Friends tab's Save with an empty password still clears it, in both files and in the game.
+    #[test]
+    fn an_empty_password_given_still_clears_it() {
+        let (base, data) = scratch("clear");
+        let sh = Sharing::new(&base.join("app"), &data, 27015);
+        std::fs::write(data.join(crate::gamesecrets::FRIENDS), r#"{"name":"Old","password":"alpha-123"}"#).unwrap();
+        std::fs::write(data.join("friends.cfg"), "hostname \"Old\"\nsv_password \"alpha-123\"\n").unwrap();
+        let (rcon, game) = fake_game();
+        sh.set_server(&rcon, &data, "Old", Some("")).unwrap();
+        let _ = rcon.send("echo ls-end");
+        let sent = game.join().unwrap();
+        assert!(sent.iter().any(|c| c.trim_end().ends_with("sv_password \"\"")), "{sent:?}");
+        let ini: Value = serde_json::from_str(&std::fs::read_to_string(data.join(crate::gamesecrets::FRIENDS)).unwrap()).unwrap();
+        assert_eq!(ini, json!({"name": "Old", "password": ""}));
+        let cfg = std::fs::read_to_string(data.join("friends.cfg")).unwrap();
+        assert!(cfg.contains("sv_password \"\"\n") && !cfg.contains("alpha-123"), "{cfg}");
+        // and a bad one is refused before anything is written
+        assert!(sh.set_server(&rcon, &data, "Old", Some("has space")).is_err());
+        let _ = std::fs::remove_dir_all(&base);
+    }
 
     #[test]
     fn names_and_passwords() {

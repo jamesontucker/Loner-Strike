@@ -82,7 +82,9 @@
       "3": "Người chơi giỏi",
       "4": "Rất khó"
     },
-    "botsSame": "Giống <bots>Bot</bots> · thay đổi áp dụng khi bạn bắt đầu trận"
+    "botsSame": "Giống <bots>Bot</bots> · thay đổi áp dụng khi bạn bắt đầu trận",
+    "serverNameInfo": "Hiện trên bảng điểm và với bạn bè trong mạng của bạn.",
+    "serverNameSame": "Giống <friends>Chơi với bạn bè</friends> · đặt mật khẩu vào server ở đó"
   },
   "rules": {
     "line": "Luật: {{time}}, {{fire}}",

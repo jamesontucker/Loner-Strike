@@ -21,6 +21,7 @@ import { CareerHint, ContinueCareer } from "./career/ContinueCareer";
 import { FriendsRow, LastGamePanel, UnfriendNote } from "./botfriends/PlayFriends";
 import { DeckControls } from "./deck/Deck"; // 2.0: the Steam Deck's buttons for the game
 import { CoachRecordingNote, CoachSwitch } from "./coach/CoachSwitch";
+import { PlayServerName } from "./PlayServerName";
 import { useBotFriends } from "./botfriends/api";
 import { modeDesc, modeName, presetDesc, presetName } from "../gameText";
 import { NoGameHelp } from "./NoGameHelp";
@@ -499,6 +500,8 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
           {targetKey() === "local" && botCount > 0 && <FriendsRow bots={botCount} />}
           {/* (the coach for Play games: Classic is recorded and reviewed when it's on; playcoach.rs) */}
           {targetKey() === "local" && <CoachSwitch mode={mode?.id} />}
+          {/* (the game's name in the scoreboard and friends' server list: the Friends tab's one name) */}
+          {targetKey() === "local" && <PlayServerName />}
         </div>
         <BusyButton
           className="btn launch"

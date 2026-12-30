@@ -82,7 +82,9 @@
       "3": "Jó játékosok",
       "4": "Nagyon nehéz"
     },
-    "botsSame": "Ugyanaz, mint a <bots>Botok</bots> oldalon · a módosítások játékindításkor érvényesek"
+    "botsSame": "Ugyanaz, mint a <bots>Botok</bots> oldalon · a módosítások játékindításkor érvényesek",
+    "serverNameInfo": "Látszik az eredménytáblán és a hálózatodon lévő haverjaidnak.",
+    "serverNameSame": "Ugyanaz, mint a <friends>Haverokkal</friends> oldalon · csatlakozási jelszót ott állíthatsz"
   },
   "rules": {
     "line": "Szabályok: {{time}}, {{fire}}",

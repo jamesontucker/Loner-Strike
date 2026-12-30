@@ -82,7 +82,9 @@
       "3": "Goede spelers",
       "4": "Heel moeilijk"
     },
-    "botsSame": "Hetzelfde als bij <bots>Bots</bots> · wijzigingen gelden als je een spel start"
+    "botsSame": "Hetzelfde als bij <bots>Bots</bots> · wijzigingen gelden als je een spel start",
+    "serverNameInfo": "Te zien op het scorebord en voor vrienden op je netwerk.",
+    "serverNameSame": "Hetzelfde als bij <friends>Met vrienden</friends> · daar stel je ook een joinwachtwoord in"
   },
   "rules": {
     "line": "Regels: {{time}}, {{fire}}",
