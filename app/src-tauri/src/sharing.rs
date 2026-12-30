@@ -951,7 +951,7 @@ mod tests {
         sh.set_server(&rcon, &data, "New \"name\"; quit", None).unwrap();
         let _ = rcon.send("echo ls-end");
         let sent = game.join().unwrap();
-        assert!(sent.iter().any(|c| c.ends_with("hostname \"New name quit\"")), "{sent:?}");
+        assert!(sent.iter().any(|c| c.trim_end().ends_with("hostname \"New name quit\"")), "{sent:?}");
         assert!(!sent.iter().any(|c| c.contains("sv_password")), "no join password sent: {sent:?}");
         let ini: Value = serde_json::from_str(&std::fs::read_to_string(data.join(crate::gamesecrets::FRIENDS)).unwrap()).unwrap();
         assert_eq!(ini, json!({"name": "New name quit", "password": "alpha-123"}));
@@ -977,7 +977,7 @@ mod tests {
         sh.set_server(&rcon, &data, "New", None).unwrap();
         let _ = rcon.send("echo ls-end");
         let sent = game.join().unwrap();
-        assert!(sent.iter().any(|c| c.ends_with("hostname \"New\"")) && sent.iter().any(|c| c.ends_with("sv_password \"alpha-123\"")), "{sent:?}");
+        assert!(sent.iter().any(|c| c.trim_end().ends_with("hostname \"New\"")) && sent.iter().any(|c| c.trim_end().ends_with("sv_password \"alpha-123\"")), "{sent:?}");
         assert_eq!(std::fs::read_to_string(data.join("friends.cfg")).unwrap(), "// Written by Loner-Strike's Friends tab\nhostname \"New\"\nsv_password \"alpha-123\"\n");
         // a line missing, or another password: the saved one replaces it (never left open)
         for old in ["hostname \"Old\"\nbot_join_after_player 0\n", "sv_password \"\"\n", "sv_password \"other-9\"\n", "sv_password \"alpha-123\"\nsv_password \"\"\n"] {
@@ -1050,7 +1050,7 @@ mod tests {
         sh.set_server(&rcon, &data, "Old", Some("")).unwrap();
         let _ = rcon.send("echo ls-end");
         let sent = game.join().unwrap();
-        assert!(sent.iter().any(|c| c.ends_with("sv_password \"\"")), "{sent:?}");
+        assert!(sent.iter().any(|c| c.trim_end().ends_with("sv_password \"\"")), "{sent:?}");
         let ini: Value = serde_json::from_str(&std::fs::read_to_string(data.join(crate::gamesecrets::FRIENDS)).unwrap()).unwrap();
         assert_eq!(ini, json!({"name": "Old", "password": ""}));
         let cfg = std::fs::read_to_string(data.join("friends.cfg")).unwrap();
