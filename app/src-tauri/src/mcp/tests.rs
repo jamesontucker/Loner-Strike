@@ -1539,7 +1539,7 @@ fn routes_new_in_1_2_0() {
     for id in ["light", "full"] {
         let p = policy("POST", "/api/smartchat/set", &json!({"model": id}));
         match crate::smartchat::pick_model(id) {
-            Ok(m) if !crate::smartchat::runtime::has_model(m) => assert!(matches!(&p, Policy::Ask(q) if q.contains("download")), "{id}: {p:?}"),
+            Ok(m) if crate::smartchat::runnable(m).is_none() => assert!(matches!(&p, Policy::Ask(q) if q.contains("download")), "{id}: {p:?}"),
             _ => assert_eq!(p, Policy::Change, "{id}"),
         }
     }

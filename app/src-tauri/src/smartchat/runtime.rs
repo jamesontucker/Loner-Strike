@@ -37,6 +37,35 @@ pub fn has_model(m: &Model) -> bool {
     std::fs::metadata(download_path(m)).map(|md| md.len() == m.size).unwrap_or(false)
 }
 
+/// The finished downloads in `models` (`<id>.gguf`) of models a newer model of their tier has replaced
+/// (catalog::superseded by `here`), deleted: 2.0.0's Full v6 once 2.0.1's v8 is in. `keep`: never these (a
+/// test build's local file, a download that's going); a download's `.part` is never touched. `stop`: called
+/// first for each, so a llama-server running it lets go of the file (Windows can't delete an open one).
+/// What was deleted.
+pub fn drop_superseded_in(models: &Path, here: &dyn Fn(&Model) -> bool, keep: &dyn Fn(&Model) -> bool, stop: &dyn Fn(&'static Model)) -> Vec<&'static str> {
+    let mut gone = Vec::new();
+    for m in catalog::MODELS.iter().filter(|m| !keep(*m) && catalog::superseded(*m, here)) {
+        let p = models.join(format!("{}.gguf", m.id));
+        if !p.is_file() {
+            continue;
+        }
+        stop(m);
+        // (a server that was just stopped can hold the file a moment longer)
+        for i in 0..5 {
+            match std::fs::remove_file(&p) {
+                Ok(()) => {
+                    gone.push(m.id);
+                    break;
+                }
+                Err(e) if e.kind() == std::io::ErrorKind::NotFound => break,
+                Err(_) if i < 4 => std::thread::sleep(Duration::from_millis(400)),
+                Err(_) => {}
+            }
+        }
+    }
+    gone
+}
+
 /// Where a build goes: the processor's in llama.cpp-<tag> (as before), the card's in llama.cpp-<tag>-vk
 fn runtime_dir(card: bool) -> PathBuf {
     dir().join(format!("llama.cpp-{}{}", catalog::LLAMA_CPP_TAG, if card { "-vk" } else { "" }))
@@ -738,6 +767,38 @@ mod tests {
         remove_runtime_in(&d);
         assert!(d.join("models/loner-chatty-full-v6.gguf.part").is_file());
         assert!(!d.join("llama.cpp-b1").exists() && !d.join("llama.cpp-b1.unpacking").exists() && !d.join("download").exists());
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// Once v8 is downloaded, v6's file goes (its server stopped first); before, nothing goes. Light, a download's
+    /// .part, and what `keep` names (a test build's local file, a download going) stay.
+    #[test]
+    fn an_older_model_goes_once_the_newer_one_is_here() {
+        let d = std::env::temp_dir().join(format!("ls-ai-superseded-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(&d).unwrap();
+        let f = |id: &str| d.join(format!("{id}.gguf"));
+        let here = |m: &Model| f(m.id).is_file();
+        let stopped = std::cell::RefCell::new(Vec::new());
+        let stop = |m: &'static Model| stopped.borrow_mut().push(m.id);
+        for id in ["loner-chatty-light-v5", "loner-chatty-full-v6"] {
+            std::fs::write(f(id), b"x").unwrap();
+        }
+        std::fs::write(d.join("loner-chatty-full-v7.gguf.part"), b"x").unwrap();
+        // only v6 of Full: it stays (it's what runs)
+        assert!(drop_superseded_in(&d, &here, &|_| false, &stop).is_empty());
+        assert!(f("loner-chatty-full-v6").is_file() && stopped.borrow().is_empty());
+        // v8 lands: v6 goes, stopped first; Light, v8 and the .part stay
+        std::fs::write(f("loner-chatty-full-v8"), b"x").unwrap();
+        // (kept: a test build's local file, or a download going, is never deleted)
+        assert!(drop_superseded_in(&d, &here, &|m| m.id == "loner-chatty-full-v6", &stop).is_empty());
+        assert!(f("loner-chatty-full-v6").is_file());
+        assert_eq!(drop_superseded_in(&d, &here, &|_| false, &stop), vec!["loner-chatty-full-v6"]);
+        assert_eq!(*stopped.borrow(), vec!["loner-chatty-full-v6"]);
+        assert!(!f("loner-chatty-full-v6").exists());
+        assert!(f("loner-chatty-full-v8").is_file() && f("loner-chatty-light-v5").is_file() && d.join("loner-chatty-full-v7.gguf.part").is_file());
+        // and again: nothing left to do
+        assert!(drop_superseded_in(&d, &here, &|_| false, &stop).is_empty());
         let _ = std::fs::remove_dir_all(&d);
     }
 
