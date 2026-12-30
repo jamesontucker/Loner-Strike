@@ -82,7 +82,9 @@
       "3": "上級者",
       "4": "超高難度"
     },
-    "botsSame": "<bots>ボット</bots>と同じ · 変更はゲーム開始時に反映"
+    "botsSame": "<bots>ボット</bots>と同じ · 変更はゲーム開始時に反映",
+    "serverNameInfo": "スコアボードと、同じネットワークのフレンドに表示されます。",
+    "serverNameSame": "<friends>フレンドと遊ぶ</friends>と同じ · 参加パスワードはそちらで設定"
   },
   "rules": {
     "line": "ルール：{{time}}、{{fire}}",

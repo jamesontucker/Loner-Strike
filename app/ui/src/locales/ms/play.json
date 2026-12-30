@@ -82,7 +82,9 @@
       "3": "Pemain bagus",
       "4": "Sangat sukar"
     },
-    "botsSame": "Sama seperti <bots>Bot</bots> · perubahan berkesan bila anda mula game"
+    "botsSame": "Sama seperti <bots>Bot</bots> · perubahan berkesan bila anda mula game",
+    "serverNameInfo": "Dipaparkan pada papan skor dan kepada kawan dalam rangkaian anda.",
+    "serverNameSame": "Sama seperti <friends>Main dengan kawan</friends> · tetapkan kata laluan masuk di sana"
   },
   "rules": {
     "line": "Peraturan: {{time}}, {{fire}}",

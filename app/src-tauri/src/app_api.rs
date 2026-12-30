@@ -939,6 +939,15 @@ fn server_start_lines(map: &str) -> [String; 3] {
     [format!("motdfile \"{NO_MOTD}\""), "maxplayers 32".into(), format!("map {map}")]
 }
 
+/// The start file's line naming the game, ahead of its map (none on a Career night: gm_scrim
+/// names those from the night's file, and Play's name never shows there)
+fn start_name_line(career_night: bool, name: impl FnOnce() -> Option<String>) -> Option<String> {
+    if career_night {
+        return None;
+    }
+    name().map(|n| crate::sharing::hostname_line(&n))
+}
+
 /// The one-shot start file in the game, noted in its record (a full uninstall takes it out:
 /// setup/record.rs OWNED)
 pub(crate) fn write_start_cfg(game_dir: &std::path::Path, text: &str) -> std::io::Result<()> {
@@ -1275,6 +1284,11 @@ pub(crate) async fn launch(st: &Shared, on_computer: bool, req: LaunchReq, extra
         } else if let Some(f) = style {
             start.push(format!("bot_profile_db \"{f}\""));
         }
+        // the game's name in the scoreboard and friends' server list, before the map loads: the
+        // one saved in Friends or Play, else "<in-game name>'s game" (never the engine's
+        // "Half-Life"). The cvar stays through map changes; friends.cfg, put back on every map,
+        // keeps a saved name. A Career night names its own (gm_scrim, from the night's file).
+        start.extend(start_name_line(career_night, || crate::sharing::own_game_name(&g)));
         start.extend(server_start_lines(&m));
         // no radar for it yet: made in the background while the game starts, there from its next load
         crate::tools::autoradar::want_in(&g, &m);
@@ -1766,5 +1780,26 @@ mod motd_tests {
         let plugin = include_str!("../../../plugins/scripting/gm_pubserver.sma");
         assert!(plugin.contains(&format!("set_cvar_string(\"motdfile\", \"{NO_MOTD}\")")));
         assert!(!NO_MOTD.contains("..") && !NO_MOTD.contains(':') && !NO_MOTD.eq_ignore_ascii_case("motd.txt"));
+    }
+
+    /// Discord 2.0.1: a game hosted from Play was "Half-Life" on the scoreboard. The start file
+    /// names it before its map, one cleaned line, and never on a Career night (gm_scrim's own).
+    #[test]
+    fn play_names_the_game_before_the_map_and_never_a_career_night() {
+        let named = start_name_line(false, || Some(crate::sharing::default_game_name(Some("Dave"))));
+        assert_eq!(named.as_deref(), Some("hostname \"Dave's game\""));
+        assert_eq!(start_name_line(true, || panic!("a Career night never asks for Play's name")), None);
+        assert_eq!(start_name_line(false, || None), None, "a server: no line");
+        // what a start file holds: the name, then motdfile, maxplayers and the map, nothing slipped in
+        let evil = "Pub\"; rcon_password x\nquit // \\";
+        let mut lines: Vec<String> = start_name_line(false, || Some(evil.into())).into_iter().collect();
+        lines.extend(server_start_lines("de_dust2"));
+        assert_eq!(lines[0], "hostname \"Pub rcon_password xquit //\"");
+        assert_eq!(lines.len(), 4);
+        assert!(lines.iter().position(|l| l.starts_with("hostname ")) < lines.iter().position(|l| l == "map de_dust2"));
+        let text = lines.join("\n");
+        assert_eq!(text.matches('"').count(), 4, "only the name's and the motd's own quotes: {text}");
+        assert!(!text.contains(';'), "{text}");
+        assert_eq!(text.lines().count(), 4, "{text}");
     }
 }

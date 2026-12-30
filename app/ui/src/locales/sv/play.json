@@ -82,7 +82,9 @@
       "3": "Bra spelare",
       "4": "Väldigt svårt"
     },
-    "botsSame": "Samma som under <bots>Bottar</bots> · ändringar gäller när du startar ett spel"
+    "botsSame": "Samma som under <bots>Bottar</bots> · ändringar gäller när du startar ett spel",
+    "serverNameInfo": "Visas i resultattavlan och för vänner i ditt nätverk.",
+    "serverNameSame": "Samma som under <friends>Spela med vänner</friends> · där sätter du ett anslutningslösenord"
   },
   "rules": {
     "line": "Regler: {{time}}, {{fire}}",

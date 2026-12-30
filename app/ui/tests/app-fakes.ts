@@ -75,6 +75,9 @@ export function asks(page: Page) {
   page.on("requestfailed", done);
   return { quiet: () => expect.poll(() => on === 0 && Date.now() - last > 800, { timeout: 15_000, intervals: [100] }).toBe(true) };
 }
+/** /api/share for the person's own game, not shared, with no server name saved (sharing.rs status_for
+ *  + default_name): Play's Server name field shows "Player's game" as its placeholder. */
+export const SHARE_OFF = { installed: true, connected: false, claim: null, phase: "off", error: "", address: null, account: "", name: "", password: "", method: "playit", tailscale: { installed: false }, port: 27015, shared_port: 27015, default_name: "Player's game" };
 /** Opens the app on a page (Bots unless said); the returned object changes what's answered. */
 export async function open(page: Page, fake: Fake = {}) {
   const errors: string[] = [];
@@ -124,6 +127,8 @@ export async function open(page: Page, fake: Fake = {}) {
       "/api/app/start-options": { mode: "classic", modes: (fake.modes ?? MODES).map((m) => ({ ...m, settings: {} })) },
       "/api/maps": fake.maps ?? [],
       "/api/app/launch": { ok: true },
+      // (the own game's sharing: no name saved, so Play's Server name shows its default)
+      "/api/share": { ...SHARE_OFF, ...(post ? { ok: true } : {}) },
       "/api/modes/csdm/maps": ["de_nuke"],
       "/api/app/saved-settings": post ? { ok: true } : { mode: "classic", map: "de_dust2", bots: 9, modes: fake.modes ?? MODES, settings: SETTINGS, addons: [], addonsets: [], foundation: true },
       "/api/smartchat": fake.ai ?? ai(false),

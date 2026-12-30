@@ -82,7 +82,9 @@
       "3": "Buenos jugadores",
       "4": "Muy difíciles"
     },
-    "botsSame": "Igual que en <bots>Bots</bots> · los cambios se aplican al empezar una partida"
+    "botsSame": "Igual que en <bots>Bots</bots> · los cambios se aplican al empezar una partida",
+    "serverNameInfo": "Se ve en el marcador y lo ven tus amigos en tu red.",
+    "serverNameSame": "Igual que en <friends>Jugar con amigos</friends> · ahí pones la contraseña para entrar"
   },
   "rules": {
     "line": "Reglas: {{time}}, {{fire}}",

@@ -82,7 +82,9 @@
       "3": "Head mängijad",
       "4": "Väga raske"
     },
-    "botsSame": "Sama mis lehel „<bots>Botid</bots>“ · muudatused rakenduvad, kui alustad mängu"
+    "botsSame": "Sama mis lehel „<bots>Botid</bots>“ · muudatused rakenduvad, kui alustad mängu",
+    "serverNameInfo": "Näha tulemustabelis ja sinu võrgus olevatele sõpradele.",
+    "serverNameSame": "Sama mis lehel „<friends>Mängi sõpradega</friends>“ · liitumisparooli saad seada seal"
   },
   "rules": {
     "line": "Reeglid: {{time}}, {{fire}}",

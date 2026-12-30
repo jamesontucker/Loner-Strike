@@ -60,6 +60,42 @@ pub fn clean_name(name: &str) -> String {
     out.trim().to_string()
 }
 
+/// What the person's own game is called while no server name is saved (Play and the Friends
+/// tab show it in the empty field): "<in-game name>'s game", or "Loner-Strike" with no name.
+/// Cleaned like any server name; a long name is cut so "'s game" always fits the 63 bytes.
+pub fn default_game_name(player: Option<&str>) -> String {
+    const SUFFIX: &str = "'s game";
+    let who = player.map(clean_name).unwrap_or_default();
+    if who.is_empty() {
+        return "Loner-Strike".into();
+    }
+    let mut cut = String::new();
+    for c in who.chars() {
+        if cut.len() + c.len_utf8() + SUFFIX.len() > MAX_NAME_BYTES {
+            break;
+        }
+        cut.push(c);
+    }
+    clean_name(&format!("{}{SUFFIX}", cut.trim_end()))
+}
+
+/// A config file's (or the console's) line naming the server: `hostname "<name>"`, the name
+/// cleaned first, so nothing in it ends the quotes or starts another command.
+pub fn hostname_line(name: &str) -> String {
+    format!("hostname \"{}\"", clean_name(name))
+}
+
+/// The default name of the person's own game, the one Play hosts (None for a server).
+pub fn own_default_name(g: &crate::game::Game) -> Option<String> {
+    (!g.dedicated && g.remote.is_none()).then(|| default_game_name(crate::steam::player_name_at(&g.hl).as_deref()))
+}
+
+/// The name the person's own game starts under: its saved name, else its default.
+pub fn own_game_name(g: &crate::game::Game) -> Option<String> {
+    let saved = g.sharing.saved_name(&g.data);
+    own_default_name(g).map(|d| if saved.is_empty() { d } else { saved })
+}
+
 pub fn password_ok(p: &str) -> bool {
     p.len() <= 24 && p.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'_' || c == b'-')
 }
@@ -234,6 +270,16 @@ impl Sharing {
 
     pub fn port(&self) -> u16 {
         self.target.lock().unwrap().port
+    }
+
+    /// The server name saved for one game or server ("" when none is).
+    pub fn saved_name(&self, data: &Path) -> String {
+        clean_name(self.server_settings(data).0.as_str().unwrap_or_default())
+    }
+
+    /// The join password saved for one game or server ("" when none is).
+    pub fn saved_password(&self, data: &Path) -> String {
+        self.server_settings(data).1.as_str().unwrap_or_default().to_string()
     }
 
     /// The server name and password: per game (friends.ini), or what the
@@ -762,6 +808,32 @@ pub fn tunnel_address(t: &Value) -> (Option<Value>, Vec<String>) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The own game's name while none is saved, and the line that names it (Play's start file,
+    /// the console after the name is cleared): nothing a name holds gets out of its quotes.
+    #[test]
+    fn default_game_name_and_hostname_line() {
+        assert_eq!(default_game_name(Some("Dave")), "Dave's game");
+        assert_eq!(default_game_name(Some("  Café Ünter ")), "Café Ünter's game");
+        assert_eq!(default_game_name(None), "Loner-Strike");
+        assert_eq!(default_game_name(Some("")), "Loner-Strike");
+        assert_eq!(default_game_name(Some("\";\\\n\t")), "Loner-Strike", "nothing left once cleaned");
+        assert_eq!(default_game_name(Some("Bad\";quit\nme")), "Badquitme's game");
+        // a long (Steam) name is cut so "'s game" stays whole, inside 63 bytes, between characters
+        let long = default_game_name(Some(&"é".repeat(40)));
+        assert!(long.ends_with("'s game") && long.len() <= MAX_NAME_BYTES, "{long}");
+        assert_eq!(long, format!("{}'s game", "é".repeat(28)));
+        assert_eq!(default_game_name(Some(&"x".repeat(63))).len(), MAX_NAME_BYTES);
+        // the line: one command, the name inside one pair of quotes
+        assert_eq!(hostname_line("Dave's game"), "hostname \"Dave's game\"");
+        for evil in ["a\"; quit", "x;rcon_password y", "one\ntwo\r\nexec evil.cfg", "back\\slash\"", "\"\""] {
+            let line = hostname_line(evil);
+            assert!(line.starts_with("hostname \"") && line.ends_with('"'), "{line}");
+            assert_eq!(line.matches('"').count(), 2, "{line}");
+            assert!(!line.contains(';') && !line.contains('\n') && !line.contains('\r') && !line.contains('\\'), "{line}");
+        }
+        assert_eq!(hostname_line("one\ntwo\r\nexec evil.cfg"), "hostname \"onetwoexec evil.cfg\"");
+    }
 
     #[test]
     fn names_and_passwords() {

@@ -1393,6 +1393,25 @@ async fn typed_tools_are_never_stronger_than_app_call() {
 
 /// Every route has a policy someone chose: GETs read, and every POST is caught by a rule or is
 /// on the reviewed list of plain changes (a new route is asked about until it's reviewed).
+/// Play's Server name (the own game's, through /api/share): an agent may set the name on its own;
+/// the join password and the sharing actions stay the person's.
+#[test]
+fn an_agent_may_name_the_game_but_not_share_it() {
+    use routes::{policy, Policy};
+    assert_eq!(policy("POST", "/api/share", &json!({"action": "server", "name": "Friday night frags"})), Policy::Change);
+    assert_eq!(policy("POST", "/api/share", &json!({"action": "server", "name": ""})), Policy::Change);
+    assert_eq!(policy("POST", "/api/share", &json!({"action": "server", "name": "x", "password": null})), Policy::Change);
+    for b in [
+        json!({"action": "server", "name": "x", "password": "abc"}),
+        json!({"action": "server", "name": "x", "password": ""}),
+        json!({"action": "server", "name": "x", "other": 1}),
+        json!({"action": "start"}), json!({"action": "connect"}), json!({"action": "method", "method": "playit"}), json!({}),
+    ] {
+        assert!(matches!(policy("POST", "/api/share", &b), Policy::UserOnly(_)), "{b}");
+    }
+    assert_eq!(policy("GET", "/api/share", &json!({})), Policy::Read);
+}
+
 #[test]
 fn every_route_has_an_explicit_policy() {
     let mut unreviewed = vec![];

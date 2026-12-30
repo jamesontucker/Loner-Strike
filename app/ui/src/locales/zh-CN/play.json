@@ -82,7 +82,9 @@
       "3": "高手",
       "4": "非常难"
     },
-    "botsSame": "和<bots>机器人</bots>页一样 · 改动在开始游戏时生效"
+    "botsSame": "和<bots>机器人</bots>页一样 · 改动在开始游戏时生效",
+    "serverNameInfo": "显示在记分板上，同一网络里的朋友也能看到。",
+    "serverNameSame": "和<friends>和朋友玩</friends>页一样 · 加入密码在那里设置"
   },
   "rules": {
     "line": "规则：{{time}}，{{fire}}",

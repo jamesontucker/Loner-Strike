@@ -82,7 +82,9 @@
       "3": "Yaxşı oyunçular",
       "4": "Çox çətin"
     },
-    "botsSame": "<bots>Botlar</bots> bölməsindəki kimi · dəyişikliklər oyun başlayanda tətbiq olunur"
+    "botsSame": "<bots>Botlar</bots> bölməsindəki kimi · dəyişikliklər oyun başlayanda tətbiq olunur",
+    "serverNameInfo": "Hesab cədvəlində və şəbəkəndəki dostlara görünür.",
+    "serverNameSame": "<friends>Dostlarla oyna</friends> bölməsindəki kimi · giriş parolunu orada qur"
   },
   "rules": {
     "line": "Qaydalar: {{time}}, {{fire}}",

@@ -82,7 +82,9 @@
       "3": "高手",
       "4": "非常難"
     },
-    "botsSame": "和<bots>機器人</bots>相同 · 變更會在你開始遊戲時套用"
+    "botsSame": "和<bots>機器人</bots>相同 · 變更會在你開始遊戲時套用",
+    "serverNameInfo": "顯示在計分板上，同一網路的好友也看得到。",
+    "serverNameSame": "和<friends>和好友一起玩</friends>相同 · 加入密碼在那裡設定"
   },
   "rules": {
     "line": "規則：{{time}}，{{fire}}",

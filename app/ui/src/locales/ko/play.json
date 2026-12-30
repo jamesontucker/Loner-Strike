@@ -82,7 +82,9 @@
       "3": "잘하는 플레이어",
       "4": "매우 어려움"
     },
-    "botsSame": "<bots>봇</bots> 설정과 같음 · 바꾼 내용은 게임을 시작할 때 적용돼요"
+    "botsSame": "<bots>봇</bots> 설정과 같음 · 바꾼 내용은 게임을 시작할 때 적용돼요",
+    "serverNameInfo": "점수판과 같은 네트워크의 친구들에게 보여요.",
+    "serverNameSame": "<friends>친구와 플레이</friends>와 같음 · 접속 비밀번호는 거기서 정해요"
   },
   "rules": {
     "line": "규칙: {{time}}, {{fire}}",

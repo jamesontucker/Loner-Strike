@@ -1435,6 +1435,11 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
     if route.starts_with("/api/app/game-folder") {
         return user_only("Which game folder Loner-Strike uses (or forgetting one) is the person's choice.");
     }
+    // the server name of the game or server it's aimed at (Play's and the Friends tab's field), on
+    // its own: a plain setting. The join password and every sharing action stay the person's.
+    if route == "/api/share" && method == "POST" && b("action").and_then(Value::as_str) == Some("server") && !given("password") && body.as_object().is_some_and(|o| o.keys().all(|k| ["action", "name", "password"].contains(&k.as_str()))) {
+        return Policy::Change;
+    }
     if route.starts_with("/api/app/phone") || route.starts_with("/api/control/") && method == "POST" || route == "/api/share" && method == "POST" {
         return user_only("Phone access, shared control and sharing links are off limits to agents.");
     }
@@ -2707,7 +2712,7 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/browser", "the server browser. POST /api/browser/connect {address, password?, game?} joins a server; when the open game wasn't started by Steam it answers need_restart_game and nothing closes: send it again with restart true (asked: the game is closed first)"),
     ("/api/backup", "backups (export uses a save dialog; restore asks)"),
     ("/api/setup", "setup: scan, job progress; installing or removing named add-ons asks"),
-    ("/api/share", "sharing (reading only)"),
+    ("/api/share", "playing with friends, for the game or server the request is aimed at (reading only, except its name). GET: the sharing status, with name (its saved server name: \"\" when none) and, for the person's own game, default_name (what a game hosted from Play is called while no name is saved: \"<in-game name>'s game\", or Loner-Strike with no name; the engine's own default would be Half-Life). POST {action: \"server\", name} sets that server name, shown in the scoreboard and to friends in the server list (63 bytes of UTF-8 at most; quotes, ; and \\ are taken out; \"\" goes back to the default): saved in the game's friends.cfg, applied now when the game is open and on every map after. The same field as Play's Server name and Friends > Your server. The join password and every other action are the person's own"),
     ("/api/control", "shared control (reading only)"),
     ("/api/roles", "Loner-Strike community roles: server claim, moderator applications, invites (each change asks)"),
     ("/api/tools/playercfg/video", "The game's resolution (Library > Crosshair & config > Video & HUD > Resolution): one setting for Counter-Strike and Condition Zero, the same one as the game's Options > Video (Windows: the Half-Life registry key; Linux: hl.conf; a Mac: read only, changed in the game). GET {store (registry | conf | bottle | app: Loner-Strike passes the size itself), can_set, current {w, h, windowed} | null (no size picked yet), pending (picked while the game was open: saved before its next start), screen [w, h], sizes [[w, h]] (the ones to offer: none bigger than the screen, plus the current one), running, borderless (Settings > Overlay's switch), borderless_used (Play would start it borderless now: only when the game is set to the screen's size, or no size yet; at another size it starts the way it's set), steam [{game, switches}] (Steam launch options that set the window: they win, and the person removes them in Steam)}. POST {w, h, windowed} saves it (while the game is open: for its next start). Play and Join never change it"),

@@ -82,7 +82,9 @@
       "3": "Jogadores bons",
       "4": "Muito difíceis"
     },
-    "botsSame": "Igual a <bots>Bots</bots> · as mudanças valem quando você começa um jogo"
+    "botsSame": "Igual a <bots>Bots</bots> · as mudanças valem quando você começa um jogo",
+    "serverNameInfo": "Aparece no placar e para amigos na sua rede.",
+    "serverNameSame": "Igual a <friends>Jogar com amigos</friends> · a senha de entrada fica lá"
   },
   "rules": {
     "line": "Regras: {{time}}, {{fire}}",

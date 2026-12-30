@@ -82,7 +82,9 @@
       "3": "Pemain jago",
       "4": "Sangat sulit"
     },
-    "botsSame": "Sama dengan <bots>Bot</bots> · perubahan berlaku saat kamu memulai game"
+    "botsSame": "Sama dengan <bots>Bot</bots> · perubahan berlaku saat kamu memulai game",
+    "serverNameInfo": "Muncul di papan skor dan untuk teman di jaringanmu.",
+    "serverNameSame": "Sama dengan <friends>Main bareng teman</friends> · atur password masuk di sana"
   },
   "rules": {
     "line": "Aturan: {{time}}, {{fire}}",

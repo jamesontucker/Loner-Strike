@@ -82,7 +82,9 @@
       "3": "Kuchli o‘yinchilar",
       "4": "Juda qiyin"
     },
-    "botsSame": "<bots>Botlar</bots> bilan bir xil · o‘zgarishlar o‘yin boshlaganingizda kuchga kiradi"
+    "botsSame": "<bots>Botlar</bots> bilan bir xil · o‘zgarishlar o‘yin boshlaganingizda kuchga kiradi",
+    "serverNameInfo": "Hisob jadvalida va tarmog‘ingizdagi do‘stlarga ko‘rinadi.",
+    "serverNameSame": "<friends>Do‘stlar bilan o‘ynash</friends> bilan bir xil · kirish parolini o‘sha yerda qo‘ying"
   },
   "rules": {
     "line": "Qoidalar: {{time}}, {{fire}}",

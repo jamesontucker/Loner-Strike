@@ -82,7 +82,9 @@
       "3": "Dobrí hráči",
       "4": "Veľmi ťažké"
     },
-    "botsSame": "Rovnaké ako na stránke <bots>Boti</bots> · zmeny platia po spustení hry"
+    "botsSame": "Rovnaké ako na stránke <bots>Boti</bots> · zmeny platia po spustení hry",
+    "serverNameInfo": "Zobrazí sa v tabuľke skóre a kamošom v tvojej sieti.",
+    "serverNameSame": "Rovnaké ako na stránke <friends>Hrať s kamošmi</friends> · heslo na pripojenie nastavíš tam"
   },
   "rules": {
     "line": "Pravidlá: {{time}}, {{fire}}",

@@ -82,7 +82,9 @@
       "3": "Hyvät pelaajat",
       "4": "Todella vaikeat"
     },
-    "botsSame": "Sama kuin <bots>Botit</bots> · muutokset tulevat voimaan, kun aloitat pelin"
+    "botsSame": "Sama kuin <bots>Botit</bots> · muutokset tulevat voimaan, kun aloitat pelin",
+    "serverNameInfo": "Näkyy tulostaulukossa ja kavereille omassa verkossasi.",
+    "serverNameSame": "Sama kuin sivulla <friends>Pelaa kavereiden kanssa</friends> · liittymissalasanan asetat siellä"
   },
   "rules": {
     "line": "Säännöt: {{time}}, {{fire}}",

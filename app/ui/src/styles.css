@@ -2609,6 +2609,9 @@ details.talk-fold > summary { font-size: 17px; font-weight: 700; color: var(--bo
 .start-grid .seg button:disabled, .start-grid select:disabled { opacity: .5; }
 .start-grid > .mode-settings, .start-rules-fields { grid-column: 1 / -1; }
 .start-grid .mode-load-error.loading { border-inline-start-color: transparent; }
+.server-name-row { display: flex; gap: 8px; align-items: stretch; }
+.server-name-row input { flex: 1 1 auto; min-width: 0; }
+.server-name-row .btn { flex: none; }
 .start-rules { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0; border: 0; background: none; color: var(--bone-dim); font: 500 15px var(--text); text-align: start; cursor: pointer; }
 .start-rules:hover, .start-rules.changed { color: var(--signal); }
 .start-rules-mark { transition: transform .12s; }
