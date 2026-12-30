@@ -42,14 +42,18 @@ async function start(page: Page, o: Fake = {}, saved = { name: "", password: "al
 const field = (page: Page) => page.locator(".start-grid .server-name");
 const input = (page: Page) => field(page).getByRole("textbox", { name: "Server name" });
 
-test("empty: the default as the placeholder, Play still in view, two columns", async ({ page }) => {
+test("empty: the default as the placeholder, beside the coach's switch (no taller page), two columns", async ({ page }) => {
   const { errors } = await start(page);
   await expect(input(page)).toHaveValue("");
   await expect(input(page)).toHaveAttribute("placeholder", "Player's game");
   await expect(field(page).getByRole("button", { name: "Save" })).toBeDisabled();
   await expect(field(page).locator(".same-as")).toHaveText("Same as Play with friends · set a join password there");
-  // (the field takes a cell of the grid: the Play button and Jump straight in still show unscrolled)
-  await expect(page.locator(".btn.launch")).toBeInViewport({ ratio: 1 });
+  // (it takes the empty cell beside Coach: the same row, no lower than Coach, so Play doesn't move)
+  const coach = (await page.locator(".start-grid > .coach-switch").boundingBox())!;
+  const mine = (await field(page).boundingBox())!;
+  expect(Math.abs(mine.y - coach.y)).toBeLessThan(2);
+  expect(mine.x).toBeGreaterThan(coach.x + coach.width);
+  expect(mine.y + mine.height).toBeLessThanOrEqual(coach.y + coach.height + 1);
   const x = await page.locator(".start-grid > *").evaluateAll((els) => [...new Set(els.map((e) => Math.round(e.getBoundingClientRect().left)))]);
   expect(x).toHaveLength(2);
   const wide = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
