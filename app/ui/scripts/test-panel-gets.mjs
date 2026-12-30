@@ -44,7 +44,9 @@ if (!panelGets.includes("/api/admins/supporters")) fail("the supporters' setting
 // 2. every fetch to the app sends X-Panel
 const sources = walk(join(ui, "src"), [".ts", ".tsx"]).filter((f) => !/\.test\.tsx?$/.test(f));
 // fetches that never reach the app (another site's address), by file and the first argument
-const OTHER_SITES = [["views/Radio.tsx", "s.now"], ["views/Radio.tsx", "url.href"]];
+// (Radio.tsx openStream(url): a station's own stream, read with fetch for Media Source since 26a58bb9a; a
+// custom header there would make the browser ask the station first, and most stations would refuse)
+const OTHER_SITES = [["views/Radio.tsx", "s.now"], ["views/Radio.tsx", "url.href"], ["views/Radio.tsx", "url"]];
 let fetches = 0;
 for (const f of sources) {
   const s = readFileSync(f, "utf8");
