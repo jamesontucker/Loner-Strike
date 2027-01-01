@@ -320,7 +320,7 @@ jobs:
         if: matrix.platform == 'ubuntu-22.04'
         run: echo "544381767564b4b770c51855c0b1cb39ad46e3ff41f8c2e92978c42e3a7b4fa6  app/src-tauri/resources/linux/libgomp/libgomp.so.1" | sha256sum -c -
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
 
@@ -576,7 +576,7 @@ jobs:
         shell: bash
         run: cargo metadata --locked --format-version 1 --manifest-path app/src-tauri/Cargo.toml >/dev/null
 
-      - uses: tauri-apps/tauri-action@1deb371b0cd8bd54025b384f1cd735e725c4060f # action-v1.0.0
+      - uses: tauri-apps/tauri-action@2bdb93444bec41549fade7826d20ae1631b599eb # action-v1.0.1
         env:
           # the UI build (beforeBuildCommand: npm ci && npm run build) needs more than Node's
           # default heap since 25 languages: vite ran out at ~3.3 GB (npm run build asks for it too)
